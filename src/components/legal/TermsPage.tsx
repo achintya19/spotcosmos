@@ -1,0 +1,184 @@
+import { ROUTES } from '../../lib/routes';
+import { InfoPageLayout } from './InfoPageLayout';
+
+const TERMS_SECTIONS = [
+  { id: 'acceptance', label: '1. Acceptance of Terms' },
+  { id: 'educational-use', label: '2. Educational Purpose & Accuracy' },
+  { id: 'affiliation', label: '3. No Official Agency Affiliation' },
+  { id: 'intellectual-property', label: '4. Intellectual Property & Fair Use' },
+  { id: 'acceptable-use', label: '5. Acceptable Use' },
+  { id: 'third-party', label: '6. Third-Party Links & Resources' },
+  { id: 'liability', label: '7. Disclaimers & Limitation of Liability' },
+  { id: 'changes', label: '8. Updates & Contact' },
+];
+
+export function TermsPage() {
+  return (
+    <InfoPageLayout
+      currentPage="terms"
+      eyebrow="Terms & Conditions"
+      title="Terms and Conditions"
+      subtitle="Clear, fair terms governing your use of CosmicDive (cosmicdive.com), our interactive astronomy tools, and our educational spaceflight archives."
+      lastUpdated="December 7, 2026"
+      sections={TERMS_SECTIONS}
+    >
+      <section
+        id="acceptance"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">1. Acceptance of Terms</h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          By accessing or using <span className="text-sky-200">https://cosmicdive.com</span>{' '}
+          (“CosmicDive”), you agree to be bound by these Terms and Conditions and our{' '}
+          <a href={ROUTES.privacy} className="text-sky-300 hover:text-sky-200 underline">
+            Privacy Policy
+          </a>
+          . If you do not agree with these terms, please discontinue use of the website.
+        </p>
+      </section>
+
+      <section
+        id="educational-use"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3.5"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">
+          2. Educational Purpose &amp; Scientific Accuracy
+        </h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          All articles, mission catalogs, launch windows, daily space science facts, 3D models, star
+          maps, ISS orbital projections, lunar phase displays, and Sky Tonight calculations on
+          CosmicDive are provided strictly for general educational, informational, and recreational
+          stargazing purposes.
+        </p>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          While we work carefully to verify scientific figures and keep mission details current,
+          launch dates change frequently and in-browser astronomical models are simplified
+          approximations. CosmicDive must <strong>not</strong> be relied upon for aviation,
+          maritime navigation, safety-critical timing, telescope solar-pointing safety, or official
+          mission operations. Never look directly at the Sun without certified solar-viewing filters.
+        </p>
+      </section>
+
+      <section
+        id="affiliation"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">
+          3. No Official Space Agency Affiliation
+        </h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          CosmicDive is an independent educational publication and is not affiliated with, endorsed
+          by, or sponsored by ISRO, NASA, ESA, JAXA, CSA, SpaceX, or any other government or private
+          aerospace organization. All agency names, spacecraft designations, and trademarks belong to
+          their respective owners and are referenced solely for educational identification.
+        </p>
+      </section>
+
+      <section
+        id="intellectual-property"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3.5"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">
+          4. Intellectual Property &amp; Educational Use
+        </h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          Except where third-party or public-domain materials are credited, the original written
+          content, visual design, interactive software components, and curated educational guides on
+          CosmicDive are owned by CosmicDive and protected under applicable copyright laws.
+        </p>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          Students, teachers, and individual learners are welcome to view, share links to, and cite
+          brief excerpts from CosmicDive for non-commercial educational use with attribution to{' '}
+          <span className="text-sky-200">cosmicdive.com</span>. Reproducing substantial portions of
+          the site, mirroring pages, or redistributing our content for commercial resale without
+          prior written permission is prohibited.
+        </p>
+      </section>
+
+      <section
+        id="acceptable-use"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">5. Acceptable Use</h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          When accessing CosmicDive, you agree not to:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-300 leading-relaxed">
+          <li>
+            Attempt to disrupt, overload, probe, or bypass security controls protecting our hosting
+            infrastructure.
+          </li>
+          <li>
+            Use automated scrapers or bots in a manner that degrades availability for human visitors
+            or violates standard <code className="font-mono text-xs text-sky-200">robots.txt</code>{' '}
+            directives.
+          </li>
+          <li>
+            Misrepresent CosmicDive content as official statements from any government space agency.
+          </li>
+        </ul>
+      </section>
+
+      <section
+        id="third-party"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">
+          6. Third-Party Links &amp; External Resources
+        </h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          CosmicDive may link to external websites for reference or further reading. We do not
+          control and are not responsible for the availability, accuracy, policies, or content of
+          third-party websites. Accessing external sites is at your own discretion.
+        </p>
+      </section>
+
+      <section
+        id="liability"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3.5"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">
+          7. Disclaimers &amp; Limitation of Liability
+        </h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          CosmicDive is provided on an <strong>“as is”</strong> and <strong>“as available”</strong>{' '}
+          basis without warranties of any kind, whether express or implied, including implied
+          warranties of accuracy, completeness, fitness for a particular purpose, or uninterrupted
+          availability.
+        </p>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          To the fullest extent permitted by applicable law, CosmicDive and its contributors shall
+          not be liable for any indirect, incidental, special, consequential, or punitive damages
+          arising from your use of, or inability to use, the site or reliance on any informational
+          content published here.
+        </p>
+      </section>
+
+      <section
+        id="changes"
+        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3"
+      >
+        <h2 className="font-display text-xl font-semibold text-white">
+          8. Changes to These Terms &amp; Contact
+        </h2>
+        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+          We may revise these Terms and Conditions from time to time to reflect site updates or
+          legal requirements. Continued use of CosmicDive after updated terms are posted constitutes
+          acceptance of the revised terms. If you have any questions regarding these terms, please
+          email{' '}
+          <a
+            href="mailto:contact@cosmicdive.com"
+            className="text-sky-300 hover:text-sky-200 underline"
+          >
+            contact@cosmicdive.com
+          </a>{' '}
+          or visit our{' '}
+          <a href={ROUTES.contact} className="text-sky-300 hover:text-sky-200 underline">
+            Contact page
+          </a>
+          .
+        </p>
+      </section>
+    </InfoPageLayout>
+  );
+}
