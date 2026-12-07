@@ -93,13 +93,13 @@ function buildHtml({ title, description, rootAttrs }) {
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PDGCYSLZ31"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VVBBF5XTDZ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-PDGCYSLZ31');
+      gtag('config', 'G-VVBBF5XTDZ');
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -134,7 +134,7 @@ function writePage(relDir, html) {
 writePage(
   'explore',
   buildHtml({
-    title: 'Explore Space Atlas & Live Telemetry — CosmicDive',
+    title: 'Explore Space Atlas & Live Telemetry — SpotCosmos',
     description:
       'Interactive high-resolution star map, real-time ISS orbital tracker, lunar phases, cosmic weight meter, solar system comparator, and space mission archives.',
     rootAttrs: { 'data-page-kind': 'explore' },
@@ -145,7 +145,7 @@ writePage(
 writePage(
   'solar-system-3d',
   buildHtml({
-    title: '3D Interactive Solar System — CosmicDive',
+    title: '3D Interactive Solar System — SpotCosmos',
     description:
       'High-resolution interactive 3D Solar System model with smooth orbital animation, Saturn’s rings, Galilean moons, asteroid belts, and live camera tracking.',
     rootAttrs: { 'data-page-kind': 'solar-system-3d' },
@@ -156,7 +156,7 @@ writePage(
 writePage(
   'space-club',
   buildHtml({
-    title: 'Junior Space Club — Cartoon Solar System & Space Comics — CosmicDive',
+    title: 'Junior Space Club — Cartoon Solar System & Space Comics — SpotCosmos',
     description:
       'Fun cartoon planet characters, 3-panel space science comics, and an interactive Space Cadet Quiz designed for school students.',
     rootAttrs: { 'data-page-kind': 'space-club' },
@@ -167,7 +167,7 @@ writePage(
 writePage(
   'universe-origin',
   buildHtml({
-    title: 'Origin of the Universe & Cosmic Theories — CosmicDive',
+    title: 'Origin of the Universe & Cosmic Theories — SpotCosmos',
     description:
       'Interactive 7-stage cosmic timeline from the Big Bang to today, side-by-side comparison of six origin theories, observational proof, and a Fact-vs-Myth checker.',
     rootAttrs: { 'data-page-kind': 'universe-origin' },
@@ -178,7 +178,7 @@ writePage(
 writePage(
   'celestial-bodies',
   buildHtml({
-    title: 'Types of Celestial Bodies in the Universe — CosmicDive',
+    title: 'Types of Celestial Bodies in the Universe — SpotCosmos',
     description:
       'Visual field guide briefly explaining stars, planets, moons, exoplanets, dwarf planets, comets, nebulae, white dwarfs, pulsars, black holes, galaxies, and quasars.',
     rootAttrs: { 'data-page-kind': 'celestial-bodies' },
@@ -189,7 +189,7 @@ writePage(
 writePage(
   'star-map',
   buildHtml({
-    title: 'Interactive Night Sky Star Map — CosmicDive',
+    title: 'Interactive Night Sky Star Map — SpotCosmos',
     description:
       'High-detail interactive 60fps planetarium sky dome with 1,750 twinkling stars, Milky Way dust lanes, 14 Messier deep-sky objects, live planets, and constellations.',
     rootAttrs: { 'data-page-kind': 'star-map' },
@@ -200,7 +200,7 @@ writePage(
 writePage(
   'iss-live',
   buildHtml({
-    title: 'ISS Live Tracking & Orbital Telemetry — CosmicDive',
+    title: 'ISS Live Tracking & Orbital Telemetry — SpotCosmos',
     description:
       'Real-time International Space Station ground track over a geographical world map with live altitude, velocity, solar terminator, visibility footprint, and overflight region.',
     rootAttrs: { 'data-page-kind': 'iss-live' },
@@ -211,7 +211,7 @@ writePage(
 writePage(
   'moon-phase',
   buildHtml({
-    title: 'Moon Phase Live & Lunar Cycle Calendar — CosmicDive',
+    title: 'Moon Phase Live & Lunar Cycle Calendar — SpotCosmos',
     description:
       'Live high-resolution shaded lunar phase disc with real-time illumination percentage, lunar age, Earth-Moon distance, next Full and New Moon dates, and an interactive cycle scrubber.',
     rootAttrs: { 'data-page-kind': 'moon-phase' },
@@ -222,7 +222,7 @@ writePage(
 writePage(
   'sky-tonight',
   buildHtml({
-    title: 'Stargazing & Sky Tonight — Dynamic Local Sky Planner — CosmicDive',
+    title: 'Stargazing & Sky Tonight — Dynamic Local Sky Planner — SpotCosmos',
     description:
       'Dynamic local stargazing planner with GPS, global cities, custom coordinates, 24-hour date and time scrubber, twilight darkness curve, visible planets, constellations, deep-sky targets, and meteor showers.',
     rootAttrs: { 'data-page-kind': 'sky-tonight' },
@@ -234,7 +234,7 @@ for (const cat of CATEGORIES) {
   writePage(
     cat.id,
     buildHtml({
-      title: `${cat.label} — CosmicDive`,
+      title: `${cat.label} — SpotCosmos`,
       description: cat.description,
       rootAttrs: { 'data-page-kind': 'category', 'data-category-id': cat.id },
     })
@@ -245,7 +245,7 @@ for (const cat of CATEGORIES) {
 writePage(
   'timeline',
   buildHtml({
-    title: 'Human Advancements in Space (1957–2030s) — CosmicDive',
+    title: 'Human Advancements in Space (1957–2030s) — SpotCosmos',
     description:
       'Sequential exhibition tracing humanity’s milestones in spaceflight from Sputnik 1 and Apollo to Webb and Artemis.',
     rootAttrs: { 'data-page-kind': 'timeline' },
@@ -257,7 +257,7 @@ for (const topic of TOPICS) {
   writePage(
     path.join('topics', topic.id),
     buildHtml({
-      title: `${topic.title} — CosmicDive`,
+      title: `${topic.title} — SpotCosmos`,
       description: topic.desc,
       rootAttrs: {
         'data-page-kind': 'topic',
@@ -272,9 +272,9 @@ for (const topic of TOPICS) {
 writePage(
   'about',
   buildHtml({
-    title: 'About Us — CosmicDive',
+    title: 'About Us — SpotCosmos',
     description:
-      'Learn about CosmicDive, an independent astronomy, planetary science, and spaceflight educational atlas covering ISRO and international missions, live sky tools, and deep-universe research.',
+      'Learn about SpotCosmos, an independent astronomy, planetary science, and spaceflight educational atlas covering ISRO and international missions, live sky tools, and deep-universe research.',
     rootAttrs: { 'data-page-kind': 'about' },
   })
 );
@@ -282,9 +282,9 @@ writePage(
 writePage(
   'contact',
   buildHtml({
-    title: 'Contact Us — CosmicDive',
+    title: 'Contact Us — SpotCosmos',
     description:
-      'Contact the CosmicDive editorial team for scientific corrections, mission updates, educational inquiries, or privacy and legal requests.',
+      'Contact the SpotCosmos editorial team for scientific corrections, mission updates, educational inquiries, or privacy and legal requests.',
     rootAttrs: { 'data-page-kind': 'contact' },
   })
 );
@@ -292,9 +292,9 @@ writePage(
 writePage(
   'privacy',
   buildHtml({
-    title: 'Privacy Policy — CosmicDive',
+    title: 'Privacy Policy — SpotCosmos',
     description:
-      'Read CosmicDive’s Privacy Policy detailing Google Analytics usage, browser localStorage preferences, optional Sky Tonight geolocation, Cloudflare Pages hosting, and your privacy rights.',
+      'Read SpotCosmos’s Privacy Policy detailing Google Analytics usage, browser localStorage preferences, optional Sky Tonight geolocation, Cloudflare Pages hosting, and your privacy rights.',
     rootAttrs: { 'data-page-kind': 'privacy' },
   })
 );
@@ -302,9 +302,9 @@ writePage(
 writePage(
   'terms',
   buildHtml({
-    title: 'Terms and Conditions — CosmicDive',
+    title: 'Terms and Conditions — SpotCosmos',
     description:
-      'Review CosmicDive’s Terms and Conditions covering educational use, astronomical accuracy disclaimers, space agency non-affiliation, intellectual property, and acceptable use.',
+      'Review SpotCosmos’s Terms and Conditions covering educational use, astronomical accuracy disclaimers, space agency non-affiliation, intellectual property, and acceptable use.',
     rootAttrs: { 'data-page-kind': 'terms' },
   })
 );

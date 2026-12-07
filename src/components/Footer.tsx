@@ -31,7 +31,7 @@ export function Footer() {
             href={ROUTES.home}
             className="font-display text-base font-semibold text-white hover:text-sky-300 transition-colors"
           >
-            CosmicDive
+            SpotCosmos
           </a>
 
           <nav
@@ -80,7 +80,7 @@ export function Footer() {
               </a>
             ))}
           </nav>
-          <p className="text-slate-500">© {new Date().getFullYear()} CosmicDive. All rights reserved.</p>
+          <p className="text-slate-500">© {new Date().getFullYear()} SpotCosmos. All rights reserved.</p>
         </div>
       </div>
     </footer>

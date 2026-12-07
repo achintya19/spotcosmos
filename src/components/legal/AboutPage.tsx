@@ -45,7 +45,7 @@ export function AboutPage() {
     <InfoPageLayout
       currentPage="about"
       eyebrow="About Us"
-      title="About CosmicDive"
+      title="About SpotCosmos"
       subtitle="An independent space exploration, astronomy, and planetary science atlas built to make the universe clear, visual, and scientifically grounded for learners and skywatchers everywhere."
       lastUpdated="December 2026"
       sections={ABOUT_SECTIONS}
@@ -58,14 +58,14 @@ export function AboutPage() {
           Our Mission
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          CosmicDive (<span className="text-sky-200">cosmicdive.com</span>) exists to bridge the gap
+          SpotCosmos (<span className="text-sky-200">spotcosmos.com</span>) exists to bridge the gap
           between dense astrophysics papers and shallow space trivia. Whether you are a student
           preparing a science project, an amateur astronomer checking tonight’s sky, or a spaceflight
           enthusiast following lunar and planetary launches, our goal is to present verified cosmic
           knowledge in an intuitive, fast, and distraction-free environment.
         </p>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          Every interactive feature on CosmicDive—from our 3D Solar System and local twilight sky
+          Every interactive feature on SpotCosmos—from our 3D Solar System and local twilight sky
           calculator to our Indian (ISRO) and global mission catalogs—is engineered to run cleanly in
           modern desktop and mobile browsers without requiring accounts, subscriptions, or paywalls.
         </p>
@@ -108,7 +108,7 @@ export function AboutPage() {
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
           Accuracy matters in science communication. Mission timelines, planetary parameters,
-          cosmological measurements, and daily space facts on CosmicDive are compiled from publicly
+          cosmological measurements, and daily space facts on SpotCosmos are compiled from publicly
           published documentation, peer-reviewed literature, and mission archives maintained by
           organizations including ISRO, NASA, ESA, JAXA, CSA, and major ground- and space-based
           observatories.
@@ -132,7 +132,7 @@ export function AboutPage() {
           Independence &amp; Attribution
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          CosmicDive is an independent educational web publication. We are not affiliated with,
+          SpotCosmos is an independent educational web publication. We are not affiliated with,
           sponsored by, or officially endorsed by ISRO, NASA, ESA, SpaceX, JAXA, or any other
           government or commercial aerospace agency. All space agency names, mission designations,
           and program titles remain the property of their respective organizations and are referenced

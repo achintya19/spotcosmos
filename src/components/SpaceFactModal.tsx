@@ -86,7 +86,7 @@ export function SpaceFactModal({
   if (!open) return null;
 
   const handleCopyFact = async () => {
-    const shareText = `Space Science Fact of the Day (${formattedDate}) — ${fact.title}: ${fact.fact} — CosmicDive`;
+    const shareText = `Space Science Fact of the Day (${formattedDate}) — ${fact.title}: ${fact.fact} — SpotCosmos`;
     const success = await copyTextToClipboard(shareText);
     if (!success) return;
 

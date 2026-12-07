@@ -42,24 +42,24 @@ import { PrivacyPolicyPage } from './components/legal/PrivacyPolicyPage';
 import { TermsPage } from './components/legal/TermsPage';
 
 const SPEED_STORAGE_KEY = 'meridian-galaxy-speed';
-const FACT_VIEWED_DATE_STORAGE_KEY = 'cosmicdive-fact-last-viewed';
+const FACT_VIEWED_DATE_STORAGE_KEY = 'spotcosmos-fact-last-viewed';
 
 const STATIC_ROUTE_TITLES: Partial<Record<ResolvedRoute['kind'], string>> = {
-  timeline: 'Human Advancements in Space (1957–2030s) — CosmicDive',
-  'sky-tonight': 'Stargazing & Sky Tonight — CosmicDive',
-  'star-map': 'Interactive Night Sky Star Map — CosmicDive',
-  'iss-live': 'ISS Live Tracking & Orbital Telemetry — CosmicDive',
-  'moon-phase': 'Moon Phase Live & Lunar Cycle — CosmicDive',
-  'solar-system-3d': '3D Interactive Solar System — CosmicDive',
-  'space-club': 'Junior Space Club — Cartoon Solar System & Space Comics — CosmicDive',
-  'universe-origin': 'Origin of the Universe & Cosmic Theories — CosmicDive',
-  'celestial-bodies': 'Types of Celestial Bodies in the Universe — CosmicDive',
-  explore: 'Explore Space Atlas — CosmicDive',
-  home: 'CosmicDive — Exploration, Astronomy & Deep Universe',
-  about: 'About Us — CosmicDive',
-  contact: 'Contact Us — CosmicDive',
-  privacy: 'Privacy Policy — CosmicDive',
-  terms: 'Terms and Conditions — CosmicDive',
+  timeline: 'Human Advancements in Space (1957–2030s) — SpotCosmos',
+  'sky-tonight': 'Stargazing & Sky Tonight — SpotCosmos',
+  'star-map': 'Interactive Night Sky Star Map — SpotCosmos',
+  'iss-live': 'ISS Live Tracking & Orbital Telemetry — SpotCosmos',
+  'moon-phase': 'Moon Phase Live & Lunar Cycle — SpotCosmos',
+  'solar-system-3d': '3D Interactive Solar System — SpotCosmos',
+  'space-club': 'Junior Space Club — Cartoon Solar System & Space Comics — SpotCosmos',
+  'universe-origin': 'Origin of the Universe & Cosmic Theories — SpotCosmos',
+  'celestial-bodies': 'Types of Celestial Bodies in the Universe — SpotCosmos',
+  explore: 'Explore Space Atlas — SpotCosmos',
+  home: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
+  about: 'About Us — SpotCosmos',
+  contact: 'Contact Us — SpotCosmos',
+  privacy: 'Privacy Policy — SpotCosmos',
+  terms: 'Terms and Conditions — SpotCosmos',
 };
 
 const FLOATING_LEFT_RAIL_ROUTES = new Set<ObservatoryRouteKind>([
@@ -106,15 +106,15 @@ function resolveActivePage(route: ResolvedRoute): ActivePage {
 
 function resolveDocumentTitle(route: ResolvedRoute, currentTopic: SpaceTopic | null): string {
   if (route.kind === 'topic' && currentTopic) {
-    return `${currentTopic.subTopicLabel} — CosmicDive`;
+    return `${currentTopic.subTopicLabel} — SpotCosmos`;
   }
   if (route.kind === 'category') {
     const category = NAV_CATEGORIES.find((c) => c.id === route.categoryId);
-    if (category) return `${category.label} — CosmicDive`;
+    if (category) return `${category.label} — SpotCosmos`;
   }
   return (
     STATIC_ROUTE_TITLES[route.kind] ??
-    'CosmicDive — Exploration, Astronomy & Deep Universe'
+    'SpotCosmos — Exploration, Astronomy & Deep Universe'
   );
 }
 

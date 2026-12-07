@@ -67,19 +67,19 @@ export default defineConfig(({command, mode}) => {
           });
         },
       },
-      // Supports overriding the embedded Google tag (G-PDGCYSLZ31) via VITE_GA_MEASUREMENT_ID
+      // Supports overriding the embedded Google tag (G-VVBBF5XTDZ) via VITE_GA_MEASUREMENT_ID
       // without ever injecting duplicate gtag.js scripts.
       {
         name: 'inject-google-tag',
         transformIndexHtml(html: string) {
           const hasEmbeddedTag = html.includes('googletagmanager.com/gtag/js');
           if (hasEmbeddedTag) {
-            if (gaMeasurementId && gaMeasurementId !== 'G-PDGCYSLZ31') {
-              return html.replace(/G-PDGCYSLZ31/g, gaMeasurementId);
+            if (gaMeasurementId && gaMeasurementId !== 'G-VVBBF5XTDZ') {
+              return html.replace(/G-VVBBF5XTDZ/g, gaMeasurementId);
             }
             return html;
           }
-          const activeId = gaMeasurementId ?? 'G-PDGCYSLZ31';
+          const activeId = gaMeasurementId ?? 'G-VVBBF5XTDZ';
           return {
             html,
             tags: [

@@ -41,7 +41,7 @@ export function InfoPageLayout({
       <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-white/10">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <a href={ROUTES.home} className="hover:text-sky-300 transition-colors">
-            CosmicDive
+            SpotCosmos
           </a>
           <span aria-hidden="true">/</span>
           <span className="text-slate-200">{eyebrow}</span>
@@ -125,7 +125,7 @@ export function InfoPageLayout({
           {/* Bottom Cross-Link Strip */}
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs text-slate-400">
-              Have a question, correction, or suggestion for CosmicDive?
+              Have a question, correction, or suggestion for SpotCosmos?
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {currentPage !== 'contact' && (

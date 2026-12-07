@@ -289,7 +289,7 @@ export function SpaceHomeHero() {
           className="text-lg sm:text-xl md:text-2xl uppercase tracking-[0.22em] text-white font-normal"
           style={{ fontFamily: 'var(--font-condensed)' }}
         >
-          <span className="normal-case tracking-[0.1em] font-medium">CosmicDive</span> · Interactive
+          <span className="normal-case tracking-[0.1em] font-medium">SpotCosmos</span> · Interactive
           Astronomy &amp; Spaceflight Portal
         </h1>
 

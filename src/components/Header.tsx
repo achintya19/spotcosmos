@@ -131,7 +131,7 @@ export function Header({
             className="text-base sm:text-xl tracking-[0.06em] sm:tracking-[0.08em] text-white group-hover:text-[#D0D6F9] transition-colors"
             style={{ fontFamily: 'var(--font-editorial)' }}
           >
-            CosmicDive
+            SpotCosmos
           </span>
         </a>
 

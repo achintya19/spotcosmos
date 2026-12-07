@@ -3,7 +3,7 @@ interface SpaceFactIconProps {
 }
 
 /**
- * Playful glowing ringed-planet icon with twin starlight sparks for CosmicDive's
+ * Playful glowing ringed-planet icon with twin starlight sparks for SpotCosmos's
  * Space Science Fact of the Day header trigger.
  */
 export function SpaceFactIcon({ className = 'w-5 h-5' }: SpaceFactIconProps) {

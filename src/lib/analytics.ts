@@ -1,5 +1,5 @@
 /**
- * Google Analytics 4 (gtag.js) integration for all CosmicDive MPA pages.
+ * Google Analytics 4 (gtag.js) integration for all SpotCosmos MPA pages.
  * Configure VITE_GA_MEASUREMENT_ID (e.g., G-ABC123DEF4) in your environment
  * (Cloudflare Pages Environment Variables or local .env).
  */
@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-const DEFAULT_GA_MEASUREMENT_ID = 'G-PDGCYSLZ31';
+const DEFAULT_GA_MEASUREMENT_ID = 'G-VVBBF5XTDZ';
 const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{4,}$/i;
 const PLACEHOLDER_IDS = new Set(['G-XXXXXXXXXX', 'G-YOUR_ID_HERE']);
 

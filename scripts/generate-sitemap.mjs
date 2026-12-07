@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRootDir = path.resolve(__dirname, '..');
 
-const DEFAULT_SITE_URL = 'https://cosmicdive.com';
+const DEFAULT_SITE_URL = 'https://spotcosmos.com';
 
 const IGNORED_DIRS = new Set([
   'dist',

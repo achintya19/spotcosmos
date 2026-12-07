@@ -4,7 +4,7 @@ import { ROUTES } from '../../lib/routes';
 import { trackEvent } from '../../lib/analytics';
 import { InfoPageLayout } from './InfoPageLayout';
 
-const CONTACT_EMAIL = 'contact@cosmicdive.com';
+const CONTACT_EMAIL = 'achintya0019@gmail.com';
 
 const INQUIRY_TOPICS = [
   'General Question',
@@ -68,7 +68,7 @@ export function ContactPage() {
       '',
       message.trim() || '(Write your message here)',
       '',
-      '— Sent via cosmicdive.com/contact/',
+      '— Sent via spotcosmos.com/contact/',
     ].filter((line): line is string => line !== null);
     return lines.join('\n');
   };
@@ -91,12 +91,12 @@ export function ContactPage() {
       setStatusMessage('Please enter your message before opening your email client.');
       return;
     }
-    const subject = `[CosmicDive] ${topic}`;
+    const subject = `[SpotCosmos] ${topic}`;
     const body = buildFormattedBody();
     const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     trackEvent('contact_mailto_compose', { topic });
     setStatusMessage(
-      'Your email draft is ready. If your mail app did not open automatically, use "Copy Message" and send it to contact@cosmicdive.com.'
+      'Your email draft is ready. If your mail app did not open automatically, use "Copy Message" and send it to achintya0019@gmail.com.'
     );
     window.location.href = mailtoUrl;
   };
@@ -106,7 +106,7 @@ export function ContactPage() {
       setStatusMessage('Please write a message first so we can copy it for you.');
       return;
     }
-    const fullDraft = `To: ${CONTACT_EMAIL}\nSubject: [CosmicDive] ${topic}\n\n${buildFormattedBody()}`;
+    const fullDraft = `To: ${CONTACT_EMAIL}\nSubject: [SpotCosmos] ${topic}\n\n${buildFormattedBody()}`;
     const ok = await copyString(fullDraft);
     if (!ok) return;
     setCopiedDraft(true);
@@ -123,7 +123,7 @@ export function ContactPage() {
     <InfoPageLayout
       currentPage="contact"
       eyebrow="Contact"
-      title="Contact CosmicDive"
+      title="Contact SpotCosmos"
       subtitle="Reach out with questions, scientific or mission data corrections, topic suggestions, school education inquiries, or privacy and legal requests."
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -191,7 +191,7 @@ export function ContactPage() {
         <div className="lg:col-span-7 rounded-xl border border-white/10 bg-[#090D18]/92 p-5 sm:p-6">
           <h2 className="font-display text-lg font-semibold text-white">Compose an Inquiry</h2>
           <p className="mt-1 text-xs sm:text-sm text-slate-400">
-            CosmicDive is a static privacy-first site—nothing typed below is stored on our servers.
+            SpotCosmos is a static privacy-first site—nothing typed below is stored on our servers.
             Submitting prepares an email in your mail app or lets you copy the formatted text.
           </p>
 

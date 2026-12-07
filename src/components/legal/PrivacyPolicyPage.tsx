@@ -18,7 +18,7 @@ export function PrivacyPolicyPage() {
       currentPage="privacy"
       eyebrow="Privacy Policy"
       title="Privacy Policy"
-      subtitle="How CosmicDive (cosmicdive.com) handles analytics, browser preferences, optional stargazing location access, and your privacy rights."
+      subtitle="How SpotCosmos (spotcosmos.com) handles analytics, browser preferences, optional stargazing location access, and your privacy rights."
       lastUpdated="December 7, 2026"
       sections={PRIVACY_SECTIONS}
     >
@@ -29,8 +29,8 @@ export function PrivacyPolicyPage() {
         <h2 className="font-display text-xl font-semibold text-white">1. Overview</h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
           Your privacy matters to us. This Privacy Policy explains what information is—and is
-          not—collected when you visit <span className="text-sky-200">https://cosmicdive.com</span>{' '}
-          (“CosmicDive”, “we”, or “our”). CosmicDive is operated as an educational static website
+          not—collected when you visit <span className="text-sky-200">https://spotcosmos.com</span>{' '}
+          (“SpotCosmos”, “we”, or “our”). SpotCosmos is operated as an educational static website
           designed to minimize data collection by default.
         </p>
       </section>
@@ -43,11 +43,11 @@ export function PrivacyPolicyPage() {
           2. Information We Do Not Collect
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          CosmicDive does not require user registration, accounts, passwords, or payment details. We
+          SpotCosmos does not require user registration, accounts, passwords, or payment details. We
           do not sell personal information, run behavioral ad profiles, or maintain a server-side
           database of visitor profiles. If you choose to email us directly via{' '}
           <a href={ROUTES.contact} className="text-sky-300 hover:text-sky-200 underline">
-            contact@cosmicdive.com
+            achintya0019@gmail.com
           </a>
           , we use your email address and message solely to respond to your inquiry.
         </p>
@@ -62,7 +62,7 @@ export function PrivacyPolicyPage() {
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
           We use <strong>Google Analytics 4 (GA4)</strong> to understand aggregated traffic patterns
-          and improve CosmicDive’s educational content—for example, seeing which mission pages or
+          and improve SpotCosmos’s educational content—for example, seeing which mission pages or
           interactive tools are most helpful and whether visitors use features such as the Launch
           Schedule or Space Fact of the Day.
         </p>
@@ -102,7 +102,7 @@ export function PrivacyPolicyPage() {
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
           To remember basic interface preferences on your own device without sending data to a
-          server, CosmicDive stores small preference values in your browser’s{' '}
+          server, SpotCosmos stores small preference values in your browser’s{' '}
           <code className="font-mono text-xs text-sky-200">localStorage</code>:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-300 leading-relaxed">
@@ -140,7 +140,7 @@ export function PrivacyPolicyPage() {
           page, you may optionally click to share your device’s GPS location so the planner can
           calculate local twilight times, horizon altitudes, and visible constellations. Location
           permission is never requested automatically on page load, is processed strictly inside
-          your browser, and is never transmitted to or stored on a CosmicDive server. You can always
+          your browser, and is never transmitted to or stored on a SpotCosmos server. You can always
           choose a preset city or enter coordinates manually instead.
         </p>
       </section>
@@ -153,14 +153,14 @@ export function PrivacyPolicyPage() {
           6. Hosting &amp; Third-Party Services
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          CosmicDive is hosted on <strong>Cloudflare Pages</strong> and loads web typography from{' '}
+          SpotCosmos is hosted on <strong>Cloudflare Pages</strong> and loads web typography from{' '}
           <strong>Google Fonts</strong>. When your browser fetches pages or fonts, standard
           technical request details (such as IP address, browser user-agent, and request timestamp)
           are processed by those infrastructure providers to deliver content reliably and defend
           against abuse, subject to their respective privacy policies.
         </p>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          CosmicDive may include links to external astronomy agencies or educational resources. We
+          SpotCosmos may include links to external astronomy agencies or educational resources. We
           are not responsible for the privacy practices or content of third-party websites.
         </p>
       </section>
@@ -175,7 +175,7 @@ export function PrivacyPolicyPage() {
           <a href={ROUTES.spaceClub} className="text-sky-300 hover:text-sky-200 underline">
             Junior Space Club
           </a>{' '}
-          are designed to be safe and educational for school students and families. CosmicDive does
+          are designed to be safe and educational for school students and families. SpotCosmos does
           not offer accounts, public comments, or profile forms, and we do not knowingly collect
           personally identifiable information from children under 13 (or the applicable age of
           digital consent in your region). If a parent or guardian believes a child has emailed us
@@ -197,14 +197,14 @@ export function PrivacyPolicyPage() {
           right to restrict analytics cookies via browser controls or opt-out tools.
         </p>
         <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          We may update this Privacy Policy periodically as CosmicDive evolves; changes take effect
+          We may update this Privacy Policy periodically as SpotCosmos evolves; changes take effect
           when posted with a revised “Last updated” date at the top of this page. For any privacy
           question or deletion request, email{' '}
           <a
-            href="mailto:contact@cosmicdive.com"
+            href="mailto:achintya0019@gmail.com"
             className="text-sky-300 hover:text-sky-200 underline"
           >
-            contact@cosmicdive.com
+            achintya0019@gmail.com
           </a>{' '}
           or visit our{' '}
           <a href={ROUTES.contact} className="text-sky-300 hover:text-sky-200 underline">

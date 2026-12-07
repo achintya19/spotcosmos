@@ -62,7 +62,7 @@ export interface CelestialBody3D {
     knownMoons: string;
   };
   summary: string;
-  /** Optional link to an existing CosmicDive topic page */
+  /** Optional link to an existing SpotCosmos topic page */
   topicId?: string;
 }
 
