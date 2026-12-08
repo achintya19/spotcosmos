@@ -4,10 +4,12 @@ export type CelestialBodyId =
   | 'venus'
   | 'earth'
   | 'mars'
+  | 'asteroid-belt'
   | 'jupiter'
   | 'saturn'
   | 'uranus'
-  | 'neptune';
+  | 'neptune'
+  | 'kuiper-belt';
 
 export interface MoonSpec3D {
   id: string;
@@ -24,11 +26,17 @@ export interface CelestialBody3D {
   id: CelestialBodyId;
   name: string;
   classification: string;
+  kind?: 'star' | 'planet' | 'belt';
   accentHex: string;
   /** Visual radius in 3D scene units (logarithmically compressed for clarity) */
   radius: number;
   /** Semi-major axis in 3D scene units */
   orbitRadius: number;
+  /** Optional inner/outer radii for instanced belt regions */
+  beltRadii?: {
+    inner: number;
+    outer: number;
+  };
   /** Orbital eccentricity (subtle realistic ellipses) */
   eccentricity: number;
   /** Orbital inclination to ecliptic plane (degrees) */
@@ -236,6 +244,34 @@ export const SOLAR_BODIES_3D: CelestialBody3D[] = [
     topicId: 'mars-sample-return',
   },
   {
+    id: 'asteroid-belt',
+    name: 'Asteroid Belt',
+    classification: 'Main Circumstellar Disk',
+    kind: 'belt',
+    accentHex: '#C8B094',
+    radius: 2.2,
+    orbitRadius: 37.1,
+    beltRadii: { inner: 34.4, outer: 39.8 },
+    eccentricity: 0,
+    inclinationDeg: 0,
+    axialTiltDeg: 0,
+    orbitSpeed: 0.045,
+    rotationSpeed: 0,
+    initialAngle: 2.65,
+    moons: [],
+    metrics: {
+      distanceAu: '2.2 – 3.2 AU',
+      orbitalPeriod: '3.3 – 6.0 yr',
+      meanRadius: 'Ceres: 469.7 km',
+      surfaceTemp: '-73 to -108 °C',
+      gravity: 'Ceres: 0.28 m/s²',
+      knownMoons: '1.3M+ Cataloged',
+    },
+    summary:
+      'A vast rocky torus between Mars and Jupiter sculpted by Jovian orbital resonances, containing dwarf planet Ceres alongside Vesta, Pallas, and Hygiea.',
+    topicId: 'inner-rocky-worlds',
+  },
+  {
     id: 'jupiter',
     name: 'Jupiter',
     classification: 'Gas Giant',
@@ -439,6 +475,34 @@ export const SOLAR_BODIES_3D: CelestialBody3D[] = [
     },
     summary:
       'The outermost major planet, swept by supersonic 2,100 km/h methane winds and orbited by Triton—a captured retrograde Kuiper Belt world.',
+    topicId: 'new-horizons-kuiper',
+  },
+  {
+    id: 'kuiper-belt',
+    name: 'Kuiper Belt',
+    classification: 'Trans-Neptunian Ice Disk',
+    kind: 'belt',
+    accentHex: '#93C5FD',
+    radius: 3.4,
+    orbitRadius: 111.0,
+    beltRadii: { inner: 98.0, outer: 124.0 },
+    eccentricity: 0,
+    inclinationDeg: 0,
+    axialTiltDeg: 0,
+    orbitSpeed: 0.012,
+    rotationSpeed: 0,
+    initialAngle: 1.85,
+    moons: [],
+    metrics: {
+      distanceAu: '30 – 50 AU',
+      orbitalPeriod: '165 – 350+ yr',
+      meanRadius: 'Pluto: 1,188 km',
+      surfaceTemp: '-225 to -240 °C',
+      gravity: 'Pluto: 0.62 m/s²',
+      knownMoons: 'Pluto, Eris, Arrokoth',
+    },
+    summary:
+      'An icy outer frontier beyond Neptune preserving primordial frozen volatiles, dwarf planets Pluto, Eris, Makemake, and Haumea, and short-period comets.',
     topicId: 'new-horizons-kuiper',
   },
 ];

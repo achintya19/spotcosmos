@@ -5,16 +5,24 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   ArrowUpRight,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Compass,
   Eye,
   EyeOff,
+  Gauge,
   Globe,
+  Info,
+  Maximize2,
+  Minimize2,
   Orbit,
   Pause,
   Play,
   RotateCcw,
+  SlidersHorizontal,
   Tag,
+  X,
 } from 'lucide-react';
 import {
   SOLAR_BODIES_3D,
@@ -94,7 +102,7 @@ interface BodyRuntime {
   orbitPlane: THREE.Group;
   bodyGroup: THREE.Group;
   tiltGroup: THREE.Group;
-  surfaceMesh: THREE.Mesh;
+  surfaceMesh?: THREE.Mesh;
   cloudMesh?: THREE.Mesh;
   orbitLine?: THREE.LineLoop;
   orbitMaterial?: THREE.LineBasicMaterial;
@@ -115,6 +123,8 @@ export function SolarSystem3DPage() {
   const sceneApiRef = useRef<SceneControlsApi | null>(null);
 
   const [selectedBodyId, setSelectedBodyId] = useState<CelestialBodyId | null>(null);
+  const [infoPanelOpen, setInfoPanelOpen] = useState<boolean>(false);
+  const [infoMinimized, setInfoMinimized] = useState<boolean>(false);
   const [hoveredBodyName, setHoveredBodyName] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [timeSpeed, setTimeSpeed] = useState<number>(1);
@@ -158,7 +168,14 @@ export function SolarSystem3DPage() {
     setSelectedBodyId(id);
     if (id !== null) {
       setActivePreset(null);
+      setInfoPanelOpen(true);
+      // On narrow/mobile screens, auto-collapse the bottom controls dock when opening
+      // the non-overlapping description drawer so the 3D viewport stays tall and unobstructed.
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setDockCollapsed(true);
+      }
     } else {
+      setInfoPanelOpen(false);
       setActivePreset('overview');
     }
     sceneApiRef.current?.focusBody(id);
@@ -166,11 +183,69 @@ export function SolarSystem3DPage() {
 
   const handleCameraPreset = useCallback((preset: CameraPresetId) => {
     setSelectedBodyId(null);
+    setInfoPanelOpen(false);
+    setInfoMinimized(false);
     setActivePreset(preset);
     sceneApiRef.current?.applyPreset(preset);
   }, []);
 
-  // Keyboard shortcuts: Space (Play/Pause), H (Hide/Show Controls), R (Reset Overview)
+  const handleStepBody = useCallback(
+    (direction: -1 | 1) => {
+      const currentIdx = selectedBodyId
+        ? SOLAR_BODIES_3D.findIndex((b) => b.id === selectedBodyId)
+        : -1;
+      const nextIdx =
+        currentIdx === -1
+          ? 0
+          : (currentIdx + direction + SOLAR_BODIES_3D.length) % SOLAR_BODIES_3D.length;
+      handleSelectBody(SOLAR_BODIES_3D[nextIdx].id);
+    },
+    [selectedBodyId, handleSelectBody]
+  );
+
+  const handleCycleSpeed = useCallback(() => {
+    setTimeSpeed((curr) => {
+      const idx = SPEED_OPTIONS.indexOf(curr as (typeof SPEED_OPTIONS)[number]);
+      return SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+    });
+  }, []);
+
+  const handleToggleControls = useCallback(() => {
+    setDockCollapsed((prev) => {
+      const nextCollapsed = !prev;
+      // On mobile (<1024px), expanding controls while description drawer is expanded
+      // minimizes the description card so the 3D model always keeps maximum open area.
+      if (!nextCollapsed && typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setInfoMinimized(true);
+      }
+      return nextCollapsed;
+    });
+  }, []);
+
+  const handleToggleInfoPanel = useCallback(() => {
+    setInfoPanelOpen((prev) => {
+      const nextOpen = !prev;
+      if (nextOpen) {
+        setInfoMinimized(false);
+        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+          setDockCollapsed(true);
+        }
+      }
+      return nextOpen;
+    });
+  }, []);
+
+  const handleToggleMinimizeInfo = useCallback(() => {
+    setInfoMinimized((prev) => {
+      const nextMinimized = !prev;
+      if (!nextMinimized && typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setDockCollapsed(true);
+      }
+      return nextMinimized;
+    });
+  }, []);
+
+  // Keyboard shortcuts: Space (Play/Pause), H (Hide/Show Controls), R/Esc (Overview)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -179,7 +254,7 @@ export function SolarSystem3DPage() {
         e.preventDefault();
         setIsPlaying((p) => !p);
       } else if (e.key === 'h' || e.key === 'H') {
-        setDockCollapsed((c) => !c);
+        handleToggleControls();
       } else if (e.key === 'r' || e.key === 'R') {
         handleCameraPreset('overview');
       } else if (e.key === 'Escape') {
@@ -188,7 +263,7 @@ export function SolarSystem3DPage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleCameraPreset]);
+  }, [handleCameraPreset, handleToggleControls]);
 
   // Mount Three.js high-resolution Solar System once
   useEffect(() => {
@@ -217,6 +292,7 @@ export function SolarSystem3DPage() {
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
+    renderer.domElement.style.touchAction = 'none';
 
     const initialW = Math.max(1, container.clientWidth);
     const initialH = Math.max(1, container.clientHeight);
@@ -227,7 +303,7 @@ export function SolarSystem3DPage() {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x03050c);
-    scene.fog = new THREE.FogExp2(0x03050c, 0.00145);
+    scene.fog = new THREE.FogExp2(0x03050c, 0.00135);
 
     // Subtle procedural studio environment for metallic/icy rim speculars
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -236,15 +312,21 @@ export function SolarSystem3DPage() {
     scene.environmentIntensity = 0.22;
     pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(46, initialW / initialH, 0.15, 1600);
-    camera.position.set(0, 56, 118);
+    const getPortraitBoost = (w: number, h: number) => {
+      const aspect = w / Math.max(1, h);
+      return aspect < 0.88 ? Math.min(1.55, 0.94 / Math.max(aspect, 0.45)) : 1;
+    };
+
+    const initialBoost = getPortraitBoost(initialW, initialH);
+    const camera = new THREE.PerspectiveCamera(46, initialW / initialH, 0.15, 1800);
+    camera.position.set(0, 56 * initialBoost, 118 * initialBoost);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.055;
     controls.enablePan = true;
     controls.minDistance = 2.1;
-    controls.maxDistance = 320;
+    controls.maxDistance = 380;
     controls.target.set(0, 0, 0);
     controls.update();
 
@@ -296,7 +378,6 @@ export function SolarSystem3DPage() {
         const theta = rng() * Math.PI * 2;
         let phi: number;
         if (isMilkyWay) {
-          // Concentrate stars along a gently inclined galactic band
           const spread = (rng() + rng() + rng() - 1.5) * 0.24;
           phi = Math.PI * 0.5 + spread + Math.sin(theta + 0.6) * 0.34;
         } else {
@@ -333,7 +414,7 @@ export function SolarSystem3DPage() {
       scene.add(stars);
     }
 
-    // 2. Build Sun + 8 Planets + Moons + Rings + Precision Orbit Paths
+    // 2. Build Sun + 8 Planets + Moons + Rings + Selectable Asteroid & Kuiper Belts
     const bodyRuntimes: BodyRuntime[] = [];
     const runtimeById = new Map<CelestialBodyId, BodyRuntime>();
     const raycastProxies: THREE.Mesh[] = [];
@@ -357,198 +438,192 @@ export function SolarSystem3DPage() {
       tiltGroup.rotation.z = THREE.MathUtils.degToRad(spec.axialTiltDeg);
       bodyGroup.add(tiltGroup);
 
-      const texSet = createPlanetTextures(spec.id, maxAnisotropy);
-      track(texSet.map);
-      if (texSet.bumpMap) track(texSet.bumpMap);
-      if (texSet.roughnessMap) track(texSet.roughnessMap);
-      if (texSet.cloudsMap) track(texSet.cloudsMap);
-
-      let surfaceMesh: THREE.Mesh;
+      let surfaceMesh: THREE.Mesh | undefined;
       let cloudMesh: THREE.Mesh | undefined;
+      const moonRuntimes: MoonRuntime[] = [];
 
-      if (spec.id === 'sun') {
-        solarShaderMat = track(createSolarPhotosphereMaterial(texSet.map));
-        surfaceMesh = new THREE.Mesh(sharedSphereHi, solarShaderMat);
-        surfaceMesh.scale.setScalar(spec.radius);
-        tiltGroup.add(surfaceMesh);
+      if (spec.kind !== 'belt') {
+        const texSet = createPlanetTextures(spec.id, maxAnisotropy);
+        track(texSet.map);
+        if (texSet.bumpMap) track(texSet.bumpMap);
+        if (texSet.roughnessMap) track(texSet.roughnessMap);
+        if (texSet.cloudsMap) track(texSet.cloudsMap);
 
-        // Multi-layered volumetric solar corona halo
-        const coronaTex = track(
-          createRadialGlowTexture(
-            'rgba(255, 245, 200, 0.95)',
-            'rgba(255, 168, 42, 0.42)',
-            'rgba(255, 92, 12, 0.08)',
-            256
-          )
-        );
-        const coronaMat = track(
-          new THREE.SpriteMaterial({
-            map: coronaTex,
-            transparent: true,
-            depthWrite: false,
-            blending: THREE.AdditiveBlending,
-          })
-        );
-        sunCoronaSprite = new THREE.Sprite(coronaMat);
-        sunCoronaSprite.scale.setScalar(spec.radius * 4.4);
-        bodyGroup.add(sunCoronaSprite);
+        if (spec.id === 'sun') {
+          solarShaderMat = track(createSolarPhotosphereMaterial(texSet.map));
+          surfaceMesh = new THREE.Mesh(sharedSphereHi, solarShaderMat);
+          surfaceMesh.scale.setScalar(spec.radius);
+          tiltGroup.add(surfaceMesh);
 
-        const outerHaloTex = track(
-          createRadialGlowTexture(
-            'rgba(255, 210, 120, 0.3)',
-            'rgba(255, 130, 35, 0.1)',
-            'rgba(180, 60, 10, 0.015)',
-            256
-          )
-        );
-        const outerHaloMat = track(
-          new THREE.SpriteMaterial({
-            map: outerHaloTex,
-            transparent: true,
-            depthWrite: false,
-            blending: THREE.AdditiveBlending,
-          })
-        );
-        const outerHalo = new THREE.Sprite(outerHaloMat);
-        outerHalo.scale.setScalar(spec.radius * 8.2);
-        bodyGroup.add(outerHalo);
-      } else {
-        const isGasGiant =
-          spec.id === 'jupiter' ||
-          spec.id === 'saturn' ||
-          spec.id === 'uranus' ||
-          spec.id === 'neptune';
-
-        const mat = track(
-          new THREE.MeshStandardMaterial({
-            map: texSet.map,
-            bumpMap: texSet.bumpMap,
-            bumpScale: spec.id === 'mercury' || spec.id === 'mars' ? 0.065 : 0.022,
-            roughnessMap: texSet.roughnessMap,
-            roughness: spec.id === 'earth' ? 0.95 : isGasGiant ? 0.72 : 0.88,
-            metalness: 0.04,
-          })
-        );
-
-        surfaceMesh = new THREE.Mesh(sharedSphereHi, mat);
-        surfaceMesh.scale.setScalar(spec.radius);
-        // Gas giants exhibit authentic slight polar oblateness
-        if (spec.id === 'saturn') {
-          surfaceMesh.scale.set(spec.radius, spec.radius * 0.91, spec.radius);
-        } else if (spec.id === 'jupiter') {
-          surfaceMesh.scale.set(spec.radius, spec.radius * 0.94, spec.radius);
-        }
-        surfaceMesh.castShadow = !isSoftwareGl;
-        surfaceMesh.receiveShadow = !isSoftwareGl;
-        tiltGroup.add(surfaceMesh);
-
-        // Earth's independent swirling 3D cloud deck
-        if (spec.id === 'earth' && texSet.cloudsMap) {
-          const cloudMat = track(
-            new THREE.MeshStandardMaterial({
-              map: texSet.cloudsMap,
-              transparent: true,
-              opacity: 0.9,
-              roughness: 0.85,
-              metalness: 0.0,
-              depthWrite: false,
-            })
-          );
-          cloudMesh = new THREE.Mesh(sharedSphereHi, cloudMat);
-          cloudMesh.scale.setScalar(spec.radius * 1.018);
-          tiltGroup.add(cloudMesh);
-        }
-
-        // Rayleigh/Fresnel atmosphere limb glow
-        if (spec.atmosphereColor && spec.atmosphereOpacity) {
-          const atmoMat = track(
-            createAtmosphereMaterial(spec.atmosphereColor, spec.atmosphereOpacity)
-          );
-          const atmoMesh = new THREE.Mesh(sharedSphereHi, atmoMat);
-          atmoMesh.scale.setScalar(spec.radius * 1.055);
-          tiltGroup.add(atmoMesh);
-        }
-
-        // Planetary Rings (Saturn & Uranus) with accurate radial UV mapping
-        if (spec.rings) {
-          const ringTex = track(
-            createPlanetaryRingTexture(spec.rings.style, maxAnisotropy)
-          );
-          const ringGeom = track(
-            buildRadialRingGeometry(
-              spec.radius * spec.rings.innerScale,
-              spec.radius * spec.rings.outerScale,
-              144
+          const coronaTex = track(
+            createRadialGlowTexture(
+              'rgba(255, 245, 200, 0.95)',
+              'rgba(255, 168, 42, 0.42)',
+              'rgba(255, 92, 12, 0.08)',
+              256
             )
           );
-          const ringMat = track(
-            new THREE.MeshStandardMaterial({
-              map: ringTex,
+          const coronaMat = track(
+            new THREE.SpriteMaterial({
+              map: coronaTex,
               transparent: true,
-              side: THREE.DoubleSide,
-              roughness: 0.78,
-              metalness: 0.05,
               depthWrite: false,
-              alphaTest: 0.01,
+              blending: THREE.AdditiveBlending,
             })
           );
-          const ringMesh = new THREE.Mesh(ringGeom, ringMat);
-          ringMesh.rotation.x = Math.PI / 2;
-          ringMesh.receiveShadow = !isSoftwareGl;
-          tiltGroup.add(ringMesh);
+          sunCoronaSprite = new THREE.Sprite(coronaMat);
+          sunCoronaSprite.scale.setScalar(spec.radius * 4.4);
+          bodyGroup.add(sunCoronaSprite);
+
+          const outerHaloTex = track(
+            createRadialGlowTexture(
+              'rgba(255, 210, 120, 0.3)',
+              'rgba(255, 130, 35, 0.1)',
+              'rgba(180, 60, 10, 0.015)',
+              256
+            )
+          );
+          const outerHaloMat = track(
+            new THREE.SpriteMaterial({
+              map: outerHaloTex,
+              transparent: true,
+              depthWrite: false,
+              blending: THREE.AdditiveBlending,
+            })
+          );
+          const outerHalo = new THREE.Sprite(outerHaloMat);
+          outerHalo.scale.setScalar(spec.radius * 8.2);
+          bodyGroup.add(outerHalo);
+        } else {
+          const isGasGiant =
+            spec.id === 'jupiter' ||
+            spec.id === 'saturn' ||
+            spec.id === 'uranus' ||
+            spec.id === 'neptune';
+
+          const mat = track(
+            new THREE.MeshStandardMaterial({
+              map: texSet.map,
+              bumpMap: texSet.bumpMap,
+              bumpScale: spec.id === 'mercury' || spec.id === 'mars' ? 0.065 : 0.022,
+              roughnessMap: texSet.roughnessMap,
+              roughness: spec.id === 'earth' ? 0.95 : isGasGiant ? 0.72 : 0.88,
+              metalness: 0.04,
+            })
+          );
+
+          surfaceMesh = new THREE.Mesh(sharedSphereHi, mat);
+          surfaceMesh.scale.setScalar(spec.radius);
+          if (spec.id === 'saturn') {
+            surfaceMesh.scale.set(spec.radius, spec.radius * 0.91, spec.radius);
+          } else if (spec.id === 'jupiter') {
+            surfaceMesh.scale.set(spec.radius, spec.radius * 0.94, spec.radius);
+          }
+          surfaceMesh.castShadow = !isSoftwareGl;
+          surfaceMesh.receiveShadow = !isSoftwareGl;
+          tiltGroup.add(surfaceMesh);
+
+          if (spec.id === 'earth' && texSet.cloudsMap) {
+            const cloudMat = track(
+              new THREE.MeshStandardMaterial({
+                map: texSet.cloudsMap,
+                transparent: true,
+                opacity: 0.9,
+                roughness: 0.85,
+                metalness: 0.0,
+                depthWrite: false,
+              })
+            );
+            cloudMesh = new THREE.Mesh(sharedSphereHi, cloudMat);
+            cloudMesh.scale.setScalar(spec.radius * 1.018);
+            tiltGroup.add(cloudMesh);
+          }
+
+          if (spec.atmosphereColor && spec.atmosphereOpacity) {
+            const atmoMat = track(
+              createAtmosphereMaterial(spec.atmosphereColor, spec.atmosphereOpacity)
+            );
+            const atmoMesh = new THREE.Mesh(sharedSphereHi, atmoMat);
+            atmoMesh.scale.setScalar(spec.radius * 1.055);
+            tiltGroup.add(atmoMesh);
+          }
+
+          if (spec.rings) {
+            const ringTex = track(createPlanetaryRingTexture(spec.rings.style, maxAnisotropy));
+            const ringGeom = track(
+              buildRadialRingGeometry(
+                spec.radius * spec.rings.innerScale,
+                spec.radius * spec.rings.outerScale,
+                144
+              )
+            );
+            const ringMat = track(
+              new THREE.MeshStandardMaterial({
+                map: ringTex,
+                transparent: true,
+                side: THREE.DoubleSide,
+                roughness: 0.78,
+                metalness: 0.05,
+                depthWrite: false,
+                alphaTest: 0.01,
+              })
+            );
+            const ringMesh = new THREE.Mesh(ringGeom, ringMat);
+            ringMesh.rotation.x = Math.PI / 2;
+            ringMesh.receiveShadow = !isSoftwareGl;
+            tiltGroup.add(ringMesh);
+          }
+        }
+
+        // Orbiting 3D Moons with fine orbital paths
+        for (const m of spec.moons) {
+          const moonPlane = new THREE.Group();
+          moonPlane.rotation.z = THREE.MathUtils.degToRad(m.inclinationDeg);
+          bodyGroup.add(moonPlane);
+
+          const mPts: THREE.Vector3[] = [];
+          for (let seg = 0; seg < 64; seg++) {
+            const a = (seg / 64) * Math.PI * 2;
+            mPts.push(new THREE.Vector3(Math.cos(a) * m.orbitRadius, 0, Math.sin(a) * m.orbitRadius));
+          }
+          const mLineGeom = track(new THREE.BufferGeometry().setFromPoints(mPts));
+          const mLineMat = track(
+            new THREE.LineBasicMaterial({
+              color: 0x94a3b8,
+              transparent: true,
+              opacity: 0.16,
+            })
+          );
+          const mLine = new THREE.LineLoop(mLineGeom, mLineMat);
+          moonPlane.add(mLine);
+
+          const mMat = track(
+            new THREE.MeshStandardMaterial({
+              color: m.color,
+              roughness: 0.9,
+              metalness: 0.04,
+            })
+          );
+          const mMesh = new THREE.Mesh(sharedSphereMoon, mMat);
+          mMesh.scale.setScalar(m.radius);
+          mMesh.position.set(
+            Math.cos(m.initialAngle) * m.orbitRadius,
+            0,
+            Math.sin(m.initialAngle) * m.orbitRadius
+          );
+          moonPlane.add(mMesh);
+
+          moonRuntimes.push({
+            pivot: moonPlane,
+            mesh: mMesh,
+            angle: m.initialAngle,
+            orbitSpeed: m.orbitSpeed,
+            orbitRadius: m.orbitRadius,
+          });
         }
       }
 
-      // Orbiting 3D Moons with fine orbital paths
-      const moonRuntimes: MoonRuntime[] = [];
-      for (const m of spec.moons) {
-        const moonPlane = new THREE.Group();
-        moonPlane.rotation.z = THREE.MathUtils.degToRad(m.inclinationDeg);
-        bodyGroup.add(moonPlane);
-
-        // Subtle lunar orbit circle
-        const mPts: THREE.Vector3[] = [];
-        for (let seg = 0; seg < 64; seg++) {
-          const a = (seg / 64) * Math.PI * 2;
-          mPts.push(new THREE.Vector3(Math.cos(a) * m.orbitRadius, 0, Math.sin(a) * m.orbitRadius));
-        }
-        const mLineGeom = track(new THREE.BufferGeometry().setFromPoints(mPts));
-        const mLineMat = track(
-          new THREE.LineBasicMaterial({
-            color: 0x94a3b8,
-            transparent: true,
-            opacity: 0.16,
-          })
-        );
-        const mLine = new THREE.LineLoop(mLineGeom, mLineMat);
-        moonPlane.add(mLine);
-
-        const mMat = track(
-          new THREE.MeshStandardMaterial({
-            color: m.color,
-            roughness: 0.9,
-            metalness: 0.04,
-          })
-        );
-        const mMesh = new THREE.Mesh(sharedSphereMoon, mMat);
-        mMesh.scale.setScalar(m.radius);
-        mMesh.position.set(
-          Math.cos(m.initialAngle) * m.orbitRadius,
-          0,
-          Math.sin(m.initialAngle) * m.orbitRadius
-        );
-        moonPlane.add(mMesh);
-
-        moonRuntimes.push({
-          pivot: moonPlane,
-          mesh: mMesh,
-          angle: m.initialAngle,
-          orbitSpeed: m.orbitSpeed,
-          orbitRadius: m.orbitRadius,
-        });
-      }
-
-      // Precision Elliptical Planetary Orbit Ring
+      // Precision Elliptical Planetary Orbit Ring / Belt Reference Track
       let orbitLine: THREE.LineLoop | undefined;
       let orbitMaterial: THREE.LineBasicMaterial | undefined;
       if (spec.orbitRadius > 0) {
@@ -566,19 +641,30 @@ export function SolarSystem3DPage() {
           new THREE.LineBasicMaterial({
             color: new THREE.Color(spec.accentHex),
             transparent: true,
-            opacity: 0.24,
+            opacity: spec.kind === 'belt' ? 0.1 : 0.24,
           })
         );
         orbitLine = new THREE.LineLoop(lineGeom, orbitMaterial);
         orbitPlane.add(orbitLine);
       }
 
-      // Invisible oversized raycast proxy on layer 1 for effortless planet clicking
-      const hitProxy = new THREE.Mesh(sharedHitSphere, sharedHitMat);
-      hitProxy.scale.setScalar(Math.max(spec.radius * 1.45, 1.55));
-      hitProxy.layers.set(1);
-      hitProxy.userData.bodyId = spec.id;
-      bodyGroup.add(hitProxy);
+      // Invisible oversized raycast proxy on layer 1 (sphere for planets/Sun, torus for belts)
+      let hitProxy: THREE.Mesh;
+      if (spec.kind === 'belt' && spec.beltRadii) {
+        const tubeRadius = Math.max(1.8, (spec.beltRadii.outer - spec.beltRadii.inner) * 0.45);
+        const beltTorusGeom = track(new THREE.TorusGeometry(spec.orbitRadius, tubeRadius, 8, 56));
+        hitProxy = new THREE.Mesh(beltTorusGeom, sharedHitMat);
+        hitProxy.rotation.x = Math.PI / 2;
+        hitProxy.layers.set(1);
+        hitProxy.userData.bodyId = spec.id;
+        orbitPlane.add(hitProxy);
+      } else {
+        hitProxy = new THREE.Mesh(sharedHitSphere, sharedHitMat);
+        hitProxy.scale.setScalar(Math.max(spec.radius * 1.55, 1.9));
+        hitProxy.layers.set(1);
+        hitProxy.userData.bodyId = spec.id;
+        bodyGroup.add(hitProxy);
+      }
       raycastProxies.push(hitProxy);
 
       // Position at initial orbital anomaly
@@ -686,25 +772,29 @@ export function SolarSystem3DPage() {
       scene.add(kuiperBeltMesh);
     }
 
-    // Pre-warm shaders once on hardware GPUs
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
     }
+
+    // Track current viewport dimensions for ResizeObserver & portrait framing
+    let viewW = initialW;
+    let viewH = initialH;
 
     // Smooth camera fly-to transition state (exponentially damped, cancelled on user drag)
     const camTransition = {
       active: false,
       targetBodyId: null as CelestialBodyId | null,
-      goalPos: new THREE.Vector3(0, 56, 118),
+      goalPos: new THREE.Vector3(0, 56 * initialBoost, 118 * initialBoost),
       goalTarget: new THREE.Vector3(0, 0, 0),
     };
 
     const startFlyToBody = (id: CelestialBodyId | null) => {
+      const boost = getPortraitBoost(viewW, viewH);
       if (id === null) {
         camTransition.active = true;
         camTransition.targetBodyId = null;
         camTransition.goalTarget.set(0, 0, 0);
-        camTransition.goalPos.set(0, 56, 118);
+        camTransition.goalPos.set(0, 56 * boost, 118 * boost);
         return;
       }
       const rt = runtimeById.get(id);
@@ -714,10 +804,25 @@ export function SolarSystem3DPage() {
       camTransition.targetBodyId = id;
       camTransition.goalTarget.copy(_worldPos);
 
-      // Compute graceful offset distance proportional to planet/ring radius
+      if (rt.spec.kind === 'belt') {
+        // Grazing orbital view along the rocky asteroid / icy Kuiper field
+        const dist = (id === 'asteroid-belt' ? 16.5 : 32) * Math.min(boost, 1.25);
+        const tangentDir = _worldPos
+          .clone()
+          .normalize()
+          .applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.95);
+        camTransition.goalPos.set(
+          _worldPos.x + tangentDir.x * dist,
+          _worldPos.y + dist * 0.42,
+          _worldPos.z + tangentDir.z * dist
+        );
+        return;
+      }
+
       const ringMult = rt.spec.rings ? rt.spec.rings.outerScale : 1;
-      const dist = Math.max(rt.spec.radius * ringMult * 3.1, id === 'sun' ? 22 : 4.8);
-      // Approach from sunlit-side three-quarter angle for cinematic terminator contrast
+      const dist =
+        Math.max(rt.spec.radius * ringMult * 3.15, id === 'sun' ? 22 : 4.9) *
+        Math.min(boost, 1.25);
       const radialDir =
         id === 'sun'
           ? new THREE.Vector3(0.45, 0.28, 0.85).normalize()
@@ -730,15 +835,16 @@ export function SolarSystem3DPage() {
     };
 
     const applyPreset = (preset: CameraPresetId) => {
+      const boost = getPortraitBoost(viewW, viewH);
       camTransition.active = true;
       camTransition.targetBodyId = null;
       camTransition.goalTarget.set(0, 0, 0);
       if (preset === 'overview') {
-        camTransition.goalPos.set(0, 56, 118);
+        camTransition.goalPos.set(0, 56 * boost, 118 * boost);
       } else if (preset === 'top') {
-        camTransition.goalPos.set(0, 178, 12);
+        camTransition.goalPos.set(0, 178 * boost, 12);
       } else if (preset === 'inner') {
-        camTransition.goalPos.set(16, 22, 42);
+        camTransition.goalPos.set(16 * boost, 22 * boost, 42 * boost);
       }
     };
 
@@ -752,23 +858,28 @@ export function SolarSystem3DPage() {
     if (requestedBody && SOLAR_BODY_MAP.has(requestedBody as CelestialBodyId)) {
       const validId = requestedBody as CelestialBodyId;
       setSelectedBodyId(validId);
+      setInfoPanelOpen(true);
       setActivePreset(null);
+      if (window.innerWidth < 1024) {
+        setDockCollapsed(true);
+      }
       simStateRef.current.selectedBodyId = validId;
       startFlyToBody(validId);
     }
 
-    // Cancel scripted camera fly-to as soon as user starts manual drag/zoom
     const onControlStart = () => {
       camTransition.active = false;
     };
     controls.addEventListener('start', onControlStart);
 
-    // Throttled Raycasting on layer 1 (hit proxies) for hover highlight & click-to-focus
+    // Throttled Raycasting on layer 1 with multi-touch pinch guard
     const raycaster = new THREE.Raycaster();
     raycaster.layers.set(1);
     let hoveredBodyId: CelestialBodyId | null = null;
     let lastHoverCheck = 0;
     let pointerDownPos = { x: 0, y: 0 };
+    const activePointers = new Set<number>();
+    let wasMultiTouch = false;
 
     const updateRayMouse = (e: PointerEvent) => {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -777,6 +888,7 @@ export function SolarSystem3DPage() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const now = performance.now();
       if (now - lastHoverCheck < 50) return;
       lastHoverCheck = now;
@@ -793,28 +905,55 @@ export function SolarSystem3DPage() {
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      pointerDownPos = { x: e.clientX, y: e.clientY };
+      activePointers.add(e.pointerId);
+      if (activePointers.size > 1) {
+        wasMultiTouch = true;
+      } else {
+        wasMultiTouch = false;
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+      }
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      activePointers.delete(e.pointerId);
+      if (wasMultiTouch) {
+        if (activePointers.size === 0) wasMultiTouch = false;
+        return;
+      }
       const dx = e.clientX - pointerDownPos.x;
       const dy = e.clientY - pointerDownPos.y;
-      if (dx * dx + dy * dy > 36) return; // Ignore orbit drags
+      if (dx * dx + dy * dy > 64) return; // Ignore orbit drags
       updateRayMouse(e);
       raycaster.setFromCamera(_rayMouse, camera);
       const hits = raycaster.intersectObjects(raycastProxies, false);
       if (hits.length > 0) {
-        const hitId = hits[0].object.userData.bodyId as CelestialBodyId;
+        // Prefer direct planet/Sun hits over background belt torus hits
+        const preferredHit =
+          hits.find((h) => {
+            const bid = h.object.userData.bodyId as CelestialBodyId;
+            return SOLAR_BODY_MAP.get(bid)?.kind !== 'belt';
+          }) ?? hits[0];
+        const hitId = preferredHit.object.userData.bodyId as CelestialBodyId;
         setSelectedBodyId(hitId);
+        setInfoPanelOpen(true);
         setActivePreset(null);
+        if (window.innerWidth < 1024) {
+          setDockCollapsed(true);
+        }
         startFlyToBody(hitId);
       }
+    };
+
+    const onPointerCancel = (e: PointerEvent) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0) wasMultiTouch = false;
     };
 
     renderer.domElement.style.cursor = 'grab';
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
+    renderer.domElement.addEventListener('pointercancel', onPointerCancel);
 
     // WebGL Context Loss Resilience
     const onContextLost = (e: Event) => {
@@ -827,9 +966,8 @@ export function SolarSystem3DPage() {
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
-    // Responsive ResizeObserver
-    let viewW = initialW;
-    let viewH = initialH;
+    // Responsive ResizeObserver — seamlessly re-centers the 3D viewport when the
+    // non-blocking description drawer opens/closes on mobile or desktop.
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = Math.max(1, Math.floor(entry.contentRect.width));
@@ -877,7 +1015,6 @@ export function SolarSystem3DPage() {
       const sim = simStateRef.current;
       const simDt = sim.isPlaying && !prefersReducedMotion ? dt * sim.timeSpeed : 0;
 
-      // Animate Sun photosphere turbulence & subtle corona breathing
       if (solarShaderMat) {
         solarShaderMat.uniforms.uTime.value = elapsed;
       }
@@ -886,19 +1023,18 @@ export function SolarSystem3DPage() {
         sunCoronaSprite.scale.setScalar(6.2 * 4.4 * pulse);
       }
 
-      // Gently drift asteroid & Kuiper belts
       if (simDt > 0) {
         mainBeltMesh.rotation.y += simDt * 0.045;
         kuiperBeltMesh.rotation.y += simDt * 0.012;
       }
 
-      // Advance orbital anomalies, axial rotations, cloud decks, and moons
       for (const rt of bodyRuntimes) {
         rt.bodyGroup.getWorldPosition(rt.prevWorldPos);
 
         if (simDt > 0) {
           if (rt.spec.orbitRadius > 0) {
-            rt.angle += rt.spec.orbitSpeed * simDt;
+            // Note: belt instanced meshes rotate in +Y, which moves points clockwise in XZ (angle - dt)
+            rt.angle += (rt.spec.kind === 'belt' ? -rt.spec.orbitSpeed : rt.spec.orbitSpeed) * simDt;
             const a = rt.spec.orbitRadius;
             const b = a * Math.sqrt(1 - rt.spec.eccentricity * rt.spec.eccentricity);
             const cOffset = a * rt.spec.eccentricity;
@@ -909,7 +1045,9 @@ export function SolarSystem3DPage() {
             );
           }
 
-          rt.surfaceMesh.rotation.y += rt.spec.rotationSpeed * simDt;
+          if (rt.surfaceMesh) {
+            rt.surfaceMesh.rotation.y += rt.spec.rotationSpeed * simDt;
+          }
           if (rt.cloudMesh) {
             rt.cloudMesh.rotation.y += rt.spec.rotationSpeed * 1.28 * simDt;
           }
@@ -925,21 +1063,20 @@ export function SolarSystem3DPage() {
           }
         }
 
-        // Orbit path visibility & hover/selected emphasis
         if (rt.orbitLine && rt.orbitMaterial) {
-          rt.orbitLine.visible = sim.showOrbits;
           const isEmphasized =
             sim.selectedBodyId === rt.spec.id || hoveredBodyId === rt.spec.id;
+          rt.orbitLine.visible = sim.showOrbits || (rt.spec.kind === 'belt' && isEmphasized);
+          const baseOpacity = rt.spec.kind === 'belt' ? 0.09 : 0.22;
           rt.orbitMaterial.opacity = THREE.MathUtils.damp(
             rt.orbitMaterial.opacity,
-            isEmphasized ? 0.78 : 0.22,
+            isEmphasized ? 0.78 : baseOpacity,
             8,
             dt
           );
         }
       }
 
-      // Keep camera locked smoothly onto moving focused planet while respecting user orbit drag
       const focusedId = sim.selectedBodyId;
       if (focusedId) {
         const rt = runtimeById.get(focusedId);
@@ -959,7 +1096,6 @@ export function SolarSystem3DPage() {
         }
       }
 
-      // Smooth damped camera preset / focus fly-to
       if (camTransition.active) {
         _desiredTarget.copy(camTransition.goalTarget);
         _desiredCamPos.copy(camTransition.goalPos);
@@ -987,13 +1123,18 @@ export function SolarSystem3DPage() {
       for (const rt of bodyRuntimes) {
         const el = labelElsRef.current[rt.spec.id];
         if (!el) continue;
-        if (!sim.showLabels) {
+        // Keep close-ups clean: when focused on a single planet, hide unselected belt labels
+        const hideForFocus =
+          rt.spec.kind === 'belt' &&
+          sim.selectedBodyId !== null &&
+          sim.selectedBodyId !== rt.spec.id;
+        if (!sim.showLabels || hideForFocus) {
           el.style.opacity = '0';
           el.style.pointerEvents = 'none';
           continue;
         }
         rt.bodyGroup.getWorldPosition(_projVec);
-        _projVec.y += rt.spec.radius * 1.25 + 0.6;
+        _projVec.y += rt.spec.kind === 'belt' ? 2.4 : rt.spec.radius * 1.25 + 0.6;
         _projVec.project(camera);
 
         if (_projVec.z > 1 || _projVec.z < -1) {
@@ -1002,7 +1143,7 @@ export function SolarSystem3DPage() {
         } else {
           const sx = (_projVec.x * 0.5 + 0.5) * viewW;
           const sy = (-_projVec.y * 0.5 + 0.5) * viewH;
-          if (sx < -40 || sx > viewW + 40 || sy < -30 || sy > viewH + 30) {
+          if (sx < 16 || sx > viewW - 16 || sy < 52 || sy > viewH - 56) {
             el.style.opacity = '0';
             el.style.pointerEvents = 'none';
           } else {
@@ -1037,6 +1178,7 @@ export function SolarSystem3DPage() {
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      renderer.domElement.removeEventListener('pointercancel', onPointerCancel);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       for (const res of disposables) {
@@ -1054,355 +1196,572 @@ export function SolarSystem3DPage() {
   return (
     <section
       aria-label="Interactive 3D Solar System Model"
-      className="relative w-full h-[calc(100vh-4rem)] overflow-hidden bg-[#03050C] select-none"
+      className="flex flex-col lg:flex-row w-full h-[calc(100dvh-4rem)] overflow-hidden bg-[#03050C] select-none"
     >
-      {/* Dedicated isolated WebGL canvas container (zero sibling DOM clutter) */}
-      <div ref={canvasMountRef} className="absolute inset-0 w-full h-full" />
+      {/* DEDICATED 3D WEBGL VIEWPORT (100% Unobstructed — Descriptions Render Outside This Box) */}
+      <div className="relative flex-1 min-h-0 min-w-0 overflow-hidden bg-[#03050C]">
+        {/* Isolated WebGL canvas mount */}
+        <div ref={canvasMountRef} className="absolute inset-0 w-full h-full touch-none" />
 
-      {/* Projected Semantic DOM Planet Labels (Zero Canvas Text Artifacts) */}
-      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-        {SOLAR_BODIES_3D.map((body) => {
-          const isSelected = selectedBodyId === body.id;
-          return (
-            <button
-              key={body.id}
-              ref={(el) => {
-                labelElsRef.current[body.id] = el;
-              }}
-              type="button"
-              onClick={() => handleSelectBody(body.id)}
-              style={{ opacity: 0, willChange: 'transform, opacity' }}
-              className={`absolute top-0 left-0 inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-medium tracking-wide transition-colors cursor-pointer ${
-                isSelected
-                  ? 'text-white bg-[#0B1222]/95 border border-emerald-400/70 rounded'
-                  : 'text-slate-200 hover:text-white bg-[#050812]/72 border border-white/10 rounded'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="w-1.5 h-1.5 rounded-full shrink-0"
-                style={{ backgroundColor: body.accentHex }}
-              />
-              <span className="whitespace-nowrap">{body.name}</span>
-            </button>
-          );
-        })}
-      </div>
+        {/* Projected Semantic DOM Planet & Belt Labels */}
+        <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+          {SOLAR_BODIES_3D.map((body) => {
+            const isSelected = selectedBodyId === body.id;
+            return (
+              <button
+                key={body.id}
+                ref={(el) => {
+                  labelElsRef.current[body.id] = el;
+                }}
+                type="button"
+                onClick={() => handleSelectBody(body.id)}
+                style={{ opacity: 0, willChange: 'transform, opacity' }}
+                className={`absolute top-0 left-0 inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium tracking-wide transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'text-white bg-[#0B1222]/95 border border-emerald-400/80 rounded'
+                    : 'text-slate-200 hover:text-white bg-[#050812]/80 border border-white/12 rounded'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full shrink-0"
+                  style={{ backgroundColor: body.accentHex }}
+                />
+                <span className="whitespace-nowrap">{body.name}</span>
+              </button>
+            );
+          })}
+        </div>
 
-      {/* Fallback overlays if WebGL is unavailable or context is temporarily lost */}
-      {(webglUnsupported || contextLost) && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#040710]/95 px-6 text-center">
-          <div className="max-w-md rounded-xl border border-white/15 bg-[#090F1E] p-8">
-            <Globe className="w-8 h-8 text-emerald-400 mx-auto mb-3" />
-            <h1 className="font-display text-xl font-semibold text-white">
-              {contextLost ? 'Restoring 3D WebGL Context' : 'WebGL 3D Viewport Unavailable'}
+        {/* Fallback overlays if WebGL is unavailable or context is temporarily lost */}
+        {(webglUnsupported || contextLost) && (
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#040710]/95 px-6 text-center">
+            <div className="max-w-md rounded-xl border border-white/15 bg-[#090F1E] p-8">
+              <Globe className="w-8 h-8 text-emerald-400 mx-auto mb-3" />
+              <h1 className="font-display text-xl font-semibold text-white">
+                {contextLost ? 'Restoring 3D WebGL Context' : 'WebGL 3D Viewport Unavailable'}
+              </h1>
+              <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                {contextLost
+                  ? 'Your graphics context was interrupted. Reloading the 3D Solar System simulation...'
+                  : 'Hardware-accelerated WebGL is required for the interactive 3D Solar System. You can still inspect planetary data on the Solar System page.'}
+              </p>
+              <a
+                href={ROUTES.category('solar-system')}
+                className="mt-5 inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-md transition-colors"
+              >
+                <span>Open Solar System Reference</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* Minimal Single-Line Top Bar (Zero Viewport Clutter) */}
+        <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+          <div className="pointer-events-auto inline-flex items-center gap-2.5 min-w-0 px-3 py-1.5 rounded-lg border border-white/12 bg-[#070B16]/88">
+            <h1 className="font-display text-xs sm:text-sm font-semibold text-white whitespace-nowrap truncate">
+              {focusedBody ? focusedBody.name : '3D Solar System'}
             </h1>
-            <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              {contextLost
-                ? 'Your graphics context was interrupted. Reloading the 3D Solar System simulation...'
-                : 'Hardware-accelerated WebGL is required for the interactive 3D Solar System. You can still inspect planetary data on the Solar System page.'}
-            </p>
-            <a
-              href={ROUTES.category('solar-system')}
-              className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-md transition-colors"
-            >
-              <span>Open Solar System Reference</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            <span aria-hidden="true" className="text-slate-600 text-xs">
+              ·
+            </span>
+            <span className="font-mono tabular-nums text-[11px] text-slate-300 whitespace-nowrap">
+              {hoveredBodyName
+                ? hoveredBodyName
+                : isPlaying
+                  ? `${timeSpeed}×`
+                  : 'Paused'}
+            </span>
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+            {focusedBody && !infoPanelOpen && (
+              <button
+                type="button"
+                onClick={handleToggleInfoPanel}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Info className="w-3.5 h-3.5" />
+                <span>Details</span>
+              </button>
+            )}
+            {/* Desktop Minimized Description Pill (reclaims 100% 3D viewport width while keeping one-click expand) */}
+            {focusedBody && infoPanelOpen && infoMinimized && (
+              <div className="hidden lg:inline-flex items-center gap-1 p-1 rounded-lg bg-[#070B16]/95 border border-emerald-400/50 shadow-lg">
+                <button
+                  type="button"
+                  onClick={handleToggleMinimizeInfo}
+                  aria-label={`Expand ${focusedBody.name} description card`}
+                  className="inline-flex items-center gap-2 min-h-[34px] px-2.5 rounded-md text-xs font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: focusedBody.accentHex }}
+                  />
+                  <span>{focusedBody.name}</span>
+                  <span className="text-emerald-400 inline-flex items-center gap-1 ml-0.5">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>Expand</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepBody(-1)}
+                  aria-label="Previous celestial body"
+                  className="inline-flex items-center justify-center min-h-[34px] min-w-[32px] rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepBody(1)}
+                  aria-label="Next celestial body"
+                  className="inline-flex items-center justify-center min-h-[34px] min-w-[32px] rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInfoPanelOpen(false)}
+                  aria-label="Close description card"
+                  className="inline-flex items-center justify-center min-h-[34px] min-w-[32px] rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+            {focusedBody && (
+              <button
+                type="button"
+                onClick={() => handleCameraPreset('overview')}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-medium text-white bg-[#070B16]/90 border border-white/15 hover:border-white/35 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Overview</span>
+              </button>
+            )}
           </div>
         </div>
-      )}
 
-      {/* Minimal Top-Left Title / Focused Planet Telemetry Inspector */}
-      <div className="absolute top-4 left-4 z-20 max-w-[330px] sm:max-w-[360px] pointer-events-auto">
-        <div className="rounded-xl border border-white/12 bg-[#070B16]/88 p-4 shadow-2xl">
-          {focusedBody ? (
+        {/* Ergonomic Bottom Thumb-Zone Controls Dock + Always-Accessible Hide/Show Controls Button */}
+        <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 z-20 w-[min(940px,calc(100%-1rem))] -translate-x-1/2 flex flex-col items-center pointer-events-none">
+          {/* Always-Accessible 44px Hide / Show Controls Bar */}
+          <div className="pointer-events-auto flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleToggleControls}
+              aria-expanded={!dockCollapsed}
+              aria-controls="solar-3d-controls-dock"
+              className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                dockCollapsed
+                  ? 'rounded-full text-white bg-[#0B1326]/95 border border-emerald-400/60 hover:border-emerald-300 shadow-lg'
+                  : 'rounded-t-xl text-white bg-[#090F1E]/95 border border-white/20 border-b-0 hover:bg-[#0E172E]'
+              }`}
+            >
+              {dockCollapsed ? (
+                <>
+                  <SlidersHorizontal className="w-4 h-4 text-emerald-400" />
+                  <span>Show Controls</span>
+                  <ChevronUp className="w-4 h-4 text-emerald-400" />
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="w-4 h-4 text-slate-300" />
+                  <span>Hide Controls</span>
+                </>
+              )}
+            </button>
+
+            {dockCollapsed && (
+              <button
+                type="button"
+                onClick={() => setIsPlaying((p) => !p)}
+                aria-label={isPlaying ? 'Pause orbital motion' : 'Play orbital motion'}
+                className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 rounded-full text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shrink-0 cursor-pointer shadow-lg"
+              >
+                {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              </button>
+            )}
+          </div>
+
+          {/* Collapsible Main Controls Surface */}
+          {!dockCollapsed && (
+            <div
+              id="solar-3d-controls-dock"
+              className="pointer-events-auto w-full rounded-xl border border-white/15 bg-[#070B16]/95 px-2.5 sm:px-3.5 py-2.5 sm:py-3 shadow-2xl space-y-2"
+            >
+              {/* Row 1: Horizontally Scrollable Celestial Body & Belt Quick-Focus Selector */}
+              <div
+                role="tablist"
+                aria-label="Select celestial body or asteroid belt"
+                className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedBodyId === null}
+                  onClick={() => handleCameraPreset('overview')}
+                  className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    selectedBodyId === null
+                      ? 'bg-white text-[#0B0D17]'
+                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>System</span>
+                </button>
+
+                <span aria-hidden="true" className="h-5 w-px bg-white/15 shrink-0 mx-0.5" />
+
+                {SOLAR_BODIES_3D.map((body) => {
+                  const isActive = selectedBodyId === body.id;
+                  return (
+                    <button
+                      key={body.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleSelectBody(body.id)}
+                      className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        isActive
+                          ? 'bg-emerald-400 text-slate-950 font-semibold'
+                          : 'text-slate-200 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{
+                          backgroundColor: isActive ? '#064E3B' : body.accentHex,
+                        }}
+                      />
+                      <span>{body.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Row 2: Single-Line Scrollable Transport, Speed, Camera Presets & Toggles */}
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {/* Play/Pause + Speed */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying((p) => !p)}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3 rounded-lg text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                    <span>{isPlaying ? 'Pause' : 'Play'}</span>
+                  </button>
+
+                  {/* Compact Cycle Speed Button on Mobile (< sm) */}
+                  <button
+                    type="button"
+                    onClick={handleCycleSpeed}
+                    aria-label={`Change orbital speed, currently ${timeSpeed}x`}
+                    className="sm:hidden inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-mono tabular-nums font-semibold text-white bg-white/10 border border-white/15 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Gauge className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>{timeSpeed}×</span>
+                  </button>
+
+                  {/* Full Segmented Speed Selector on Tablet & Desktop (sm+) */}
+                  <div
+                    role="group"
+                    aria-label="Orbital animation speed"
+                    className="hidden sm:inline-flex items-center p-0.5 rounded-lg bg-white/[0.06] border border-white/10 font-mono tabular-nums shrink-0"
+                  >
+                    {SPEED_OPTIONS.map((spd) => (
+                      <button
+                        key={spd}
+                        type="button"
+                        onClick={() => setTimeSpeed(spd)}
+                        className={`px-2 py-1 text-[11px] rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                          timeSpeed === spd
+                            ? 'bg-white text-[#0B0D17] font-semibold'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {spd}×
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Camera Presets */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {(
+                    [
+                      { id: 'overview', label: 'Overview' },
+                      { id: 'top', label: 'Top' },
+                      { id: 'inner', label: 'Inner' },
+                    ] as const
+                  ).map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => handleCameraPreset(preset.id)}
+                      className={`min-h-[40px] sm:min-h-[34px] px-2.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        activePreset === preset.id
+                          ? 'border-white/55 bg-white/14 text-white'
+                          : 'border-white/12 text-slate-300 hover:text-white hover:border-white/25'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Orbits, Labels & Data Guide */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setShowOrbits((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-2.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      showOrbits
+                        ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/12 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Orbit className="w-3.5 h-3.5" />
+                    <span>Orbits</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowLabels((v) => !v)}
+                    className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-2.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      showLabels
+                        ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/12 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {showLabels ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                    <span>Labels</span>
+                  </button>
+
+                  <a
+                    href={ROUTES.category('solar-system')}
+                    className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-[34px] px-2.5 rounded-lg text-xs font-medium border border-white/12 text-slate-300 hover:text-white hover:border-white/30 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Tag className="w-3.5 h-3.5" />
+                    <span>Guide</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* NON-OVERLAPPING CELESTIAL DESCRIPTION PANEL
+          Desktop (lg+): Dedicated right-side column beside the resized 3D canvas (collapses to top-right Expand chip when minimized).
+          Mobile (< lg): Dedicated bottom drawer BELOW the resized 3D canvas (collapses to a slim single-row bar when minimized).
+          Never covers a single pixel of the 3D Sun, planets, moons, or asteroid belts. */}
+      {focusedBody && infoPanelOpen && (
+        <aside
+          aria-label={`${focusedBody.name} planetary details`}
+          className={
+            infoMinimized
+              ? 'lg:hidden shrink-0 w-full bg-[#070B16] border-t border-white/15 px-3 py-2 flex items-center justify-between gap-2'
+              : 'shrink-0 w-full max-h-[42%] lg:max-h-none lg:w-[348px] xl:w-[372px] lg:h-full bg-[#070B16] border-t lg:border-t-0 lg:border-l border-white/12 flex flex-col overflow-hidden'
+          }
+        >
+          {infoMinimized ? (
+            /* Mobile & Tablet Minimized Single-Line Bar (below 3D canvas, zero overlap) */
             <>
-              <div className="flex items-start justify-between gap-3">
-                <div>
+              <button
+                type="button"
+                onClick={handleToggleMinimizeInfo}
+                aria-label={`Expand ${focusedBody.name} description`}
+                className="flex items-center gap-2.5 min-w-0 min-h-[40px] text-left cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: focusedBody.accentHex }}
+                />
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-semibold text-white leading-tight truncate">
+                    {focusedBody.name}
+                  </div>
+                  <div className="text-[11px] text-slate-400 truncate">
+                    {focusedBody.classification}
+                  </div>
+                </div>
+              </button>
+
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleStepBody(-1)}
+                  aria-label="Previous celestial body"
+                  className="inline-flex items-center justify-center min-h-[40px] min-w-[38px] rounded-lg text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/10 transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStepBody(1)}
+                  aria-label="Next celestial body"
+                  className="inline-flex items-center justify-center min-h-[40px] min-w-[38px] rounded-lg text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/10 transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleToggleMinimizeInfo}
+                  aria-label={`Expand ${focusedBody.name} description card`}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Expand</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInfoPanelOpen(false)}
+                  aria-label="Close description card"
+                  className="inline-flex items-center justify-center min-h-[40px] min-w-[38px] rounded-lg text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/10 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Panel Header with Prev/Next Body Switcher, Minimize & Close */}
+              <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/10 shrink-0">
+                <div className="min-w-0">
                   <div className="flex items-center gap-2 text-[11px] text-slate-400">
                     <span
                       aria-hidden="true"
                       className="w-2 h-2 rounded-full shrink-0"
                       style={{ backgroundColor: focusedBody.accentHex }}
                     />
-                    <span>{focusedBody.classification}</span>
+                    <span className="truncate">{focusedBody.classification}</span>
                   </div>
-                  <h1 className="font-display text-2xl font-semibold text-white mt-0.5 leading-tight">
+                  <h2 className="font-display text-lg sm:text-xl font-semibold text-white leading-tight truncate mt-0.5">
                     {focusedBody.name}
-                  </h1>
+                  </h2>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleCameraPreset('overview')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-slate-200 hover:text-white border border-white/15 hover:border-white/35 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>Overview</span>
-                </button>
-              </div>
 
-              <p className="text-xs text-slate-300 mt-2.5 leading-relaxed">
-                {focusedBody.summary}
-              </p>
-
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-3.5 pt-3 border-t border-white/10 font-mono tabular-nums">
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                    Distance
-                  </div>
-                  <div className="text-xs font-medium text-white mt-0.5">
-                    {focusedBody.metrics.distanceAu}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                    Orbital Period
-                  </div>
-                  <div className="text-xs font-medium text-white mt-0.5">
-                    {focusedBody.metrics.orbitalPeriod}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                    Mean Radius
-                  </div>
-                  <div className="text-xs font-medium text-white mt-0.5">
-                    {focusedBody.metrics.meanRadius}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                    Temperature
-                  </div>
-                  <div className="text-xs font-medium text-white mt-0.5">
-                    {focusedBody.metrics.surfaceTemp}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                    Surface Gravity
-                  </div>
-                  <div className="text-xs font-medium text-white mt-0.5">
-                    {focusedBody.metrics.gravity}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                    Natural Moons
-                  </div>
-                  <div className="text-xs font-medium text-white mt-0.5">
-                    {focusedBody.metrics.knownMoons}
-                  </div>
-                </div>
-              </div>
-
-              {focusedBody.topicId && (
-                <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                  <a
-                    href={ROUTES.topic(focusedBody.topicId)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
-                  >
-                    <span>Open Research Dossier</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <span className="text-[11px] text-slate-500">Drag to orbit · Scroll to zoom</span>
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <div className="text-[11px] font-mono text-emerald-400/90">
-                Real-Time 3D Heliocentric Orrery · 8 Planets · Major Moons
-              </div>
-              <h1 className="font-display text-xl sm:text-2xl font-semibold text-white mt-1 leading-tight">
-                3D Solar System Explorer
-              </h1>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                Drag to orbit in 3D, scroll to zoom into Saturn’s rings or Jupiter’s Galilean
-                moons, and click any planet to lock camera tracking.
-              </p>
-              <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-                <span>
-                  {hoveredBodyName ? `Click to focus: ${hoveredBodyName}` : 'Keys: Space · H · R'}
-                </span>
-                <span className="font-mono tabular-nums text-slate-300">
-                  {isPlaying ? `${timeSpeed}× Orbit` : 'Paused'}
-                </span>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Unified Collapsible Bottom Control Dock (Zero Mid-Screen Occlusion) */}
-      <div
-        className="absolute bottom-4 left-1/2 z-20 w-[min(940px,95vw)] -translate-x-1/2 flex flex-col items-center pointer-events-none"
-      >
-        {/* Attached Collapse / Expand Zen Mode Tab */}
-        <button
-          type="button"
-          onClick={() => setDockCollapsed((c) => !c)}
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-medium text-slate-200 hover:text-white bg-[#070B16]/90 border border-white/15 border-b-0 rounded-t-lg transition-colors cursor-pointer"
-        >
-          {dockCollapsed ? (
-            <>
-              <ChevronUp className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Show Controls</span>
-            </>
-          ) : (
-            <>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-              <span>Hide Controls</span>
-            </>
-          )}
-        </button>
-
-        {/* Main Dock Surface */}
-        {!dockCollapsed && (
-          <div className="pointer-events-auto w-full rounded-xl border border-white/15 bg-[#070B16]/92 px-3.5 py-3 shadow-2xl space-y-2.5">
-            {/* Row 1: Celestial Body Quick-Focus Selector */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-              <button
-                type="button"
-                onClick={() => handleCameraPreset('overview')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  selectedBodyId === null
-                    ? 'bg-white text-[#0B0D17]'
-                    : 'text-slate-300 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>System</span>
-              </button>
-
-              <span aria-hidden="true" className="h-4 w-px bg-white/15 shrink-0 mx-0.5" />
-
-              {SOLAR_BODIES_3D.map((body) => {
-                const isActive = selectedBodyId === body.id;
-                return (
+                <div className="flex items-center gap-1 shrink-0">
                   <button
-                    key={body.id}
                     type="button"
-                    onClick={() => handleSelectBody(body.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      isActive
-                        ? 'bg-emerald-400 text-slate-950'
-                        : 'text-slate-300 hover:text-white hover:bg-white/10'
-                    }`}
+                    onClick={() => handleStepBody(-1)}
+                    aria-label="Previous celestial body"
+                    className="inline-flex items-center justify-center min-h-[40px] min-w-[38px] rounded-lg text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/10 transition-colors cursor-pointer"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-2 h-2 rounded-full shrink-0"
-                      style={{
-                        backgroundColor: isActive ? '#064E3B' : body.accentHex,
-                      }}
-                    />
-                    <span>{body.name}</span>
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
-                );
-              })}
-            </div>
+                  <button
+                    type="button"
+                    onClick={() => handleStepBody(1)}
+                    aria-label="Next celestial body"
+                    className="inline-flex items-center justify-center min-h-[40px] min-w-[38px] rounded-lg text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/10 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleToggleMinimizeInfo}
+                    title="Minimize description"
+                    aria-label={`Minimize ${focusedBody.name} description card`}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[40px] min-w-[38px] sm:px-2.5 rounded-lg text-xs font-medium text-slate-200 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/15 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <Minimize2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline lg:hidden xl:inline">Minimize</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInfoPanelOpen(false)}
+                    aria-label="Close description panel"
+                    className="inline-flex items-center justify-center min-h-[40px] min-w-[38px] rounded-lg text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/12 border border-white/10 transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
 
-            {/* Row 2: Transport, Speed Multiplier, Camera Presets & Overlays */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/10">
-              {/* Play/Pause + Speed Controls */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying((p) => !p)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                  <span>{isPlaying ? 'Pause' : 'Play'}</span>
-                </button>
+              {/* Scrollable Scientific Description & Metrics */}
+              <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-4">
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  {focusedBody.summary}
+                </p>
 
-                <div
-                  role="group"
-                  aria-label="Orbital animation speed"
-                  className="inline-flex items-center p-0.5 rounded-md bg-white/[0.05] border border-white/10 font-mono tabular-nums"
-                >
-                  {SPEED_OPTIONS.map((spd) => (
-                    <button
-                      key={spd}
-                      type="button"
-                      onClick={() => setTimeSpeed(spd)}
-                      className={`px-2 py-1 text-[11px] rounded transition-colors cursor-pointer whitespace-nowrap ${
-                        timeSpeed === spd
-                          ? 'bg-white text-[#0B0D17] font-semibold'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-x-4 gap-y-3 pt-3 border-t border-white/10 font-mono tabular-nums">
+                  <div>
+                    <div className="text-[10px] tracking-wide text-slate-400">Distance</div>
+                    <div className="text-xs font-medium text-white mt-0.5">
+                      {focusedBody.metrics.distanceAu}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] tracking-wide text-slate-400">Orbital Period</div>
+                    <div className="text-xs font-medium text-white mt-0.5">
+                      {focusedBody.metrics.orbitalPeriod}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] tracking-wide text-slate-400">
+                      {focusedBody.kind === 'belt' ? 'Largest Body' : 'Mean Radius'}
+                    </div>
+                    <div className="text-xs font-medium text-white mt-0.5">
+                      {focusedBody.metrics.meanRadius}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] tracking-wide text-slate-400">Temperature</div>
+                    <div className="text-xs font-medium text-white mt-0.5">
+                      {focusedBody.metrics.surfaceTemp}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] tracking-wide text-slate-400">Surface Gravity</div>
+                    <div className="text-xs font-medium text-white mt-0.5">
+                      {focusedBody.metrics.gravity}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] tracking-wide text-slate-400">
+                      {focusedBody.kind === 'belt'
+                        ? 'Notable Objects'
+                        : focusedBody.id === 'sun'
+                          ? 'System Scope'
+                          : 'Natural Moons'}
+                    </div>
+                    <div className="text-xs font-medium text-white mt-0.5">
+                      {focusedBody.metrics.knownMoons}
+                    </div>
+                  </div>
+                </div>
+
+                {focusedBody.topicId && (
+                  <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 pb-1">
+                    <a
+                      href={ROUTES.topic(focusedBody.topicId)}
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors"
                     >
-                      {spd}×
+                      <span>Open Research Dossier</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCameraPreset('overview')}
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-medium text-slate-200 hover:text-white border border-white/15 hover:border-white/35 transition-colors cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Full System</span>
                     </button>
-                  ))}
-                </div>
+                  </div>
+                )}
               </div>
-
-              {/* Camera Presets */}
-              <div className="flex items-center gap-1.5">
-                {(
-                  [
-                    { id: 'overview', label: 'Overview' },
-                    { id: 'top', label: 'Top Ecliptic' },
-                    { id: 'inner', label: 'Inner Worlds' },
-                  ] as const
-                ).map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => handleCameraPreset(preset.id)}
-                    className={`px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      activePreset === preset.id
-                        ? 'border-white/50 bg-white/12 text-white'
-                        : 'border-white/10 text-slate-300 hover:text-white hover:border-white/25'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Orbits & Labels Toggles */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setShowOrbits((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    showOrbits
-                      ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
-                      : 'border-white/10 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Orbit className="w-3.5 h-3.5" />
-                  <span>Orbits</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowLabels((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    showLabels
-                      ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
-                      : 'border-white/10 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {showLabels ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  <span>Labels</span>
-                </button>
-
-                <a
-                  href={ROUTES.category('solar-system')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium border border-white/10 text-slate-300 hover:text-white hover:border-white/30 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Tag className="w-3.5 h-3.5" />
-                  <span>Data Guide</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+            </>
+          )}
+        </aside>
+      )}
     </section>
   );
 }
