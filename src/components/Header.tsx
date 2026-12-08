@@ -14,6 +14,11 @@ const MissionsDropdownMenu = lazy(() =>
 const TopicsDropdownMenu = lazy(() =>
   import('./header/HeaderDesktopMenus').then((m) => ({ default: m.TopicsDropdownMenu }))
 );
+const SpaceWeatherDropdownMenu = lazy(() =>
+  import('./header/HeaderDesktopMenus').then((m) => ({
+    default: m.SpaceWeatherDropdownMenu,
+  }))
+);
 const HeaderMobileDrawer = lazy(() =>
   import('./header/HeaderMobileDrawer').then((m) => ({ default: m.HeaderMobileDrawer }))
 );
@@ -25,10 +30,15 @@ export type ActivePage =
   | 'star-map'
   | 'iss-live'
   | 'moon-phase'
+  | 'space-weather'
+  | 'solar-flares'
+  | 'geomagnetic-storms'
+  | 'aurora-map'
   | 'solar-system-3d'
   | 'space-club'
   | 'universe-origin'
   | 'celestial-bodies'
+  | 'space-myths'
   | 'missions'
   | 'category'
   | 'chronicle'
@@ -46,7 +56,7 @@ interface HeaderProps {
   hasUnseenFact: boolean;
 }
 
-type DesktopMenu = 'missions' | 'topics' | null;
+type DesktopMenu = 'missions' | 'topics' | 'space-weather' | null;
 
 export function Header({
   activePage,
@@ -108,10 +118,18 @@ export function Header({
   const isTopicsActive =
     (activePage === 'category' && activeCategory !== 'missions') ||
     activePage === 'topic' ||
-    activePage === 'celestial-bodies';
+    activePage === 'celestial-bodies' ||
+    activePage === 'space-myths';
+
+  const isSpaceWeatherActive =
+    activePage === 'space-weather' ||
+    activePage === 'solar-flares' ||
+    activePage === 'geomagnetic-storms' ||
+    activePage === 'aurora-map';
 
   const missionsMenuOpen = openMenu === 'missions';
   const topicsMenuOpen = openMenu === 'topics';
+  const spaceWeatherMenuOpen = openMenu === 'space-weather';
 
   return (
     <header
@@ -225,7 +243,7 @@ export function Header({
             href={ROUTES.solarSystem3D}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'solar-system-3d' ? 'page' : undefined}
-            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+            className={`relative h-full px-2.5 lg:px-3.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 ${
               activePage === 'solar-system-3d'
                 ? 'bg-[#324D7C]/35 text-white'
                 : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
@@ -239,6 +257,43 @@ export function Header({
               }`}
             />
           </a>
+
+          <div
+            className="relative h-full flex items-stretch"
+            onMouseEnter={() => handleOpenMenu('space-weather')}
+          >
+            <button
+              type="button"
+              aria-expanded={spaceWeatherMenuOpen}
+              aria-haspopup="menu"
+              onClick={() =>
+                setOpenMenu((prev) => (prev === 'space-weather' ? null : 'space-weather'))
+              }
+              className={`relative h-full px-2.5 lg:px-3.5 inline-flex items-center gap-1.5 font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
+                isSpaceWeatherActive || spaceWeatherMenuOpen
+                  ? 'bg-emerald-500/20 text-emerald-200'
+                  : 'text-emerald-300/90 hover:text-white hover:bg-white/[0.045]'
+              }`}
+            >
+              <span className="xl:hidden">Weather</span>
+              <span className="hidden xl:inline">Space Weather</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-emerald-300/80 transition-transform duration-150 ${
+                  spaceWeatherMenuOpen ? 'rotate-180 text-white' : ''
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
+                  isSpaceWeatherActive
+                    ? 'bg-emerald-400 opacity-100'
+                    : spaceWeatherMenuOpen
+                      ? 'bg-emerald-400/70 opacity-100'
+                      : 'opacity-0'
+                }`}
+              />
+            </button>
+          </div>
 
           <a
             href={ROUTES.spaceClub}
@@ -380,6 +435,15 @@ export function Header({
             activePage={activePage}
             hoveredCatId={hoveredCatId}
             onHoverCategory={setHoveredCatId}
+            onClearPendingClose={clearPendingClose}
+          />
+        </Suspense>
+      )}
+
+      {spaceWeatherMenuOpen && (
+        <Suspense fallback={null}>
+          <SpaceWeatherDropdownMenu
+            activePage={activePage}
             onClearPendingClose={clearPendingClose}
           />
         </Suspense>

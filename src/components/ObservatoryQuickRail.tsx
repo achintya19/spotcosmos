@@ -1,4 +1,4 @@
-import { Compass, Globe, Moon, Orbit, Sparkles, Telescope, type LucideIcon } from 'lucide-react';
+import { Activity, Compass, Globe, Moon, Orbit, Sparkles, Telescope, type LucideIcon } from 'lucide-react';
 import { ROUTES } from '../lib/routes';
 
 export type ObservatoryRouteKind =
@@ -127,6 +127,25 @@ export function ObservatoryQuickRail({
               </a>
             );
           })}
+
+          <a
+            href={ROUTES.spaceWeather}
+            aria-label="Space Weather & Aurora Tracker"
+            title="Space Weather & Aurora Tracker"
+            className="group relative w-full py-2.5 px-1 rounded-xl border border-transparent text-emerald-300 hover:text-white hover:bg-emerald-500/15 hover:border-emerald-400/35 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            <Activity className="w-4 h-4 shrink-0" />
+            <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
+              Aurora
+            </span>
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+            >
+              <span className="block text-xs font-semibold text-white">Space Weather &amp; Aurora</span>
+              <span className="block text-[10px] text-slate-400">Live flares, Kp storms &amp; oval</span>
+            </span>
+          </a>
 
           <div className="my-0.5 border-t border-white/10" aria-hidden="true" />
 

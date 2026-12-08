@@ -59,6 +59,12 @@ export function HeaderMobileDrawer({
   onOpenFact,
 }: HeaderMobileDrawerProps) {
   const [missionsExpanded, setMissionsExpanded] = useState(false);
+  const isSpaceWeatherActive =
+    activePage === 'space-weather' ||
+    activePage === 'solar-flares' ||
+    activePage === 'geomagnetic-storms' ||
+    activePage === 'aurora-map';
+  const [spaceWeatherExpanded, setSpaceWeatherExpanded] = useState(isSpaceWeatherActive);
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(null);
 
   return (
@@ -192,6 +198,77 @@ export function HeaderMobileDrawer({
           ))}
         </div>
 
+        <div
+          className={`rounded-[2px] border transition-colors ${
+            isSpaceWeatherActive
+              ? 'border-emerald-400/70 bg-emerald-500/15'
+              : 'border-emerald-500/35 bg-emerald-500/[0.06]'
+          }`}
+        >
+          <button
+            type="button"
+            aria-expanded={spaceWeatherExpanded}
+            onClick={() => setSpaceWeatherExpanded((prev) => !prev)}
+            className="w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 font-display text-xs font-medium uppercase tracking-[0.14em] text-emerald-200 hover:text-white cursor-pointer"
+          >
+            <span>Space Weather</span>
+            <ChevronDown
+              className={`w-4 h-4 text-emerald-300/80 transition-transform ${
+                spaceWeatherExpanded ? 'rotate-180 text-emerald-200' : ''
+              }`}
+            />
+          </button>
+
+          {spaceWeatherExpanded && (
+            <div className="px-2.5 pb-3 pt-1.5 border-t border-emerald-500/20 space-y-1.5">
+              <a
+                href={ROUTES.solarFlares}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'solar-flares'
+                    ? 'bg-amber-500/20 text-amber-200 font-semibold'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Solar Flare Alerts &amp; X-Ray Monitor</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={ROUTES.geomagneticStorms}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'geomagnetic-storms'
+                    ? 'bg-cyan-500/20 text-cyan-200 font-semibold'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Geomagnetic Storm Forecast (Kp)</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={ROUTES.auroraMap}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'aurora-map'
+                    ? 'bg-emerald-500/20 text-emerald-200 font-semibold'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Aurora Map (Northern &amp; Southern Lights)</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={ROUTES.spaceWeather}
+                className={`flex items-center justify-between min-h-[40px] py-2 px-3 rounded-md text-xs font-semibold transition-colors ${
+                  activePage === 'space-weather'
+                    ? 'bg-emerald-500/25 text-emerald-100'
+                    : 'text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20'
+                }`}
+              >
+                <span>All-in-One Space Weather Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
+          )}
+        </div>
+
         <a
           href={ROUTES.solarSystem3D}
           className={`w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 rounded-[2px] font-display text-xs font-medium uppercase tracking-[0.14em] border transition-colors ${
@@ -228,6 +305,18 @@ export function HeaderMobileDrawer({
           }`}
         >
           <span>Celestial Bodies Guide</span>
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+        </a>
+
+        <a
+          href={ROUTES.spaceMyths}
+          className={`w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 rounded-[2px] font-display text-xs font-medium uppercase tracking-[0.14em] border transition-colors ${
+            activePage === 'space-myths'
+              ? 'border-pink-400/70 bg-pink-500/20 text-white'
+              : 'border-pink-400/30 bg-pink-500/[0.08] text-pink-200 hover:text-white'
+          }`}
+        >
+          <span>Space Myth Buster</span>
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 

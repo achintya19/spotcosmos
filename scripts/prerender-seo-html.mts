@@ -11,6 +11,7 @@ import {
 } from '../src/data/universeOriginData';
 import { CARTOON_PLANETS, COMIC_EPISODES } from '../src/data/kidsSpaceData';
 import { CONSTELLATIONS, NAMED_STARS } from '../src/data/starCatalog';
+import { SPACE_MYTHS } from '../src/data/spaceMythsData';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const SITE_ORIGIN = 'https://spotcosmos.com';
@@ -55,6 +56,7 @@ function wrapSemanticPage(opts: {
             <a href="/star-map/" class="py-1">Star Map</a>
             <a href="/iss-live/" class="py-1">ISS Live</a>
             <a href="/moon-phase/" class="py-1">Moon Phase</a>
+            <a href="/space-weather/" class="py-1">Space Weather &amp; Aurora</a>
             <a href="/solar-system-3d/" class="py-1">3D Solar System</a>
             <a href="/celestial-bodies/" class="py-1">Celestial Bodies</a>
             <a href="/universe-origin/" class="py-1">Origin of the Universe</a>
@@ -582,6 +584,158 @@ function buildPageSeoBody(routePath: string): {
     };
   }
 
+  // 14b. Space Weather & Aurora Tracker
+  if (routePath === '/space-weather/') {
+    return {
+      schemaType: 'WebPage',
+      title: 'Space Weather & Aurora Tracker — Live NOAA Solar Flares & Kp Storms',
+      lead:
+        'Monitor real-time Space Weather and Aurora visibility with live NOAA Space Weather Prediction Center solar flare alerts, GOES X-ray flux graphs, 3-day planetary Kp-index geomagnetic storm forecasts, DSCOVR solar wind telemetry, and an interactive Northern and Southern Lights auroral oval map.',
+      bodyHtml: `
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Live Solar Flare Alerts &amp; GOES X-Ray Flux Monitor</h2>
+          <p>
+            This live space weather and aurora tracker monitors solar flares measured by primary GOES weather satellites in the 0.1–0.8 nanometer X-ray channel across 24-hour, 3-day, and 7-day logarithmic charts. SpotCosmos displays current NOAA Radio Blackout scale alerts (R0 through R5), peak solar flux readings in watts per square meter, and active sunspot regions with their Hale magnetic classifications and 24-hour C-class, M-class, and X-class flare probabilities.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Geomagnetic Storm Forecast (Kp-Index) &amp; Solar Wind</h2>
+          <p>
+            Inspect Earth’s live planetary Kp-index on a 0 to 9 radial gauge alongside NOAA G-scale geomagnetic storms (G1 Minor through G5 Extreme) and real-time DSCOVR L1 solar wind speed, proton density, and interplanetary magnetic field (IMF Bz) readings. Review color-coded 3-hour interval Kp forecasts for today, tomorrow, and day three plus real-world impact summaries for Low Earth Orbit satellites, GPS navigation, HF radio propagation, and high-latitude power grids.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Northern &amp; Southern Lights Aurora Visibility Map</h2>
+          <p>
+            Explore the live NOAA OVATION auroral oval probability heatmap across Northern Hemisphere, Southern Hemisphere, and Global map projections with a real-time day and night solar terminator shadow. Scrub forward up to 90 minutes to preview auroral oval expansion, or use our Location Visibility Checker to search any city or use your current coordinates to calculate local aurora viewing probability, minimum Kp-index needed overhead versus on the horizon, sky darkness status, and tonight’s peak viewing window.
+          </p>
+        </section>
+      `,
+    };
+  }
+
+  // 14c. Solar Flare Alerts & X-Ray Monitor
+  if (routePath === '/solar-flares/') {
+    return {
+      schemaType: 'WebPage',
+      title: 'Solar Flare Alerts & X-Ray Flux Monitor — Live NOAA GOES Telemetry',
+      lead:
+        'Follow live NOAA solar flare alerts, GOES X-ray flux telemetry, Radio Blackout scale status (R0 through R5), and 24-hour sunspot flare probabilities across one responsive space weather monitor.',
+      bodyHtml: `
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Real-Time GOES Solar X-Ray Flux &amp; Flare Alerts</h2>
+          <p>
+            This live solar flare alerts and X-ray flux monitor streams primary NOAA GOES telemetry in the 0.1–0.8 nanometer solar irradiance channel. Inspect logarithmic charts across 24-hour, 3-day, and 7-day timeframes with clear dashed threshold lines marking C-class, M-class, and X-class solar eruptions and instant Radio Blackout (R1–R5) status updates.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Active Sunspot Regions &amp; Magnetic Complexity</h2>
+          <p>
+            Review active numbered sunspot regions across the Earth-facing solar disk, including heliographic coordinates, sunspot counts, Hale magnetic classifications such as Beta-Gamma-Delta, and NOAA 24-hour flare probability percentages for C-class, M-class, and major X-class flares. Pair this monitor with our dedicated <a href="/geomagnetic-storms/">Geomagnetic Storm Forecast</a> and <a href="/aurora-map/">Aurora Map</a>.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">How Solar Flares Trigger Radio Blackouts</h2>
+          <p>
+            When twisted magnetic loops above sunspot groups snap and reconnect, intense bursts of X-ray and extreme ultraviolet radiation reach Earth in roughly eight minutes. These bursts ionize the lower D-layer of Earth’s sunlit ionosphere, absorbing high-frequency (HF) radio waves used by aviation, maritime navigation, and amateur radio operators, while alerting space weather forecasters to watch for follow-on coronal mass ejections and solar radiation storms.
+          </p>
+        </section>
+      `,
+    };
+  }
+
+  // 14d. Geomagnetic Storm Forecast
+  if (routePath === '/geomagnetic-storms/') {
+    return {
+      schemaType: 'WebPage',
+      title: 'Geomagnetic Storm Forecast (Kp-Index) — Live Solar Wind & G-Scale',
+      lead:
+        'Monitor Earth’s live geomagnetic storm forecast using the 0–9 planetary Kp-index radial gauge, NOAA G1–G5 storm scale, real-time DSCOVR L1 solar wind telemetry, and color-coded 3-day 3-hour forecasts.',
+      bodyHtml: `
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Live Planetary Kp-Index Gauge &amp; NOAA G-Scale</h2>
+          <p>
+            This live geomagnetic storm forecast tracks the planetary Kp-index from 0 to 9 alongside NOAA G-scale storm classifications ranging from G0 Quiet and G1 Minor up to G5 Extreme. Inspect live solar wind speed in kilometers per second, proton density, and interplanetary magnetic field (IMF Bz) orientation measured upstream at the L1 Lagrange point.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">3-Day Color-Coded Kp Forecast &amp; Infrastructure Impacts</h2>
+          <p>
+            Review 3-hour interval geomagnetic forecasts across today, tomorrow, and day three with green (quiet), amber (unsettled), and red-to-magenta (storm) severity coding. Detailed impact briefings explain how current geomagnetic conditions affect Low Earth Orbit satellites, GPS navigation accuracy, polar HF radio links, and high-latitude power grids. Continue to our <a href="/solar-flares/">Solar Flare Monitor</a> or <a href="/aurora-map/">Aurora Visibility Map</a>.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Why Southward IMF Bz Drives Geomagnetic Storms</h2>
+          <p>
+            Earth’s magnetosphere normally shields the planet from incoming solar wind plasma. When a fast coronal mass ejection or coronal hole stream carries a southward magnetic field (negative IMF Bz), magnetic reconnection channels energy into the magnetotail, intensifying ring currents and fueling bright auroral displays.
+          </p>
+        </section>
+      `,
+    };
+  }
+
+  // 14e. Aurora Map
+  if (routePath === '/aurora-map/') {
+    return {
+      schemaType: 'WebPage',
+      title: 'Aurora Visibility Map — Live Northern & Southern Lights Tracker',
+      lead:
+        'Track live Northern and Southern Lights visibility on an interactive NOAA OVATION aurora visibility map featuring polar and global projections, real-time solar day/night terminator, 90-minute forecast scrubber, and city checker.',
+      bodyHtml: `
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Interactive Northern, Southern &amp; Global Aurora Map</h2>
+          <p>
+            Explore our live aurora visibility map and tracker powered by the NOAA OVATION Prime auroral oval probability model. Switch seamlessly between Northern Hemisphere polar view, Southern Hemisphere polar view, and Global map projections, with a real-time day and night solar terminator shadow showing where dark skies currently overlap the active auroral oval.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Location Visibility Checker &amp; 90-Minute Forecast Scrubber</h2>
+          <p>
+            Search global Northern and Southern Lights hotspots, tap directly anywhere on the map, or use browser geolocation to calculate your local aurora viewing probability percentage, minimum Kp-index needed overhead versus on the horizon, sky darkness status, and tonight’s peak magnetic-midnight viewing window. Scrub forward up to 90 minutes to preview auroral oval expansion, and cross-check live <a href="/geomagnetic-storms/">Kp Storm Forecasts</a> and <a href="/solar-flares/">Solar Flare Alerts</a>.
+          </p>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Best Conditions for Seeing the Aurora Borealis &amp; Australis</h2>
+          <p>
+            Clear, cloud-free skies and astronomical darkness away from city lights are essential even during strong geomagnetic storms. Look low toward the magnetic pole when your local geomagnetic latitude sits near the equatorward edge of the oval, and allow twenty minutes for dark adaptation.
+          </p>
+        </section>
+      `,
+    };
+  }
+
+  // 14e. Space Myth Buster
+  if (routePath === '/space-myths/') {
+    const mythItemsHtml = SPACE_MYTHS.map(
+      (m) => `
+        <article class="p-4 rounded border border-white/10 space-y-1.5">
+          <p class="text-xs text-slate-400">Myth ${esc(m.number)} · ${esc(m.categoryLabel)} · ${m.readTimeSec} sec read</p>
+          <h3 class="text-base font-semibold text-white">${esc(m.myth)}</h3>
+          <p class="text-xs font-semibold text-emerald-300">${esc(m.verdictHeadline)}</p>
+          <p class="text-xs text-slate-300 leading-relaxed">${esc(m.quickTruth)}</p>
+          <p class="text-xs text-slate-400">Key proof: ${esc(m.keyMetricValue)} ${esc(m.keyMetricUnit)} — ${esc(m.keyMetricContext)}</p>
+        </article>`
+    ).join('');
+
+    return {
+      schemaType: 'Article',
+      title: 'Space Myth Buster: Quick Reads Separating Cosmic Fact from Fiction',
+      lead:
+        'Bust 18 famous space myths with fast, engaging quick reads grounded in real physics, orbital mechanics, and agency mission data—plus an interactive Test Yourself mode.',
+      bodyHtml: `
+        <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">18 Verified Space Myths Checked Against Real Astronomy</h2>
+          <p>
+            From whether the Great Wall of China is visible from orbit to why astronauts float on the International Space Station, why Venus outheats Mercury, and whether solar flares can burn away Earth’s atmosphere, our Space Myth Buster delivers quick reads designed for students, stargazers, and curious minds separating cosmic fact from fiction.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${mythItemsHtml}
+          </div>
+        </section>
+      `,
+    };
+  }
+
   // 15. About Us
   if (routePath === '/about/') {
     return {
@@ -646,7 +800,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Privacy Policy — SpotCosmos',
       lead:
-        'This Privacy Policy explains how SpotCosmos (spotcosmos.com) handles aggregated Google Analytics 4 traffic insights, browser local storage preferences, optional Sky Tonight GPS location access, and your privacy rights.',
+        'This Privacy Policy explains how SpotCosmos (spotcosmos.com) handles Google Analytics 4 insights, browser local storage, optional GPS location access, live NOAA and ISS data feeds, and your privacy rights.',
       bodyHtml: `
         <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <h2 class="text-xl font-semibold text-white">Overview &amp; Minimal Data Collection</h2>
@@ -655,11 +809,11 @@ function buildPageSeoBody(routePath: string): {
           </p>
           <h2 class="text-xl font-semibold text-white">Google Analytics, Browser Storage &amp; Optional Location</h2>
           <p>
-            We use Google Analytics 4 (GA4) to understand aggregated readership patterns and improve our astronomy articles and interactive tools. Small interface preferences—such as your preferred starfield animation speed, Space Fact of the Day viewed date, and chosen stargazing city—are saved strictly inside your own browser’s localStorage and can be cleared anytime through browser settings. On the Sky Tonight page, GPS location access is strictly optional, never requested automatically on page load, and processed solely inside your browser to compute local twilight and horizon coordinates.
+            We use Google Analytics 4 (GA4) to understand aggregated readership patterns and improve our astronomy articles and interactive tools. Small interface preferences—such as your preferred starfield animation speed, Space Fact of the Day viewed date, chosen stargazing city, and short-lived space weather telemetry caches—are saved strictly inside your own browser’s localStorage and can be cleared anytime through browser settings. On our Sky Tonight, Interactive Star Map, and Aurora Visibility Map pages, GPS location access is strictly optional, never requested automatically on page load, and processed solely inside your browser to compute local twilight, horizon, or aurora viewing coordinates without ever being sent to our servers or third-party telemetry APIs.
           </p>
-          <h2 class="text-xl font-semibold text-white">Hosting, Children’s Privacy &amp; Your Privacy Rights</h2>
+          <h2 class="text-xl font-semibold text-white">Hosting, Live Data APIs, Children’s Privacy &amp; Rights</h2>
           <p>
-            SpotCosmos is hosted on Cloudflare Pages and loads web typography from Google Fonts. Sections such as Junior Space Club are built safely for school students and families without public comment threads, user accounts, or profile forms. Depending on your jurisdiction—including GDPR, CCPA/CPRA, or India’s Digital Personal Data Protection Act—you may request access to or deletion of any email correspondence by contacting <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a>.
+            SpotCosmos is hosted on Cloudflare Pages, loads web typography from Google Fonts, and fetches live public telemetry feeds directly in your browser from the NOAA Space Weather Prediction Center (services.swpc.noaa.gov) and WhereTheISS.at (api.wheretheiss.at). Sections such as Junior Space Club are built safely for school students and families without public comment threads, user accounts, or profile forms. Depending on your jurisdiction—including GDPR, CCPA/CPRA, or India’s Digital Personal Data Protection Act—you may request access to or deletion of any email correspondence by contacting <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a>.
           </p>
         </section>
       `,
@@ -671,20 +825,20 @@ function buildPageSeoBody(routePath: string): {
     schemaType: 'WebPage',
     title: 'Terms and Conditions — SpotCosmos',
     lead:
-      'Clear, fair terms and conditions governing your educational use of SpotCosmos (spotcosmos.com), our interactive astronomy calculators, 3D orbital models, and spaceflight archives.',
+      'Clear, fair terms and conditions governing your educational use of SpotCosmos (spotcosmos.com), our interactive space weather trackers, astronomy calculators, 3D orbital models, and spaceflight archives.',
     bodyHtml: `
       <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
-        <h2 class="text-xl font-semibold text-white">Educational Purpose &amp; Scientific Accuracy</h2>
+        <h2 class="text-xl font-semibold text-white">Educational Purpose, Live Telemetry &amp; Scientific Accuracy</h2>
         <p>
-          All articles, mission catalogs, launch windows, daily space science facts, interactive star maps, ISS orbital projections, lunar phase displays, 3D Solar System simulations, and Sky Tonight calculations published on SpotCosmos are provided strictly for general educational, informational, and recreational stargazing purposes. While we carefully verify scientific figures against agency documentation, launch dates change frequently and in-browser astronomical models are simplified approximations. SpotCosmos must not be relied upon for aviation, maritime navigation, safety-critical timing, or telescope solar-pointing safety; never view the Sun without certified solar-viewing filters.
+          All articles, mission catalogs, launch windows, daily space science facts, interactive star maps, ISS orbital projections, lunar phase displays, 3D Solar System simulations, Sky Tonight calculations, and Space Weather tools (Solar Flare Alerts, Geomagnetic Storm Kp-index forecasts, and Aurora Visibility Maps) published on SpotCosmos are provided strictly for general educational, informational, and recreational stargazing purposes. Live space weather feeds are sourced from U.S. Government public-domain NOAA SWPC endpoints and ISS coordinates from WhereTheISS.at, with cached or illustrative fallback models displayed if upstream feeds are temporarily unavailable. SpotCosmos must not be relied upon for aviation routing, maritime or GPS navigation, power-grid operations, HF emergency radio, safety-critical timing, official space-weather warnings, or telescope solar-pointing safety; never view the Sun without certified solar-viewing filters.
         </p>
         <h2 class="text-xl font-semibold text-white">No Official Space Agency Affiliation &amp; Fair Use</h2>
         <p>
-          SpotCosmos is an independent educational web publication and is not affiliated with, sponsored by, or endorsed by ISRO, NASA, ESA, JAXA, CSA, SpaceX, or any other government or commercial aerospace organization. Students, teachers, and individual learners are welcome to share links and cite brief excerpts for non-commercial educational use with attribution to spotcosmos.com. Automated scraping that degrades site availability or commercial redistribution without prior written consent is prohibited.
+          SpotCosmos is an independent educational web publication and is not affiliated with, sponsored by, or endorsed by NOAA, NWS SWPC, ISRO, NASA, ESA, JAXA, CSA, SpaceX, or any other government or commercial aerospace organization. Students, teachers, and individual learners are welcome to share links and cite brief excerpts for non-commercial educational use with attribution to spotcosmos.com. Automated scraping that degrades site availability or commercial redistribution without prior written consent is prohibited.
         </p>
         <h2 class="text-xl font-semibold text-white">Disclaimers, Limitation of Liability &amp; Contact</h2>
         <p>
-          SpotCosmos is provided on an as-is and as-available basis without express or implied warranties of uninterrupted availability or completeness. For any questions regarding these Terms and Conditions, email <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a> or visit our <a href="/contact/">Contact page</a>.
+          SpotCosmos is provided on an as-is and as-available basis without express or implied warranties of uninterrupted availability, third-party API uptime, or completeness. For any questions regarding these Terms and Conditions, email <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a> or visit our <a href="/contact/">Contact page</a>.
         </p>
       </section>
     `,
@@ -830,9 +984,9 @@ for (const filePath of files) {
   const ldBlock = `    <script type="application/ld+json">\n      ${JSON.stringify(ldJson)}\n    </script>`;
   const existingLdPattern = /[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>/;
   if (existingLdPattern.test(html)) {
-    html = html.replace(existingLdPattern, ldBlock);
+    html = html.replace(existingLdPattern, () => ldBlock);
   } else {
-    html = html.replace('  </head>', `${ldBlock}\n  </head>`);
+    html = html.replace('  </head>', () => `${ldBlock}\n  </head>`);
   }
 
   // Populate <div id="root" ...>...</div> (preserving any data-* attributes on #root!)
@@ -840,7 +994,7 @@ for (const filePath of files) {
   if (!rootPattern.test(html)) {
     throw new Error(`Could not find #root mount point in ${rel}`);
   }
-  html = html.replace(rootPattern, `$1${innerHtml}$2`);
+  html = html.replace(rootPattern, (_match, openTag: string, closeTag: string) => `${openTag}${innerHtml}${closeTag}`);
 
   fs.writeFileSync(filePath, html, 'utf8');
   updatedCount++;

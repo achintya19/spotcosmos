@@ -184,6 +184,14 @@ writePage('celestial-bodies', {
   rootAttrs: { 'data-page-kind': 'celestial-bodies' },
 });
 
+// 2d-2. Dedicated Space Myth Buster Quick Reads page
+writePage('space-myths', {
+  title: 'Space Myth Buster — Engaging Quick Reads — SpotCosmos',
+  description:
+    'Bust 18 famous space myths with 40-second quick reads, physics proof, and an interactive quiz covering planets, black holes, the ISS, and solar storms.',
+  rootAttrs: { 'data-page-kind': 'space-myths' },
+});
+
 // 2e. Dedicated Interactive Star Map page
 writePage('star-map', {
   title: 'Interactive Night Sky Star Map — SpotCosmos',
@@ -214,6 +222,35 @@ writePage('sky-tonight', {
   description:
     'Plan tonight’s stargazing with local twilight times, visible planets, constellations, deep-sky targets, and active meteor showers.',
   rootAttrs: { 'data-page-kind': 'sky-tonight' },
+});
+
+// 2i. Dedicated Space Weather & Aurora Tracker pages
+writePage('space-weather', {
+  title: 'Space Weather & Aurora Tracker — Live NOAA Alerts — SpotCosmos',
+  description:
+    'Track live NOAA solar flares, GOES X-ray flux, planetary Kp-index geomagnetic storms, solar wind speed, and Northern & Southern Lights aurora visibility.',
+  rootAttrs: { 'data-page-kind': 'space-weather' },
+});
+
+writePage('solar-flares', {
+  title: 'Solar Flare Alerts & X-Ray Flux Monitor — SpotCosmos',
+  description:
+    'Monitor live NOAA solar flare alerts, Radio Blackout scale (R0–R5), interactive 24H/3D/7D GOES X-ray flux charts, and active sunspot probabilities.',
+  rootAttrs: { 'data-page-kind': 'solar-flares' },
+});
+
+writePage('geomagnetic-storms', {
+  title: 'Geomagnetic Storm Forecast (Kp-Index) — SpotCosmos',
+  description:
+    'Track Earth’s live planetary Kp-index gauge, NOAA G1–G5 geomagnetic storms, DSCOVR solar wind speed and IMF Bz, plus 3-day storm forecasts.',
+  rootAttrs: { 'data-page-kind': 'geomagnetic-storms' },
+});
+
+writePage('aurora-map', {
+  title: 'Aurora Visibility Map — Northern & Southern Lights — SpotCosmos',
+  description:
+    'Explore the live NOAA OVATION auroral oval map for Northern, Southern, and Global views with day/night terminator, 90-minute forecast, and city checker.',
+  rootAttrs: { 'data-page-kind': 'aurora-map' },
 });
 
 // 3. Dedicated pages for each of the 5 major discipline tabs
@@ -264,18 +301,18 @@ writePage('contact', {
 writePage('privacy', {
   title: 'Privacy Policy — SpotCosmos',
   description:
-    'Read the SpotCosmos Privacy Policy covering Google Analytics, local browser storage, optional Sky Tonight GPS, and your privacy rights.',
+    'Read the SpotCosmos Privacy Policy covering Google Analytics, browser storage, optional GPS location, live NOAA/ISS feeds, and your privacy rights.',
   rootAttrs: { 'data-page-kind': 'privacy' },
 });
 
 writePage('terms', {
   title: 'Terms and Conditions — SpotCosmos',
   description:
-    'Review SpotCosmos Terms and Conditions for educational use, astronomy disclaimers, agency non-affiliation, and fair citation policies.',
+    'Review SpotCosmos Terms and Conditions for educational use, live space weather & astronomy disclaimers, agency non-affiliation, and fair use policies.',
   rootAttrs: { 'data-page-kind': 'terms' },
 });
 
 const { count: sitemapCount } = writeSitemap({ rootDir });
 console.log(
-  `Generated ${9 + CATEGORIES.length + 1 + TOPICS.length + 4} dedicated MPA HTML pages and updated public/sitemap.xml (${sitemapCount} URLs).`
+  `Generated ${14 + CATEGORIES.length + 1 + TOPICS.length + 4} dedicated MPA HTML pages and updated public/sitemap.xml (${sitemapCount} URLs).`
 );

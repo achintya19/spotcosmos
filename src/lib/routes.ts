@@ -6,10 +6,15 @@ type SimpleRouteKind =
   | 'star-map'
   | 'iss-live'
   | 'moon-phase'
+  | 'space-weather'
+  | 'solar-flares'
+  | 'geomagnetic-storms'
+  | 'aurora-map'
   | 'solar-system-3d'
   | 'space-club'
   | 'universe-origin'
   | 'celestial-bodies'
+  | 'space-myths'
   | 'timeline'
   | 'about'
   | 'contact'
@@ -29,10 +34,15 @@ export const ROUTES = {
   starMap: '/star-map/',
   issLive: '/iss-live/',
   moonPhase: '/moon-phase/',
+  spaceWeather: '/space-weather/',
+  solarFlares: '/solar-flares/',
+  geomagneticStorms: '/geomagnetic-storms/',
+  auroraMap: '/aurora-map/',
   solarSystem3D: '/solar-system-3d/',
   spaceClub: '/space-club/',
   universeOrigin: '/universe-origin/',
   celestialBodies: '/celestial-bodies/',
+  spaceMyths: '/space-myths/',
   missions: '/missions/',
   timeline: '/timeline/',
   about: '/about/',
@@ -49,10 +59,15 @@ const SIMPLE_ROUTE_KINDS = new Set<string>([
   'star-map',
   'iss-live',
   'moon-phase',
+  'space-weather',
+  'solar-flares',
+  'geomagnetic-storms',
+  'aurora-map',
   'solar-system-3d',
   'space-club',
   'universe-origin',
   'celestial-bodies',
+  'space-myths',
   'timeline',
   'about',
   'contact',

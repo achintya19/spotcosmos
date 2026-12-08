@@ -18,8 +18,8 @@ export function PrivacyPolicyPage() {
       currentPage="privacy"
       eyebrow="Privacy Policy"
       title="Privacy Policy"
-      subtitle="How SpotCosmos (spotcosmos.com) handles analytics, browser preferences, optional stargazing location access, and your privacy rights."
-      lastUpdated="December 7, 2026"
+      subtitle="How SpotCosmos (spotcosmos.com) handles analytics, browser storage, optional location access, live third-party telemetry feeds, and your privacy rights."
+      lastUpdated="December 8, 2026"
       sections={PRIVACY_SECTIONS}
     >
       <section
@@ -128,6 +128,12 @@ export function PrivacyPolicyPage() {
             <strong className="text-[#141A3B]">Stargazing preferences</strong> — remembers your
             chosen observer city or custom coordinates inside Sky Tonight when selected.
           </li>
+          <li>
+            <strong className="text-[#141A3B]">Space Weather telemetry cache</strong> — temporarily
+            caches recent public solar flare, geomagnetic Kp-index, and aurora oval JSON readings
+            (for roughly 5 minutes) to speed up loading and reduce redundant requests to public
+            feeds.
+          </li>
         </ul>
         <p className="text-xs sm:text-sm text-slate-500">
           This information remains exclusively inside your browser and can be erased at any time by
@@ -140,7 +146,7 @@ export function PrivacyPolicyPage() {
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          5. Optional Location Access (Sky Tonight)
+          5. Optional Location Access (Sky Tonight, Star Map &amp; Aurora Map)
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           On our{' '}
@@ -149,29 +155,73 @@ export function PrivacyPolicyPage() {
             className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
           >
             Stargazing &amp; Sky Tonight
+          </a>
+          ,{' '}
+          <a
+            href={ROUTES.starMap}
+            className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+          >
+            Interactive Star Map
+          </a>
+          , and{' '}
+          <a
+            href={ROUTES.auroraMap}
+            className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+          >
+            Aurora Visibility Map
           </a>{' '}
-          page, you may optionally click to share your device’s GPS location so the planner can
-          calculate local twilight times, horizon altitudes, and visible constellations. Location
-          permission is never requested automatically on page load, is processed strictly inside
-          your browser, and is never transmitted to or stored on a SpotCosmos server. You can always
-          choose a preset city or enter coordinates manually instead.
+          pages, you may optionally click to share your device’s GPS location so the tools can
+          calculate local twilight times, horizon altitudes, visible constellations, or local aurora
+          viewing probabilities and minimum Kp-index thresholds. Location permission is never
+          requested automatically on page load, is processed strictly inside your browser, and is
+          never transmitted to or stored on a SpotCosmos server. You can always choose a preset
+          city, tap the map, or enter coordinates manually instead.
         </p>
       </section>
 
       <section
         id="infrastructure"
-        className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
+        className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3.5"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          6. Hosting &amp; Third-Party Services
+          6. Hosting, Live Data APIs &amp; Third-Party Services
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           SpotCosmos is hosted on <strong className="text-[#141A3B]">Cloudflare Pages</strong> and
           loads web typography from <strong className="text-[#141A3B]">Google Fonts</strong>. When
-          your browser fetches pages or fonts, standard technical request details (such as IP
-          address, browser user-agent, and request timestamp) are processed by those infrastructure
-          providers to deliver content reliably and defend against abuse, subject to their
-          respective privacy policies.
+          you visit our live tracking and space weather tools, your browser also fetches public
+          scientific telemetry feeds directly from:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#4B556B] leading-relaxed">
+          <li>
+            <strong className="text-[#141A3B]">
+              NOAA Space Weather Prediction Center (SWPC)
+            </strong>{' '}
+            (<code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 text-[#8C115B]">services.swpc.noaa.gov</code>) —
+            provides public-domain GOES X-ray flux, solar flare alerts, active sunspot regions,
+            planetary Kp-index forecasts, solar wind telemetry, and OVATION aurora oval data.
+          </li>
+          <li>
+            <strong className="text-[#141A3B]">WhereTheISS.at API</strong>{' '}
+            (<code className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 text-[#8C115B]">api.wheretheiss.at</code>) —
+            provides live International Space Station orbital coordinates, altitude, velocity, and
+            sunlight visibility telemetry.
+          </li>
+        </ul>
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
+          When your browser connects to these hosting, font, or public telemetry providers, standard
+          technical request details (such as IP address, browser user-agent, and request timestamp)
+          are received by those providers to deliver data reliably and prevent abuse, subject to
+          their respective privacy policies (including{' '}
+          <a
+            href="https://www.weather.gov/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+          >
+            NOAA’s Privacy Policy
+          </a>
+          ). SpotCosmos does not send your device’s GPS coordinates to NOAA or WhereTheISS.at.
         </p>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           SpotCosmos may include links to external astronomy agencies or educational resources. We

@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { Activity, ArrowRight, Flame, Gauge, Sparkles } from 'lucide-react';
 import { NAV_CATEGORIES, type CategoryId } from '../../data/spaceData';
 import { ROUTES } from '../../lib/routes';
 import { UniverseOriginIcon } from '../UniverseOriginIcon';
@@ -261,6 +261,18 @@ export function TopicsDropdownMenu({
               <span>Celestial Bodies Guide</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
+
+            <a
+              href={ROUTES.spaceMyths}
+              className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                activePage === 'space-myths'
+                  ? 'bg-pink-500/20 text-pink-200'
+                  : 'text-pink-300/95 hover:text-pink-200 hover:bg-pink-500/10'
+              }`}
+            >
+              <span>Space Myth Buster</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           <div className="pt-2 mt-2 border-t border-white/10 space-y-1">
@@ -321,6 +333,137 @@ export function TopicsDropdownMenu({
               ))}
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface SpaceWeatherDropdownMenuProps {
+  activePage: ActivePage;
+  onClearPendingClose: () => void;
+}
+
+const SPACE_WEATHER_MENU_ITEMS: {
+  page: ActivePage;
+  href: string;
+  label: string;
+  tag: string;
+  summary: string;
+  icon: typeof Flame;
+  accentClass: string;
+}[] = [
+  {
+    page: 'solar-flares',
+    href: ROUTES.solarFlares,
+    label: 'Solar Flare Alerts & X-Ray Monitor',
+    tag: 'NOAA R-Scale · GOES Flux',
+    summary:
+      'Live R0–R5 radio blackout status, interactive 24H/3D/7D X-ray flux graph, and active sunspot probabilities.',
+    icon: Flame,
+    accentClass: 'text-amber-300 bg-amber-500/15 border-amber-400/35',
+  },
+  {
+    page: 'geomagnetic-storms',
+    href: ROUTES.geomagneticStorms,
+    label: 'Geomagnetic Storm Forecast',
+    tag: 'Kp-Index 0–9 · Solar Wind',
+    summary:
+      'Live planetary Kp radial gauge, DSCOVR wind speed & IMF Bz telemetry, 3-day storm chart, and grid/GPS impacts.',
+    icon: Gauge,
+    accentClass: 'text-cyan-300 bg-cyan-500/15 border-cyan-400/35',
+  },
+  {
+    page: 'aurora-map',
+    href: ROUTES.auroraMap,
+    label: 'Aurora Map',
+    tag: 'OVATION Oval · Visibility',
+    summary:
+      'Interactive Northern, Southern & Global auroral oval heatmap, day/night terminator, 90-min scrubber & city checker.',
+    icon: Sparkles,
+    accentClass: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/35',
+  },
+];
+
+export function SpaceWeatherDropdownMenu({
+  activePage,
+  onClearPendingClose,
+}: SpaceWeatherDropdownMenuProps) {
+  return (
+    <div
+      role="menu"
+      aria-label="Space Weather live modules"
+      onMouseEnter={onClearPendingClose}
+      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#080C16]/98 shadow-2xl"
+    >
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 grid grid-cols-12 gap-8">
+        <div className="col-span-4 border-r border-white/10 pr-6 flex flex-col justify-between gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300">
+              <Activity className="w-3.5 h-3.5" />
+              <span>NOAA SWPC Telemetry</span>
+            </div>
+            <h2 className="font-display text-lg font-semibold text-white">
+              Space Weather &amp; Aurora Suite
+            </h2>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Open any specialized solar, geomagnetic, or aurora tracker on its own dedicated
+              page, or inspect all feeds together in the unified command center.
+            </p>
+          </div>
+
+          <a
+            href={ROUTES.spaceWeather}
+            role="menuitem"
+            className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-sm font-medium transition-colors ${
+              activePage === 'space-weather'
+                ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
+                : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20 hover:text-white'
+            }`}
+          >
+            <span>All-in-One Dashboard</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+          </a>
+        </div>
+
+        <div className="col-span-8 grid grid-cols-1 lg:grid-cols-3 gap-3">
+          {SPACE_WEATHER_MENU_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive = activePage === item.page;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                role="menuitem"
+                aria-current={isActive ? 'page' : undefined}
+                className={`group flex flex-col justify-between p-4 rounded-xl border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                  isActive
+                    ? 'border-emerald-400/60 bg-emerald-500/15'
+                    : 'border-white/10 bg-white/[0.025] hover:border-emerald-400/40 hover:bg-white/[0.05]'
+                }`}
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`w-8 h-8 rounded-lg border inline-flex items-center justify-center shrink-0 ${item.accentClass}`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-300 transition-colors shrink-0" />
+                  </div>
+                  <div>
+                    <p className="text-[10.5px] font-mono uppercase tracking-wider text-slate-400">
+                      {item.tag}
+                    </p>
+                    <h3 className="mt-0.5 text-sm font-semibold text-white group-hover:text-emerald-200 transition-colors leading-snug">
+                      {item.label}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">{item.summary}</p>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
     </div>

@@ -2,6 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import {
   ArrowUpRight,
   ChevronDown,
@@ -32,10 +36,15 @@ import {
 } from '../data/solarSystem3DData';
 import {
   createAtmosphereMaterial,
+  createMoonTextures,
   createPlanetaryRingTexture,
   createPlanetTextures,
   createRadialGlowTexture,
   createSolarPhotosphereMaterial,
+  enhanceEarthNightLightsMaterial,
+  enhanceRingPlanetShadowReceiver,
+  enhanceSaturnRingShadowReceiver,
+  type SaturnShadowUniforms,
 } from '../three/solarTextures';
 import { ROUTES } from '../lib/routes';
 import { createSeededRng } from '../utils/math';
@@ -54,6 +63,7 @@ const _projVec = new THREE.Vector3();
 const _rayMouse = new THREE.Vector2();
 const _dummyObj = new THREE.Object3D();
 const _tmpColor = new THREE.Color();
+const _saturnQuat = new THREE.Quaternion();
 
 function detectSoftwareGl(): boolean {
   try {
@@ -325,13 +335,13 @@ export function SolarSystem3DPage() {
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.055;
     controls.enablePan = true;
-    controls.minDistance = 2.1;
+    controls.minDistance = 1.65;
     controls.maxDistance = 380;
     controls.target.set(0, 0, 0);
     controls.update();
 
-    // Lighting rig: Warm solar PointLight + cool starlight HemisphereLight fill
-    const sunPointLight = new THREE.PointLight(0xfff4dd, 3.6, 0, 0.02);
+    // Lighting rig: Strong central solar PointLight + subtle cosmic fill so shadow sides remain legible
+    const sunPointLight = new THREE.PointLight(0xfff6e5, 4.6, 0, 0.015);
     sunPointLight.position.set(0, 0, 0);
     if (!isSoftwareGl) {
       sunPointLight.castShadow = true;
@@ -340,8 +350,11 @@ export function SolarSystem3DPage() {
     }
     scene.add(sunPointLight);
 
-    const starlightFill = new THREE.HemisphereLight(0x88b2ff, 0x161d33, 0.34);
+    const starlightFill = new THREE.HemisphereLight(0x7ca6f0, 0x162038, 0.34);
     scene.add(starlightFill);
+
+    const cosmicAmbient = new THREE.AmbientLight(0x1a2540, 0.22);
+    scene.add(cosmicAmbient);
 
     // Track disposable resources for clean unmount
     const disposables: { dispose: () => void }[] = [envTarget];
@@ -350,79 +363,113 @@ export function SolarSystem3DPage() {
       return res;
     };
 
-    // 1. High-Resolution 3D Starfield + Milky Way Band
+    // Hardware-GPU HDR Post-Processing with subtle optical UnrealBloomPass for the Sun
+    let composer: EffectComposer | null = null;
+    let bloomPass: UnrealBloomPass | null = null;
+    if (!isSoftwareGl) {
+      const renderTarget = track(
+        new THREE.WebGLRenderTarget(initialW, initialH, {
+          type: THREE.HalfFloatType,
+          samples: 4,
+        })
+      );
+      composer = new EffectComposer(renderer, renderTarget);
+      composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      composer.setSize(initialW, initialH);
+      composer.addPass(new RenderPass(scene, camera));
+      bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(Math.max(1, Math.floor(initialW / 2)), Math.max(1, Math.floor(initialH / 2))),
+        0.38, // subtle optical strength
+        0.52, // natural solar halo spread
+        0.94  // high threshold so only HDR Sun/corona & brightest sun-glints bloom
+      );
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+    }
+
+    // 1. Deep Multi-Magnitude 3D Starfield + Galactic Milky Way Band
     const starSpriteTex = track(
       createRadialGlowTexture(
         'rgba(255,255,255,1)',
-        'rgba(235,244,255,0.7)',
-        'rgba(180,210,255,0.12)',
+        'rgba(235,244,255,0.72)',
+        'rgba(180,210,255,0.1)',
         64
       )
     );
     {
-      const starCount = 3400;
-      const positions = new Float32Array(starCount * 3);
-      const colors = new Float32Array(starCount * 3);
-      const rng = createSeededRng(202605);
-      const spectralPalette = [
-        new THREE.Color('#B7D5FF'),
-        new THREE.Color('#E3EEFF'),
-        new THREE.Color('#FFFFFF'),
-        new THREE.Color('#FFF3D6'),
-        new THREE.Color('#FFD2A1'),
-      ];
+      const buildStarLayer = (count: number, size: number, opacity: number, seedOffset: number) => {
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const rng = createSeededRng(202605 + seedOffset);
+        const spectralPalette = [
+          new THREE.Color('#9FC5FF'),
+          new THREE.Color('#D8E8FF'),
+          new THREE.Color('#FFFFFF'),
+          new THREE.Color('#FFF2D4'),
+          new THREE.Color('#FFCA92'),
+        ];
 
-      for (let i = 0; i < starCount; i++) {
-        const isMilkyWay = rng() < 0.44;
-        const r = 340 + rng() * 340;
-        const theta = rng() * Math.PI * 2;
-        let phi: number;
-        if (isMilkyWay) {
-          const spread = (rng() + rng() + rng() - 1.5) * 0.24;
-          phi = Math.PI * 0.5 + spread + Math.sin(theta + 0.6) * 0.34;
-        } else {
-          phi = Math.acos(2 * rng() - 1);
+        for (let i = 0; i < count; i++) {
+          const isMilkyWay = rng() < 0.48;
+          const r = 360 + rng() * 380;
+          const theta = rng() * Math.PI * 2;
+          let phi: number;
+          if (isMilkyWay) {
+            const spread = (rng() + rng() + rng() - 1.5) * 0.22;
+            phi = Math.PI * 0.5 + spread + Math.sin(theta + 0.6) * 0.34;
+          } else {
+            phi = Math.acos(2 * rng() - 1);
+          }
+
+          positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          positions[i * 3 + 1] = r * Math.cos(phi);
+          positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+          const col = spectralPalette[Math.floor(rng() * spectralPalette.length)];
+          const brightness = isMilkyWay ? 0.5 + rng() * 0.5 : 0.4 + rng() * 0.6;
+          colors[i * 3] = col.r * brightness;
+          colors[i * 3 + 1] = col.g * brightness;
+          colors[i * 3 + 2] = col.b * brightness;
         }
 
-        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = r * Math.cos(phi);
-        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+        const starGeom = track(new THREE.BufferGeometry());
+        starGeom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        starGeom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const starMat = track(
+          new THREE.PointsMaterial({
+            size,
+            sizeAttenuation: true,
+            map: starSpriteTex,
+            vertexColors: true,
+            transparent: true,
+            opacity,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          })
+        );
+        scene.add(new THREE.Points(starGeom, starMat));
+      };
 
-        const col = spectralPalette[Math.floor(rng() * spectralPalette.length)];
-        const brightness = isMilkyWay ? 0.55 + rng() * 0.45 : 0.45 + rng() * 0.55;
-        colors[i * 3] = col.r * brightness;
-        colors[i * 3 + 1] = col.g * brightness;
-        colors[i * 3 + 2] = col.b * brightness;
-      }
-
-      const starGeom = track(new THREE.BufferGeometry());
-      starGeom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      starGeom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-      const starMat = track(
-        new THREE.PointsMaterial({
-          size: 2.05,
-          sizeAttenuation: true,
-          map: starSpriteTex,
-          vertexColors: true,
-          transparent: true,
-          opacity: 0.92,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending,
-        })
-      );
-      const stars = new THREE.Points(starGeom, starMat);
-      scene.add(stars);
+      // Faint dense background stars + brighter spectral guide stars
+      buildStarLayer(3400, 1.7, 0.85, 0);
+      buildStarLayer(900, 3.1, 0.94, 7919);
     }
 
-    // 2. Build Sun + 8 Planets + Moons + Rings + Selectable Asteroid & Kuiper Belts
+    // 2. Build Sun + 8 Planets + Textured PBR Moons + Rings + Selectable Asteroid & Kuiper Belts
     const bodyRuntimes: BodyRuntime[] = [];
     const runtimeById = new Map<CelestialBodyId, BodyRuntime>();
     const raycastProxies: THREE.Mesh[] = [];
     let solarShaderMat: THREE.ShaderMaterial | null = null;
     let sunCoronaSprite: THREE.Sprite | null = null;
 
-    const sharedSphereHi = track(new THREE.SphereGeometry(1, 64, 48));
-    const sharedSphereMoon = track(new THREE.SphereGeometry(1, 24, 18));
+    // Shared real-time uniforms for Saturn's analytical ring-to-planet & planet-to-ring shadows
+    const saturnShadowUniforms: SaturnShadowUniforms = {
+      uSaturnCenter: { value: new THREE.Vector3() },
+      uRingNormal: { value: new THREE.Vector3(0, 1, 0) },
+    };
+
+    const sharedSphereHi = track(new THREE.SphereGeometry(1, 72, 54));
+    const sharedSphereMoon = track(new THREE.SphereGeometry(1, 32, 24));
     const sharedHitSphere = track(new THREE.SphereGeometry(1, 16, 12));
     const sharedHitMat = track(new THREE.MeshBasicMaterial({ visible: false }));
 
@@ -445,9 +492,11 @@ export function SolarSystem3DPage() {
       if (spec.kind !== 'belt') {
         const texSet = createPlanetTextures(spec.id, maxAnisotropy);
         track(texSet.map);
+        if (texSet.normalMap) track(texSet.normalMap);
         if (texSet.bumpMap) track(texSet.bumpMap);
         if (texSet.roughnessMap) track(texSet.roughnessMap);
         if (texSet.cloudsMap) track(texSet.cloudsMap);
+        if (texSet.nightLightsMap) track(texSet.nightLightsMap);
 
         if (spec.id === 'sun') {
           solarShaderMat = track(createSolarPhotosphereMaterial(texSet.map));
@@ -457,9 +506,9 @@ export function SolarSystem3DPage() {
 
           const coronaTex = track(
             createRadialGlowTexture(
-              'rgba(255, 245, 200, 0.95)',
-              'rgba(255, 168, 42, 0.42)',
-              'rgba(255, 92, 12, 0.08)',
+              'rgba(255, 248, 214, 0.95)',
+              'rgba(255, 174, 48, 0.44)',
+              'rgba(255, 96, 16, 0.08)',
               256
             )
           );
@@ -472,14 +521,14 @@ export function SolarSystem3DPage() {
             })
           );
           sunCoronaSprite = new THREE.Sprite(coronaMat);
-          sunCoronaSprite.scale.setScalar(spec.radius * 4.4);
+          sunCoronaSprite.scale.setScalar(spec.radius * 4.5);
           bodyGroup.add(sunCoronaSprite);
 
           const outerHaloTex = track(
             createRadialGlowTexture(
-              'rgba(255, 210, 120, 0.3)',
-              'rgba(255, 130, 35, 0.1)',
-              'rgba(180, 60, 10, 0.015)',
+              'rgba(255, 214, 128, 0.32)',
+              'rgba(255, 134, 38, 0.11)',
+              'rgba(180, 62, 12, 0.015)',
               256
             )
           );
@@ -492,7 +541,7 @@ export function SolarSystem3DPage() {
             })
           );
           const outerHalo = new THREE.Sprite(outerHaloMat);
-          outerHalo.scale.setScalar(spec.radius * 8.2);
+          outerHalo.scale.setScalar(spec.radius * 8.4);
           bodyGroup.add(outerHalo);
         } else {
           const isGasGiant =
@@ -501,16 +550,30 @@ export function SolarSystem3DPage() {
             spec.id === 'uranus' ||
             spec.id === 'neptune';
 
+          const normalStrength =
+            spec.id === 'mercury' || spec.id === 'mars'
+              ? 1.15
+              : spec.id === 'earth'
+                ? 0.85
+                : isGasGiant
+                  ? 0.35
+                  : 0.45;
+
           const mat = track(
             new THREE.MeshStandardMaterial({
               map: texSet.map,
-              bumpMap: texSet.bumpMap,
-              bumpScale: spec.id === 'mercury' || spec.id === 'mars' ? 0.065 : 0.022,
+              normalMap: texSet.normalMap,
+              normalScale: new THREE.Vector2(normalStrength, normalStrength),
               roughnessMap: texSet.roughnessMap,
-              roughness: spec.id === 'earth' ? 0.95 : isGasGiant ? 0.72 : 0.88,
-              metalness: 0.04,
+              roughness: texSet.roughnessMap ? 1.0 : isGasGiant ? 0.72 : 0.88,
+              metalness: spec.id === 'earth' ? 0.06 : 0.03,
             })
           );
+
+          // Earth dark-hemisphere warm metropolitan city lights via onBeforeCompile
+          if (spec.id === 'earth' && texSet.nightLightsMap) {
+            enhanceEarthNightLightsMaterial(mat, texSet.nightLightsMap);
+          }
 
           surfaceMesh = new THREE.Mesh(sharedSphereHi, mat);
           surfaceMesh.scale.setScalar(spec.radius);
@@ -523,13 +586,14 @@ export function SolarSystem3DPage() {
           surfaceMesh.receiveShadow = !isSoftwareGl;
           tiltGroup.add(surfaceMesh);
 
+          // Earth's independent swirling 3D cloud deck
           if (spec.id === 'earth' && texSet.cloudsMap) {
             const cloudMat = track(
               new THREE.MeshStandardMaterial({
                 map: texSet.cloudsMap,
                 transparent: true,
-                opacity: 0.9,
-                roughness: 0.85,
+                opacity: 0.92,
+                roughness: 0.88,
                 metalness: 0.0,
                 depthWrite: false,
               })
@@ -539,35 +603,53 @@ export function SolarSystem3DPage() {
             tiltGroup.add(cloudMesh);
           }
 
+          // Rayleigh / Fresnel atmospheric scattering limb (with sunset terminator glow on Earth & Mars)
           if (spec.atmosphereColor && spec.atmosphereOpacity) {
+            const sunsetTint =
+              spec.id === 'earth'
+                ? '#FF8A42'
+                : spec.id === 'mars'
+                  ? '#FFB27A'
+                  : undefined;
             const atmoMat = track(
-              createAtmosphereMaterial(spec.atmosphereColor, spec.atmosphereOpacity)
+              createAtmosphereMaterial(spec.atmosphereColor, spec.atmosphereOpacity, sunsetTint)
             );
             const atmoMesh = new THREE.Mesh(sharedSphereHi, atmoMat);
-            atmoMesh.scale.setScalar(spec.radius * 1.055);
+            atmoMesh.scale.setScalar(spec.radius * 1.056);
             tiltGroup.add(atmoMesh);
           }
 
+          // Multi-band translucent rings with real-time analytical ring shadows on Saturn
           if (spec.rings) {
             const ringTex = track(createPlanetaryRingTexture(spec.rings.style, maxAnisotropy));
-            const ringGeom = track(
-              buildRadialRingGeometry(
-                spec.radius * spec.rings.innerScale,
-                spec.radius * spec.rings.outerScale,
-                144
-              )
-            );
+            const ringInner = spec.radius * spec.rings.innerScale;
+            const ringOuter = spec.radius * spec.rings.outerScale;
+            const ringGeom = track(buildRadialRingGeometry(ringInner, ringOuter, 160));
             const ringMat = track(
               new THREE.MeshStandardMaterial({
                 map: ringTex,
                 transparent: true,
                 side: THREE.DoubleSide,
-                roughness: 0.78,
-                metalness: 0.05,
+                roughness: 0.76,
+                metalness: 0.04,
                 depthWrite: false,
                 alphaTest: 0.01,
               })
             );
+
+            if (spec.id === 'saturn') {
+              // Cast translucent multi-band ring shadows (including Cassini Division) onto Saturn
+              enhanceSaturnRingShadowReceiver(
+                mat,
+                ringTex,
+                ringInner,
+                ringOuter,
+                saturnShadowUniforms
+              );
+              // Cast Saturn's planetary eclipse shadow across the back arc of its rings
+              enhanceRingPlanetShadowReceiver(ringMat, spec.radius, saturnShadowUniforms);
+            }
+
             const ringMesh = new THREE.Mesh(ringGeom, ringMat);
             ringMesh.rotation.x = Math.PI / 2;
             ringMesh.receiveShadow = !isSoftwareGl;
@@ -575,7 +657,7 @@ export function SolarSystem3DPage() {
           }
         }
 
-        // Orbiting 3D Moons with fine orbital paths
+        // Orbiting 3D Major Moons with procedural PBR surface, normal & roughness maps
         for (const m of spec.moons) {
           const moonPlane = new THREE.Group();
           moonPlane.rotation.z = THREE.MathUtils.degToRad(m.inclinationDeg);
@@ -597,10 +679,18 @@ export function SolarSystem3DPage() {
           const mLine = new THREE.LineLoop(mLineGeom, mLineMat);
           moonPlane.add(mLine);
 
+          const moonTex = createMoonTextures(m.id, m.color, maxAnisotropy);
+          track(moonTex.map);
+          track(moonTex.normalMap);
+          track(moonTex.roughnessMap);
+
           const mMat = track(
             new THREE.MeshStandardMaterial({
-              color: m.color,
-              roughness: 0.9,
+              map: moonTex.map,
+              normalMap: moonTex.normalMap,
+              normalScale: new THREE.Vector2(0.9, 0.9),
+              roughnessMap: moonTex.roughnessMap,
+              roughness: 1.0,
               metalness: 0.04,
             })
           );
@@ -611,7 +701,17 @@ export function SolarSystem3DPage() {
             0,
             Math.sin(m.initialAngle) * m.orbitRadius
           );
+          mMesh.castShadow = !isSoftwareGl;
+          mMesh.receiveShadow = !isSoftwareGl;
           moonPlane.add(mMesh);
+
+          // Subtle golden nitrogen-haze atmosphere around Titan
+          if (m.id === 'titan') {
+            const titanAtmoMat = track(createAtmosphereMaterial('#E8AF58', 0.36));
+            const titanAtmo = new THREE.Mesh(sharedSphereMoon, titanAtmoMat);
+            titanAtmo.scale.setScalar(1.08);
+            mMesh.add(titanAtmo);
+          }
 
           moonRuntimes.push({
             pivot: moonPlane,
@@ -978,6 +1078,15 @@ export function SolarSystem3DPage() {
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
+          if (composer) {
+            composer.setSize(w, h);
+          }
+          if (bloomPass) {
+            bloomPass.resolution.set(
+              Math.max(1, Math.floor(w / 2)),
+              Math.max(1, Math.floor(h / 2))
+            );
+          }
         }
       }
     });
@@ -1116,8 +1225,24 @@ export function SolarSystem3DPage() {
         }
       }
 
+      // Update Saturn's real-time analytical ring-shadow & planet-shadow uniforms (zero GC)
+      const saturnRt = runtimeById.get('saturn');
+      if (saturnRt) {
+        saturnRt.bodyGroup.updateMatrixWorld(true);
+        saturnRt.bodyGroup.getWorldPosition(saturnShadowUniforms.uSaturnCenter.value);
+        saturnRt.tiltGroup.getWorldQuaternion(_saturnQuat);
+        saturnShadowUniforms.uRingNormal.value
+          .set(0, 1, 0)
+          .applyQuaternion(_saturnQuat)
+          .normalize();
+      }
+
       controls.update();
-      renderer.render(scene, camera);
+      if (composer && !isSoftwareGl) {
+        composer.render();
+      } else {
+        renderer.render(scene, camera);
+      }
 
       // Update projected 2D DOM planet labels cleanly without React re-renders
       for (const rt of bodyRuntimes) {
@@ -1181,6 +1306,12 @@ export function SolarSystem3DPage() {
       renderer.domElement.removeEventListener('pointercancel', onPointerCancel);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+      if (bloomPass) {
+        bloomPass.dispose();
+      }
+      if (composer) {
+        composer.dispose();
+      }
       for (const res of disposables) {
         res.dispose();
       }

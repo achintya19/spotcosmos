@@ -32,6 +32,11 @@ const LiveOrbitalMonitor = lazy(() =>
 const SkyTonightPage = lazy(() =>
   import('./components/SkyTonightPage').then((m) => ({ default: m.SkyTonightPage }))
 );
+const SpaceWeatherPage = lazy(() =>
+  import('./components/space-weather/SpaceWeatherPage').then((m) => ({
+    default: m.SpaceWeatherPage,
+  }))
+);
 const HumanSpaceChroniclePage = lazy(() =>
   import('./components/HumanSpaceChroniclePage').then((m) => ({
     default: m.HumanSpaceChroniclePage,
@@ -56,6 +61,9 @@ const UniverseOriginPage = lazy(() =>
 );
 const CelestialBodiesPage = lazy(() =>
   import('./components/CelestialBodiesPage').then((m) => ({ default: m.CelestialBodiesPage }))
+);
+const SpaceMythsPage = lazy(() =>
+  import('./components/SpaceMythsPage').then((m) => ({ default: m.SpaceMythsPage }))
 );
 const MissionsCatalog = lazy(() =>
   import('./components/MissionsCatalog').then((m) => ({ default: m.MissionsCatalog }))
@@ -106,10 +114,15 @@ const STATIC_ROUTE_TITLES: Partial<Record<ResolvedRoute['kind'], string>> = {
   'star-map': 'Interactive Night Sky Star Map — SpotCosmos',
   'iss-live': 'ISS Live Tracking & Orbital Telemetry — SpotCosmos',
   'moon-phase': 'Moon Phase Live & Lunar Cycle — SpotCosmos',
+  'space-weather': 'Space Weather & Aurora Tracker — Live NOAA Alerts — SpotCosmos',
+  'solar-flares': 'Solar Flare Alerts & X-Ray Flux Monitor — SpotCosmos',
+  'geomagnetic-storms': 'Geomagnetic Storm Forecast (Kp-Index) — SpotCosmos',
+  'aurora-map': 'Aurora Visibility Map — Northern & Southern Lights — SpotCosmos',
   'solar-system-3d': '3D Interactive Solar System — SpotCosmos',
   'space-club': 'Junior Space Club — Cartoon Solar System & Space Comics — SpotCosmos',
   'universe-origin': 'Origin of the Universe & Cosmic Theories — SpotCosmos',
   'celestial-bodies': 'Types of Celestial Bodies in the Universe — SpotCosmos',
+  'space-myths': 'Space Myth Buster — Engaging Quick Reads — SpotCosmos',
   explore: 'Explore Space Atlas — SpotCosmos',
   home: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
   about: 'About Us — SpotCosmos',
@@ -202,12 +215,18 @@ export default function App() {
   const [mountAmbientCanvas, setMountAmbientCanvas] = useState<boolean>(false);
 
   const isStandaloneViewport = route.kind === 'home' || route.kind === 'solar-system-3d';
+  const isDedicatedDashboard =
+    route.kind === 'space-weather' ||
+    route.kind === 'solar-flares' ||
+    route.kind === 'geomagnetic-storms' ||
+    route.kind === 'aurora-map' ||
+    route.kind === 'space-myths';
   const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
 
   // Defer ambient 3D WebGL galaxy backdrop on desktop non-standalone pages until after first paint
   // (skipped on homepage which has its own lightweight 2D orbital horizon, and on mobile/reduced-motion)
   useEffect(() => {
-    if (isStandaloneViewport) return;
+    if (isStandaloneViewport || isDedicatedDashboard) return;
     if (typeof window === 'undefined') return;
     const isDesktop = window.innerWidth >= 768;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -224,7 +243,7 @@ export default function App() {
     }
     const timer = globalThis.setTimeout(enable, 250);
     return () => globalThis.clearTimeout(timer);
-  }, [isStandaloneViewport]);
+  }, [isStandaloneViewport, isDedicatedDashboard]);
 
   const handleSpeedModeChange = (mode: AnimationSpeedMode) => {
     setSpeedMode(mode);
@@ -295,6 +314,14 @@ export default function App() {
         return <LiveOrbitalMonitor mode="iss" standalonePage />;
       case 'moon-phase':
         return <LiveOrbitalMonitor mode="moon" standalonePage />;
+      case 'space-weather':
+        return <SpaceWeatherPage mode="all" />;
+      case 'solar-flares':
+        return <SpaceWeatherPage mode="flares" />;
+      case 'geomagnetic-storms':
+        return <SpaceWeatherPage mode="geomagnetic" />;
+      case 'aurora-map':
+        return <SpaceWeatherPage mode="aurora" />;
       case 'solar-system-3d':
         return <SolarSystem3DPage />;
       case 'space-club':
@@ -303,6 +330,8 @@ export default function App() {
         return <UniverseOriginPage />;
       case 'celestial-bodies':
         return <CelestialBodiesPage onInspectPlate={handleInspectPlate} />;
+      case 'space-myths':
+        return <SpaceMythsPage />;
       case 'about':
         return <AboutPage />;
       case 'contact':
@@ -364,7 +393,7 @@ export default function App() {
           className={`flex-1 ${
             showFloatingLeftRail
               ? 'md:pl-[88px] md:pr-[88px] xl:px-0 pb-20 md:pb-0'
-              : !isStandaloneViewport
+              : !isStandaloneViewport && !isDedicatedDashboard
                 ? 'md:pr-[88px] xl:pr-0'
                 : ''
           }`}
@@ -391,7 +420,7 @@ export default function App() {
       )}
 
       {/* Compact Fixed Floating Right-Side Dock: Cosmic Weight Meter & Space Cinema */}
-      {!isStandaloneViewport && (
+      {!isStandaloneViewport && !isDedicatedDashboard && (
         <Suspense fallback={null}>
           <div
             className={`fixed right-2 md:right-3 z-30 flex flex-col items-end gap-2 md:gap-2.5 pointer-events-none ${
