@@ -23,40 +23,49 @@ export function GalleryLightboxModal({ plate, onClose }: GalleryLightboxModalPro
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-xl border border-white/15 bg-[#080C16] overflow-hidden shadow-2xl"
+        className="cosmic-card-glow w-full max-w-2xl overflow-hidden text-[#141A3B]"
       >
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-          <div className="text-xs font-mono text-slate-400 truncate">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-white">
+          <div className="text-xs font-mono text-slate-500 truncate">
             {plate.instrument} · {plate.wavelength} · {plate.coordinates}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close observation plate"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-[3px] border border-slate-200 text-slate-500 hover:text-[#141A3B] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="bg-black max-h-[36vh] overflow-hidden flex items-center justify-center">
+        <div className="bg-black max-h-[38vh] overflow-hidden flex items-center justify-center">
           <ResilientImage
             src={plate.image}
             alt={plate.title}
             fallbackTitle={plate.title}
-            className="w-full max-h-[36vh] object-contain"
+            className="w-full max-h-[38vh] object-contain"
           />
         </div>
 
-        <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-white/10">
+        <div className="p-5 sm:p-6 bg-white border-t border-slate-200">
           <div className="max-w-2xl">
-            <p className="text-xs text-blue-400">
-              {plate.subject} · Captured {plate.dateCaptured}
-            </p>
-            <h3 id="lightbox-plate-title" className="font-display text-xl font-semibold text-white mt-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="cosmic-tag-rose">{plate.subject}</span>
+              <span className="text-xs font-mono text-slate-500">
+                Captured {plate.dateCaptured}
+              </span>
+            </div>
+            <h3
+              id="lightbox-plate-title"
+              className="font-display text-xl font-bold text-[#141A3B] mt-2"
+            >
               {plate.title}
+              <span aria-hidden="true" className="text-[#D91B8C] ml-1">
+                ▸
+              </span>
             </h3>
-            <p className="text-sm text-slate-300 mt-1.5 leading-relaxed">{plate.description}</p>
+            <p className="text-sm text-[#4B556B] mt-1.5 leading-relaxed">{plate.description}</p>
           </div>
         </div>
       </div>

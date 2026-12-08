@@ -99,11 +99,11 @@ export function SolarSystemExplorer() {
           </div>
         </div>
 
-        {/* Premium ViewSpace-style Planet Underline Tabs */}
+        {/* Architectural Hairline-Divided Planet Selector Bar */}
         <div
           role="tablist"
           aria-label="Select Solar System planet"
-          className="flex items-center justify-between gap-6 overflow-x-auto border-b border-white/15 mb-8"
+          className="flex items-stretch overflow-x-auto border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90 mb-8"
         >
           {CELESTIAL_BODIES.map((body) => {
             const isSelected = body.id === primary.id;
@@ -114,17 +114,17 @@ export function SolarSystemExplorer() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedId(body.id)}
-                className={`relative pb-3.5 pt-1 text-xs sm:text-[13px] font-medium tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
+                className={`relative flex-1 min-w-[92px] py-3 px-3.5 font-display text-[11px] font-medium tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
                   isSelected
-                    ? 'text-emerald-400'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#324D7C]/50 text-white'
+                    : 'text-white/75 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
                 <span>{body.name}</span>
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 bottom-0 h-[2.5px] transition-opacity duration-200 ${
-                    isSelected ? 'bg-emerald-400 opacity-100' : 'opacity-0'
+                  className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity duration-200 ${
+                    isSelected ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
                   }`}
                 />
               </button>
@@ -248,57 +248,62 @@ export function SolarSystemExplorer() {
           </div>
 
           {/* Right 5 columns: Precision telemetry & side-by-side comparison */}
-          <div className="lg:col-span-5 rounded-xl border border-white/10 bg-[#0B101D]/90 p-6 flex flex-col justify-between">
+          <div className="lg:col-span-5 cosmic-card-glow p-5 sm:p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="flex items-baseline justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs font-medium text-slate-500">
                     {primary.classification} · {primary.moons}{' '}
                     {primary.moons === 1 ? 'known moon' : 'known moons'}
                   </p>
-                  <h3 className="font-display text-2xl font-semibold text-white mt-1">
+                  <h3 className="font-display text-2xl font-bold text-[#141A3B] mt-1">
                     {primary.name}
+                    <span aria-hidden="true" className="text-[#D91B8C] ml-1">
+                      ▸
+                    </span>
                   </h3>
                 </div>
                 <div className="text-right font-mono tabular-nums">
-                  <span className="text-xl font-semibold text-white">{primary.orbitAu}</span>
-                  <span className="text-xs text-slate-400 ml-1">AU</span>
+                  <span className="text-xl font-bold text-[#D91B8C]">{primary.orbitAu}</span>
+                  <span className="text-xs text-slate-500 ml-1">AU</span>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-300 leading-relaxed mt-4">{primary.summary}</p>
+              <p className="text-sm text-[#4B556B] leading-relaxed mt-4">{primary.summary}</p>
 
               {/* Key Physical Readouts */}
-              <div className="grid grid-cols-2 gap-4 mt-6 pt-5 border-t border-white/10">
+              <div className="grid grid-cols-2 gap-4 mt-5 pt-5 border-t border-slate-200">
                 <div>
-                  <div className="text-xs text-slate-400">Surface Gravity</div>
+                  <div className="text-xs text-slate-500">Surface Gravity</div>
                   <div className="mt-1 font-mono tabular-nums">
-                    <span className="text-xl font-semibold text-white">
+                    <span className="text-lg sm:text-xl font-bold text-[#141A3B]">
                       {primary.gravityMs2.toFixed(2)}
                     </span>
-                    <span className="text-xs text-slate-400 ml-1.5">m/s²</span>
+                    <span className="text-xs text-slate-500 ml-1.5">m/s²</span>
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400">Escape Velocity</div>
+                  <div className="text-xs text-slate-500">Escape Velocity</div>
                   <div className="mt-1 font-mono tabular-nums">
-                    <span className="text-xl font-semibold text-white">
+                    <span className="text-lg sm:text-xl font-bold text-[#141A3B]">
                       {primary.escapeVelocityKms.toFixed(2)}
                     </span>
-                    <span className="text-xs text-slate-400 ml-1.5">km/s</span>
+                    <span className="text-xs text-slate-500 ml-1.5">km/s</span>
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400">Mean Temperature</div>
+                  <div className="text-xs text-slate-500">Mean Temperature</div>
                   <div className="mt-1 font-mono tabular-nums">
-                    <span className="text-xl font-semibold text-white">{primary.meanTempC}</span>
-                    <span className="text-xs text-slate-400 ml-1.5">°C</span>
+                    <span className="text-lg sm:text-xl font-bold text-[#141A3B]">
+                      {primary.meanTempC}
+                    </span>
+                    <span className="text-xs text-slate-500 ml-1.5">°C</span>
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400">Orbital Period</div>
+                  <div className="text-xs text-slate-500">Orbital Period</div>
                   <div className="mt-1 font-mono tabular-nums">
-                    <span className="text-xl font-semibold text-white">
+                    <span className="text-lg sm:text-xl font-bold text-[#141A3B]">
                       {primary.orbitalPeriodLabel}
                     </span>
                   </div>
@@ -306,20 +311,20 @@ export function SolarSystemExplorer() {
               </div>
 
               {/* Atmosphere Composition */}
-              <div className="mt-6 pt-5 border-t border-white/10">
-                <div className="text-xs font-medium text-slate-300 mb-3">
+              <div className="mt-5 pt-5 border-t border-slate-200">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#141A3B] mb-3">
                   Atmospheric Composition
                 </div>
                 <div className="space-y-2.5">
                   {primary.atmosphere.map((item) => (
                     <div key={item.gas}>
                       <div className="flex justify-between text-xs font-mono tabular-nums mb-1">
-                        <span className="text-slate-300">{item.gas}</span>
-                        <span className="text-slate-400">{item.percent}%</span>
+                        <span className="font-medium text-[#141A3B]">{item.gas}</span>
+                        <span className="text-slate-500">{item.percent}%</span>
                       </div>
-                      <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-blue-500 rounded-full"
+                          className="h-full cosmic-icon-gradient rounded-full"
                           style={{ width: `${Math.max(2, item.percent)}%` }}
                         />
                       </div>
@@ -330,39 +335,39 @@ export function SolarSystemExplorer() {
             </div>
 
             {/* Direct comparison footer table */}
-            <div className="mt-6 pt-5 border-t border-white/10">
-              <div className="flex items-center justify-between text-xs text-slate-400 mb-3">
-                <span>Direct Comparison</span>
-                <span className="font-mono text-slate-300">
+            <div className="mt-6 pt-5 border-t border-slate-200">
+              <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
+                <span className="font-semibold text-[#141A3B]">Direct Comparison</span>
+                <span className="font-mono font-semibold text-[#D91B8C]">
                   {primary.name} vs {secondary.name}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-xs font-mono tabular-nums">
-                <div className="text-slate-400">Metric</div>
-                <div className="text-right text-blue-300">{primary.name}</div>
-                <div className="text-right text-amber-300">{secondary.name}</div>
+                <div className="text-slate-500">Metric</div>
+                <div className="text-right font-bold text-[#141A3B]">{primary.name}</div>
+                <div className="text-right font-bold text-[#D91B8C]">{secondary.name}</div>
 
-                <div className="text-slate-400 pt-1 border-t border-white/5">Radius</div>
-                <div className="text-right text-slate-100 pt-1 border-t border-white/5">
+                <div className="text-slate-500 pt-1.5 border-t border-slate-200">Radius</div>
+                <div className="text-right text-[#141A3B] font-semibold pt-1.5 border-t border-slate-200">
                   {primary.radiusKm.toLocaleString()} km
                 </div>
-                <div className="text-right text-slate-300 pt-1 border-t border-white/5">
+                <div className="text-right text-[#4B556B] pt-1.5 border-t border-slate-200">
                   {secondary.radiusKm.toLocaleString()} km
                 </div>
 
-                <div className="text-slate-400 pt-1 border-t border-white/5">Gravity</div>
-                <div className="text-right text-slate-100 pt-1 border-t border-white/5">
+                <div className="text-slate-500 pt-1.5 border-t border-slate-200">Gravity</div>
+                <div className="text-right text-[#141A3B] font-semibold pt-1.5 border-t border-slate-200">
                   {primary.gravityMs2.toFixed(2)} m/s²
                 </div>
-                <div className="text-right text-slate-300 pt-1 border-t border-white/5">
+                <div className="text-right text-[#4B556B] pt-1.5 border-t border-slate-200">
                   {secondary.gravityMs2.toFixed(2)} m/s²
                 </div>
 
-                <div className="text-slate-400 pt-1 border-t border-white/5">Orbit</div>
-                <div className="text-right text-slate-100 pt-1 border-t border-white/5">
+                <div className="text-slate-500 pt-1.5 border-t border-slate-200">Orbit</div>
+                <div className="text-right text-[#141A3B] font-semibold pt-1.5 border-t border-slate-200">
                   {primary.orbitAu} AU
                 </div>
-                <div className="text-right text-slate-300 pt-1 border-t border-white/5">
+                <div className="text-right text-[#4B556B] pt-1.5 border-t border-slate-200">
                   {secondary.orbitAu} AU
                 </div>
               </div>

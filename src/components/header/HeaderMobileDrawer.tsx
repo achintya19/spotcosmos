@@ -27,29 +27,29 @@ const MOBILE_OBSERVATORY_LINKS: {
     page: 'sky-tonight',
     href: ROUTES.skyTonight,
     label: 'Sky Tonight',
-    activeClass: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200',
-    idleClass: 'border-emerald-400/25 bg-emerald-500/[0.06] text-emerald-100',
+    activeClass: 'border-[#7AA2E3]/70 bg-[#324D7C]/40 text-white',
+    idleClass: 'border-white/10 bg-white/[0.025] text-white/80 hover:text-white',
   },
   {
     page: 'star-map',
     href: ROUTES.starMap,
     label: 'Star Map',
-    activeClass: 'border-sky-400/70 bg-sky-500/15 text-sky-200',
-    idleClass: 'border-white/10 bg-white/[0.03] text-slate-200',
+    activeClass: 'border-[#7AA2E3]/70 bg-[#324D7C]/40 text-white',
+    idleClass: 'border-white/10 bg-white/[0.025] text-white/80 hover:text-white',
   },
   {
     page: 'iss-live',
     href: ROUTES.issLive,
     label: 'ISS Live',
-    activeClass: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200',
-    idleClass: 'border-white/10 bg-white/[0.03] text-slate-200',
+    activeClass: 'border-[#7AA2E3]/70 bg-[#324D7C]/40 text-white',
+    idleClass: 'border-white/10 bg-white/[0.025] text-white/80 hover:text-white',
   },
   {
     page: 'moon-phase',
     href: ROUTES.moonPhase,
     label: 'Moon Live',
-    activeClass: 'border-amber-300/70 bg-amber-400/15 text-amber-200',
-    idleClass: 'border-white/10 bg-white/[0.03] text-slate-200',
+    activeClass: 'border-[#7AA2E3]/70 bg-[#324D7C]/40 text-white',
+    idleClass: 'border-white/10 bg-white/[0.025] text-white/80 hover:text-white',
   },
 ];
 
@@ -62,16 +62,16 @@ export function HeaderMobileDrawer({
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(null);
 
   return (
-    <div className="md:hidden border-t border-white/10 bg-[#080C16]/98 max-h-[80vh] overflow-y-auto">
+    <div className="md:hidden border-t border-white/[0.12] bg-[#070A12]/98 max-h-[80vh] overflow-y-auto">
       <div className="px-4 py-4 space-y-2">
         <button
           type="button"
           onClick={onOpenFact}
-          className="w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border border-sky-300/35 bg-sky-400/[0.10] text-sky-200 hover:bg-sky-400/[0.16] transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border border-[#6E92CC]/45 bg-[#324D7C]/25 text-white hover:bg-[#324D7C]/40 transition-colors cursor-pointer"
         >
           <span className="inline-flex items-center gap-2.5">
             <span className="relative inline-flex items-center justify-center">
-              <SpaceFactIcon className="w-4 h-4 text-sky-300 shrink-0" />
+              <SpaceFactIcon className="w-4 h-4 text-sky-200 shrink-0" />
               {hasUnseenFact && (
                 <span
                   aria-hidden="true"
@@ -84,43 +84,43 @@ export function HeaderMobileDrawer({
             </span>
             <span>Space Fact of the Day</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 text-xs text-sky-300">
-            {hasUnseenFact && <span className="font-semibold text-sky-200">New</span>}
-            <ArrowRight className="w-4 h-4 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 text-[10px] text-sky-200">
+            {hasUnseenFact && <span className="font-semibold text-white">New</span>}
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </span>
         </button>
 
         <a
           href={ROUTES.explore}
-          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
+          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border transition-colors ${
             activePage === 'explore'
-              ? 'border-white/50 bg-white/15 text-white'
-              : 'border-white/10 bg-white/[0.03] text-white/90 hover:text-white'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
           }`}
         >
           <span>Explore Hub</span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
         <div
-          className={`rounded-lg border transition-colors ${
+          className={`rounded-[2px] border transition-colors ${
             activePage === 'missions'
-              ? 'border-white/50 bg-white/15'
-              : 'border-white/10 bg-white/[0.03]'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35'
+              : 'border-white/10 bg-white/[0.025]'
           }`}
         >
           <button
             type="button"
             aria-expanded={missionsExpanded}
             onClick={() => setMissionsExpanded((prev) => !prev)}
-            className={`w-full flex items-center justify-between py-2.5 px-3 text-sm font-medium cursor-pointer ${
-              activePage === 'missions' ? 'text-white' : 'text-white/90 hover:text-white'
+            className={`w-full flex items-center justify-between py-2.5 px-3 font-display text-[11px] font-medium uppercase tracking-[0.15em] cursor-pointer ${
+              activePage === 'missions' ? 'text-white' : 'text-white/85 hover:text-white'
             }`}
           >
             <span>Space Missions</span>
             <ChevronDown
               className={`w-4 h-4 text-slate-400 transition-transform ${
-                missionsExpanded ? 'rotate-180 text-emerald-400' : ''
+                missionsExpanded ? 'rotate-180 text-[#7AA2E3]' : ''
               }`}
             />
           </button>
@@ -183,7 +183,7 @@ export function HeaderMobileDrawer({
             <a
               key={link.href}
               href={link.href}
-              className={`py-2 px-2 rounded-lg text-xs font-medium border text-center transition-colors ${
+              className={`py-2 px-2 rounded-[2px] font-display text-[10.5px] font-medium uppercase tracking-[0.14em] border text-center transition-colors ${
                 activePage === link.page ? link.activeClass : link.idleClass
               }`}
             >
@@ -194,65 +194,65 @@ export function HeaderMobileDrawer({
 
         <a
           href={ROUTES.solarSystem3D}
-          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
+          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border transition-colors ${
             activePage === 'solar-system-3d'
-              ? 'border-white/50 bg-white/15 text-white'
-              : 'border-white/10 bg-white/[0.03] text-white/90 hover:text-white'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
           }`}
         >
           <span>3D Solar System</span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
         <a
           href={ROUTES.universeOrigin}
-          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
+          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border transition-colors ${
             activePage === 'universe-origin'
-              ? 'border-white/50 bg-white/15 text-white'
-              : 'border-white/10 bg-white/[0.03] text-white/90 hover:text-white'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
           }`}
         >
           <span className="inline-flex items-center gap-2">
             <UniverseOriginIcon className="w-4 h-4 text-white shrink-0" />
-            <span>Origin of the Universe &amp; Theories</span>
+            <span>Origin of the Universe</span>
           </span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
         <a
           href={ROUTES.celestialBodies}
-          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
+          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border transition-colors ${
             activePage === 'celestial-bodies'
-              ? 'border-white/50 bg-white/15 text-white'
-              : 'border-white/15 bg-white/[0.03] text-white/90 hover:text-white'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
           }`}
         >
-          <span>Celestial Bodies Field Guide</span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <span>Celestial Bodies Guide</span>
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
         <a
           href={ROUTES.spaceClub}
-          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
+          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border transition-colors ${
             activePage === 'space-club'
-              ? 'border-white/50 bg-white/15 text-white'
-              : 'border-white/10 bg-white/[0.03] text-white/90 hover:text-white'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
           }`}
         >
-          <span>Junior Space Club (Kids &amp; School)</span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <span>Junior Space Club</span>
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
         <a
           href={ROUTES.timeline}
-          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
+          className={`w-full flex items-center justify-between py-2.5 px-3 rounded-[2px] font-display text-[11px] font-medium uppercase tracking-[0.15em] border transition-colors ${
             activePage === 'chronicle'
-              ? 'border-white/50 bg-white/15 text-white'
-              : 'border-white/10 bg-white/[0.03] text-white/90 hover:text-white'
+              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
           }`}
         >
           <span>Space Timeline</span>
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
         <div className="pt-3 border-t border-white/10">
@@ -299,43 +299,43 @@ export function HeaderMobileDrawer({
           })}
         </div>
 
-        <div className="pt-3 border-t border-white/10 grid grid-cols-2 gap-1.5 text-xs">
+        <div className="pt-3 border-t border-white/10 grid grid-cols-2 gap-1.5">
           <a
             href={ROUTES.about}
-            className={`py-2 px-2.5 rounded-md border text-center transition-colors ${
+            className={`py-2 px-2.5 rounded-[2px] font-display text-[10px] font-medium uppercase tracking-[0.14em] border text-center transition-colors ${
               activePage === 'about'
-                ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
-                : 'border-white/10 bg-white/[0.02] text-slate-300 hover:text-sky-200'
+                ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+                : 'border-white/10 bg-white/[0.02] text-white/75 hover:text-white'
             }`}
           >
             About Us
           </a>
           <a
             href={ROUTES.contact}
-            className={`py-2 px-2.5 rounded-md border text-center transition-colors ${
+            className={`py-2 px-2.5 rounded-[2px] font-display text-[10px] font-medium uppercase tracking-[0.14em] border text-center transition-colors ${
               activePage === 'contact'
-                ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
-                : 'border-white/10 bg-white/[0.02] text-slate-300 hover:text-sky-200'
+                ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+                : 'border-white/10 bg-white/[0.02] text-white/75 hover:text-white'
             }`}
           >
             Contact
           </a>
           <a
             href={ROUTES.privacy}
-            className={`py-2 px-2.5 rounded-md border text-center transition-colors ${
+            className={`py-2 px-2.5 rounded-[2px] font-display text-[10px] font-medium uppercase tracking-[0.14em] border text-center transition-colors ${
               activePage === 'privacy'
-                ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
-                : 'border-white/10 bg-white/[0.02] text-slate-300 hover:text-sky-200'
+                ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+                : 'border-white/10 bg-white/[0.02] text-white/75 hover:text-white'
             }`}
           >
             Privacy Policy
           </a>
           <a
             href={ROUTES.terms}
-            className={`py-2 px-2.5 rounded-md border text-center transition-colors ${
+            className={`py-2 px-2.5 rounded-[2px] font-display text-[10px] font-medium uppercase tracking-[0.14em] border text-center transition-colors ${
               activePage === 'terms'
-                ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
-                : 'border-white/10 bg-white/[0.02] text-slate-300 hover:text-sky-200'
+                ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
+                : 'border-white/10 bg-white/[0.02] text-white/75 hover:text-white'
             }`}
           >
             Terms

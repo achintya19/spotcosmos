@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ROUTES } from '../lib/routes';
 import { createSeededRng } from '../utils/math';
+import { BrandLogo } from './BrandLogo';
 
 interface CityNode {
   u: number; // Horizontal angle along curved horizon (-0.55 to +0.55)
@@ -276,69 +277,122 @@ export function SpaceHomeHero() {
       {/* Subtle deep-indigo top vignette so live colliding galaxies shimmer softly behind */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#070A16]/70 via-[#080C1B]/52 to-[#050812]/80 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#070A16]/72 via-[#080C1B]/50 to-[#050812]/84 pointer-events-none"
       />
 
       {/* Earth-at-Night Curved Orbital Horizon with Golden City Lights & Atmospheric Limb */}
       <EarthNightHorizonCanvas />
 
-      {/* Centered Editorial Hero Copy with Concise Site Brief */}
-      <div className="relative z-10 max-w-2xl mx-auto px-6 pt-20 sm:pt-24 lg:pt-28 text-center">
+      {/* Subtle Concentric Orbital Telemetry Rings framing the center, echoing NewSpace documentary aesthetics */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 720"
+        fill="none"
+        className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-75"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <circle cx="600" cy="365" r="245" stroke="rgba(110, 146, 204, 0.22)" strokeWidth="1" />
+        <circle cx="600" cy="365" r="295" stroke="rgba(110, 146, 204, 0.16)" strokeWidth="1" />
+        <circle cx="600" cy="365" r="440" stroke="rgba(110, 146, 204, 0.12)" strokeWidth="1" />
+        {/* Orbital node markers */}
+        <circle cx="535" cy="77" r="14" stroke="rgba(110, 146, 204, 0.28)" strokeWidth="1" />
+        <circle cx="535" cy="77" r="4.5" fill="rgba(110, 146, 204, 0.55)" />
+        <circle cx="852" cy="296" r="14" stroke="rgba(110, 146, 204, 0.28)" strokeWidth="1" />
+        <circle cx="852" cy="296" r="4" fill="rgba(110, 146, 204, 0.55)" />
+      </svg>
+
+      {/* Top spacer to vertically balance the centerpiece */}
+      <div aria-hidden="true" className="h-8 sm:h-12" />
+
+      {/* Centered Geometric Display Title, Documentary Subtitle & Architectural Steel-Blue CTA */}
+      <div className="relative z-10 max-w-4xl mx-auto px-6 py-12 text-center flex flex-col items-center">
         <h1
           id="home-hero-space-title"
-          className="text-lg sm:text-xl md:text-2xl uppercase tracking-[0.22em] text-white font-normal"
-          style={{ fontFamily: 'var(--font-condensed)' }}
+          className="font-display text-3xl sm:text-5xl md:text-[56px] font-light uppercase tracking-[0.34em] text-white pl-[0.34em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
         >
-          <span className="normal-case tracking-[0.1em] font-medium">SpotCosmos</span> · Interactive
-          Astronomy &amp; Spaceflight Portal
+          SPOTCOSMOS
         </h1>
 
-        <p className="max-w-md sm:max-w-lg mx-auto mt-5 text-sm sm:text-[15px] text-[#D0D6F9] leading-7 font-normal">
-          A multi-page cosmic atlas featuring a real-time interactive star map, live ISS orbital
-          telemetry, planetary gravity calculations, and deep-space mission archives.
+        <p className="mt-5 font-display text-[10.5px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.24em] text-white/90 max-w-2xl leading-relaxed">
+          An Interactive Astronomy, Planetary Atlas &amp; Spaceflight Experience
         </p>
+
+        <p className="max-w-lg mx-auto mt-4 text-xs sm:text-sm text-slate-300/85 leading-relaxed font-light">
+          Explore real-time interactive star maps, live ISS orbital telemetry, planetary gravity
+          simulations, and verified deep-space mission archives.
+        </p>
+
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <a
+            href={ROUTES.explore}
+            className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-[2px] bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/55 text-white font-display text-xs font-semibold uppercase tracking-[0.2em] shadow-[0_12px_36px_rgba(5,10,24,0.65)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
+          >
+            <span>Explore The Atlas</span>
+            <span
+              aria-hidden="true"
+              className="text-[10px] leading-none text-sky-200 group-hover:translate-x-0.5 transition-transform"
+            >
+              ▸
+            </span>
+          </a>
+
+          <a
+            href={ROUTES.skyTonight}
+            className="inline-flex items-center gap-1.5 font-display text-[11px] font-medium tracking-[0.14em] text-white/85 hover:text-white transition-colors"
+          >
+            <span>View Sky Tonight</span>
+            <span aria-hidden="true" className="text-[9px] text-[#7AA2E3]">
+              ▸
+            </span>
+          </a>
+        </div>
       </div>
 
-      {/* Signature Pure-White Circular EXPLORE Link Positioned Over Earth's Illuminated Horizon */}
-      <div className="relative z-10 pt-10 pb-8 sm:pb-10 flex flex-col items-center gap-8">
-        <a
-          href={ROUTES.explore}
-          className="group relative w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-white text-[#0B0D17] flex items-center justify-center shadow-[0_12px_45px_rgba(0,0,0,0.55)] hover:shadow-[0_0_0_38px_rgba(255,255,255,0.12)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400 transition-all duration-300"
-        >
-          <span
-            className="text-xl sm:text-2xl uppercase tracking-[0.18em] font-normal text-[#0B0D17] group-hover:scale-105 transition-transform duration-300"
-            style={{ fontFamily: 'var(--font-editorial)' }}
+      {/* Bottom Full-Width Architectural Bar with Hairline-Divided Info Tabs */}
+      <div className="relative z-10 w-full border-t border-white/[0.11] bg-[#070A12]/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 min-h-12 py-2 sm:py-0">
+          <a
+            href={ROUTES.home}
+            aria-label="SpotCosmos Home"
+            className="group inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-[3px]"
           >
-            EXPLORE
-          </span>
-        </a>
+            <BrandLogo size="sm" />
+          </a>
 
-        <nav
-          aria-label="Site information and legal"
-          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-4 text-xs text-slate-300/80"
-        >
-          <a href={ROUTES.about} className="hover:text-sky-200 transition-colors">
-            About Us
-          </a>
-          <span aria-hidden="true" className="text-slate-600">
-            ·
+          <nav
+            aria-label="Site information and legal"
+            className="flex flex-wrap items-center justify-center sm:h-12 sm:border-x sm:border-white/[0.1] sm:divide-x sm:divide-white/[0.1]"
+          >
+            <a
+              href={ROUTES.about}
+              className="px-4 py-1.5 sm:py-0 sm:h-full inline-flex items-center font-display text-[10px] font-medium uppercase tracking-[0.16em] text-white/80 hover:text-white hover:bg-white/[0.04] transition-colors"
+            >
+              About Us
+            </a>
+            <a
+              href={ROUTES.contact}
+              className="px-4 py-1.5 sm:py-0 sm:h-full inline-flex items-center font-display text-[10px] font-medium uppercase tracking-[0.16em] text-white/80 hover:text-white hover:bg-white/[0.04] transition-colors"
+            >
+              Contact
+            </a>
+            <a
+              href={ROUTES.privacy}
+              className="px-4 py-1.5 sm:py-0 sm:h-full inline-flex items-center font-display text-[10px] font-medium uppercase tracking-[0.16em] text-white/80 hover:text-white hover:bg-white/[0.04] transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href={ROUTES.terms}
+              className="px-4 py-1.5 sm:py-0 sm:h-full inline-flex items-center font-display text-[10px] font-medium uppercase tracking-[0.16em] text-white/80 hover:text-white hover:bg-white/[0.04] transition-colors"
+            >
+              Terms &amp; Conditions
+            </a>
+          </nav>
+
+          <span className="font-display text-[10px] tracking-[0.06em] text-[#6E89B5]">
+            © {new Date().getFullYear()} SpotCosmos
           </span>
-          <a href={ROUTES.contact} className="hover:text-sky-200 transition-colors">
-            Contact
-          </a>
-          <span aria-hidden="true" className="text-slate-600">
-            ·
-          </span>
-          <a href={ROUTES.privacy} className="hover:text-sky-200 transition-colors">
-            Privacy Policy
-          </a>
-          <span aria-hidden="true" className="text-slate-600">
-            ·
-          </span>
-          <a href={ROUTES.terms} className="hover:text-sky-200 transition-colors">
-            Terms &amp; Conditions
-          </a>
-        </nav>
+        </div>
       </div>
     </section>
   );

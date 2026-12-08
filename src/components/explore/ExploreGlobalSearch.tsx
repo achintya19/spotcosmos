@@ -22,11 +22,11 @@ const SAMPLE_SEARCH_TERMS = [
 ] as const;
 
 const ACCENT_TONE_CLASSES: Record<GlobalSearchItem['accentTone'], string> = {
-  sky: 'text-sky-300',
-  amber: 'text-amber-300',
-  violet: 'text-violet-300',
-  slate: 'text-slate-300',
-  emerald: 'text-emerald-400',
+  sky: 'text-sky-700',
+  amber: 'text-amber-700',
+  violet: 'text-violet-700',
+  slate: 'text-slate-600',
+  emerald: 'text-[#D91B8C]',
 };
 
 interface ExploreGlobalSearchProps {
@@ -104,12 +104,9 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
       </ParallaxLayer>
 
       {searchQuery.trim().length > 0 && (
-        <div
-          aria-live="polite"
-          className="mb-8 rounded-xl border border-emerald-400/35 bg-[#0A101E]/96 p-5"
-        >
+        <div aria-live="polite" className="mb-8 cosmic-card-glow p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-            <p className="text-xs font-medium text-emerald-300">
+            <p className="text-xs font-bold text-[#141A3B]">
               {searchResult.totalMatches > 0
                 ? `${searchResult.totalMatches} ${
                     searchResult.totalMatches === 1 ? 'object' : 'objects'
@@ -119,7 +116,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
             <button
               type="button"
               onClick={clearSearch}
-              className="text-xs text-slate-400 hover:text-white cursor-pointer"
+              className="text-xs font-semibold text-[#D91B8C] hover:text-[#B81475] cursor-pointer"
             >
               Clear search
             </button>
@@ -129,7 +126,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
             <div
               role="tablist"
               aria-label="Filter search results by section"
-              className="flex flex-wrap items-center gap-1.5 mb-4 pb-3 border-b border-white/10"
+              className="flex flex-wrap items-center gap-1.5 mb-4 pb-3 border-b border-slate-200"
             >
               {SEARCH_GROUP_FILTERS.map((filterTab) => {
                 const count =
@@ -148,16 +145,14 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                       setSearchGroupFilter(filterTab.id);
                       setShowAllResults(false);
                     }}
-                    className={`px-2.5 py-1 text-[11px] font-medium rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1 text-[11px] font-semibold rounded-full border transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-emerald-400 text-slate-950 border-emerald-400 font-semibold'
-                        : 'border-white/12 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/25'
+                        ? 'bg-[#D91B8C] text-white border-[#D91B8C]'
+                        : 'border-slate-200 bg-slate-50 text-[#4B556B] hover:text-[#141A3B] hover:border-slate-300'
                     }`}
                   >
                     {filterTab.label}{' '}
-                    <span className={active ? 'text-slate-900/80' : 'text-slate-400'}>
-                      ({count})
-                    </span>
+                    <span className={active ? 'text-white/85' : 'text-slate-500'}>({count})</span>
                   </button>
                 );
               })}
@@ -172,7 +167,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                   const cardInner = (
                     <>
                       {item.image && (
-                        <div className="w-11 h-11 rounded-md overflow-hidden border border-white/10 bg-black shrink-0">
+                        <div className="w-11 h-11 rounded-[3px] overflow-hidden border border-slate-200 bg-slate-900 shrink-0">
                           <ResilientImage
                             src={item.image}
                             alt={item.title}
@@ -182,24 +177,24 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className={`text-[11px] truncate ${accentClass}`}>
+                        <div className={`text-[11px] font-semibold truncate ${accentClass}`}>
                           {item.pageLabel}
-                          <span className="text-slate-500 mx-1">·</span>
-                          <span className="text-slate-400">{item.kindLabel}</span>
+                          <span className="text-slate-400 mx-1">·</span>
+                          <span className="text-slate-500 font-normal">{item.kindLabel}</span>
                         </div>
-                        <div className="text-sm font-medium text-white group-hover:text-emerald-200 truncate mt-0.5">
+                        <div className="text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] truncate mt-0.5 transition-colors">
                           {item.title}
                         </div>
-                        <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                        <div className="text-[11px] text-[#4B556B] truncate mt-0.5">
                           {item.subtitle}
                         </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#D91B8C] shrink-0 transition-transform group-hover:translate-x-0.5" />
                     </>
                   );
 
                   const cardClasses =
-                    'card-interactive group p-3 rounded-lg border border-white/10 hover:border-emerald-400/50 bg-white/[0.03] hover:bg-white/[0.06] flex items-center gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400';
+                    'group p-3 rounded-[4px] border border-slate-200 hover:border-[#D91B8C] bg-slate-50 hover:bg-white flex items-center gap-3 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91B8C]';
 
                   if (item.action.type === 'navigate') {
                     return (
@@ -223,11 +218,11 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
               </div>
 
               {searchResult.items.length > 12 && (
-                <div className="mt-4 pt-3 border-t border-white/10 flex justify-center">
+                <div className="mt-4 pt-3 border-t border-slate-200 flex justify-center">
                   <button
                     type="button"
                     onClick={() => setShowAllResults((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-emerald-300 hover:text-white border border-emerald-400/30 hover:border-emerald-400/60 rounded-lg transition-colors cursor-pointer"
+                    className="cosmic-cta-magenta cursor-pointer"
                   >
                     {showAllResults
                       ? 'Show top 12 results'
@@ -237,7 +232,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
               )}
             </>
           ) : (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B556B]">
               <span>Try searching:</span>
               {SAMPLE_SEARCH_TERMS.map((sample) => (
                 <button
@@ -247,7 +242,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                     setSearchQuery(sample);
                     setSearchGroupFilter('all');
                   }}
-                  className="px-2 py-0.5 rounded border border-white/12 bg-white/[0.04] text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300 transition-colors cursor-pointer"
+                  className="cosmic-tag-rose hover:bg-[#D91B8C] hover:text-white transition-colors cursor-pointer"
                 >
                   {sample}
                 </button>

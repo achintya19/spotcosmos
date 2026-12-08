@@ -38,16 +38,19 @@ export function InfoPageLayout({
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       {/* Top breadcrumb & sibling trust navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-white/10">
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <a href={ROUTES.home} className="hover:text-sky-300 transition-colors">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div className="flex items-center gap-2 font-display text-[11px] uppercase tracking-[0.16em] text-slate-400">
+          <a href={ROUTES.home} className="hover:text-white transition-colors">
             SpotCosmos
           </a>
           <span aria-hidden="true">/</span>
-          <span className="text-slate-200">{eyebrow}</span>
+          <span className="text-white">{eyebrow}</span>
         </div>
 
-        <nav aria-label="Site information pages" className="flex flex-wrap items-center gap-1.5">
+        <nav
+          aria-label="Site information pages"
+          className="inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/85"
+        >
           {INFO_NAV_LINKS.map((item) => {
             const active = item.id === currentPage;
             return (
@@ -55,13 +58,19 @@ export function InfoPageLayout({
                 key={item.id}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`relative px-3.5 py-2 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-sky-400/15 text-sky-200 border border-sky-300/35'
-                    : 'text-slate-300 hover:text-sky-200 hover:bg-white/[0.05] border border-transparent'
+                    ? 'bg-[#324D7C]/50 text-white'
+                    : 'text-white/75 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
                 {item.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#7AA2E3]"
+                  />
+                )}
               </a>
             );
           })}
@@ -70,21 +79,21 @@ export function InfoPageLayout({
 
       {/* Page Header */}
       <header className="pt-8 pb-8 border-b border-white/10">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-sky-300 font-medium">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[11px] uppercase tracking-[0.18em] text-[#7AA2E3] font-medium">
           <span>{eyebrow}</span>
           {lastUpdated && (
             <>
               <span aria-hidden="true" className="text-slate-600">
                 ·
               </span>
-              <span className="text-slate-400 font-mono tabular-nums">
+              <span className="text-slate-400 font-mono normal-case tracking-normal tabular-nums text-xs">
                 Last updated {lastUpdated}
               </span>
             </>
           )}
         </div>
 
-        <h1 className="mt-3 font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
+        <h1 className="mt-3 font-display text-3xl sm:text-4xl font-light uppercase tracking-[0.12em] text-white">
           {title}
         </h1>
         <p className="mt-3.5 max-w-3xl text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -100,8 +109,8 @@ export function InfoPageLayout({
       >
         {sections.length > 0 && (
           <aside className="lg:col-span-3">
-            <div className="lg:sticky lg:top-24 rounded-xl border border-white/10 bg-[#090D18]/85 p-4">
-              <p className="text-xs font-semibold text-slate-300 pb-2.5 border-b border-white/10">
+            <div className="lg:sticky lg:top-24 cosmic-card p-4 sm:p-5">
+              <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#141A3B] pb-2.5 border-b border-slate-200">
                 On this page
               </p>
               <nav aria-label="Page sections" className="mt-2.5 space-y-1">
@@ -109,7 +118,7 @@ export function InfoPageLayout({
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="block py-1.5 px-2 rounded-md text-xs text-slate-400 hover:text-sky-200 hover:bg-white/[0.04] transition-colors"
+                    className="block py-1.5 px-2 rounded-[3px] text-xs font-medium text-[#4B556B] hover:text-[#D91B8C] hover:bg-slate-50 transition-colors"
                   >
                     {section.label}
                   </a>

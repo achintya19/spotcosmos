@@ -109,7 +109,7 @@ export function CelestialBodiesPage({ onInspectPlate }: CelestialBodiesPageProps
           <div
             role="tablist"
             aria-label="Filter celestial bodies by family"
-            className="mt-6 flex flex-wrap items-center gap-2"
+            className="mt-6 inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90"
           >
             {CELESTIAL_GROUPS.map((group) => {
               const active = activeGroup === group.id;
@@ -120,13 +120,19 @@ export function CelestialBodiesPage({ onInspectPlate }: CelestialBodiesPageProps
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveGroup(group.id)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-sky-300 text-slate-950 border-sky-300 font-semibold'
-                      : 'border-white/12 bg-[#0B101D]/90 text-slate-300 hover:text-white hover:border-white/25'
+                      ? 'bg-[#324D7C] text-white font-semibold'
+                      : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
-                  {group.label}
+                  <span>{group.label}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#7AA2E3]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -137,8 +143,8 @@ export function CelestialBodiesPage({ onInspectPlate }: CelestialBodiesPageProps
       {/* Visual Field Guide Cards */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {filteredBodies.length === 0 ? (
-          <div className="rounded-xl border border-white/10 bg-[#0B101D]/90 p-12 text-center">
-            <p className="font-display text-lg font-medium text-white">
+          <div className="cosmic-card p-8 sm:p-12 text-center">
+            <p className="font-display text-lg font-bold text-[#141A3B]">
               No celestial body types matched your filter
             </p>
             <button
@@ -147,16 +153,17 @@ export function CelestialBodiesPage({ onInspectPlate }: CelestialBodiesPageProps
                 setActiveGroup('all');
                 setSearchQuery('');
               }}
-              className="mt-4 px-4 py-2 text-xs font-semibold text-slate-950 bg-sky-300 hover:bg-sky-200 rounded-lg transition-colors cursor-pointer"
+              className="mt-4 cosmic-cta-magenta cursor-pointer"
             >
-              Show all 12 types
+              <span>Show all 12 types</span>
+              <span aria-hidden="true">▸</span>
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredBodies.map((body, idx) => (
               <RevealOnScroll key={body.id} delayMs={Math.min(idx, 5) * 45} distancePx={16}>
-                <article className="card-interactive h-full rounded-xl overflow-hidden border border-white/12 bg-[#0B101D]/94 flex flex-col justify-between hover:border-sky-300/60">
+                <article className="cosmic-card card-interactive h-full overflow-hidden flex flex-col justify-between">
                   <div>
                     {/* Crisp Visual Portrait with Click-to-Zoom Lightbox */}
                     <button
@@ -174,7 +181,7 @@ export function CelestialBodiesPage({ onInspectPlate }: CelestialBodiesPageProps
                           description: `${body.imageCaption} ${body.standoutFact}`,
                         })
                       }
-                      className="group relative block w-full h-36 overflow-hidden border-b border-white/10 bg-black text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+                      className="group relative block w-full h-40 overflow-hidden bg-slate-950 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D91B8C]"
                       aria-label={`Inspect full resolution image of ${body.name}`}
                     >
                       <ResilientImage
@@ -183,44 +190,44 @@ export function CelestialBodiesPage({ onInspectPlate }: CelestialBodiesPageProps
                         fallbackTitle={body.name}
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                      <span className="absolute bottom-2.5 left-3 right-10 text-[11px] font-mono tabular-nums text-slate-200 truncate">
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                      <span className="absolute bottom-2.5 left-3 right-10 text-[11px] font-mono tabular-nums text-white truncate drop-shadow">
                         {body.typicalScale}
                       </span>
-                      <span className="absolute bottom-2 right-2.5 w-7 h-7 rounded-md bg-black/70 border border-white/15 inline-flex items-center justify-center text-slate-200 group-hover:text-sky-300 group-hover:border-sky-300/50 transition-colors">
+                      <span className="absolute bottom-2 right-2.5 w-7 h-7 rounded-[2px] bg-black/70 border border-white/20 inline-flex items-center justify-center text-white group-hover:border-[#D91B8C] group-hover:bg-[#D91B8C] transition-colors">
                         <Expand className="w-3.5 h-3.5" />
                       </span>
                     </button>
 
-                    {/* Brief, Plain-English Description */}
-                    <div className="p-5 space-y-3">
-                      <div>
-                        <div className="text-xs text-sky-300 font-medium">{body.groupLabel}</div>
-                        <h2 className="font-display text-xl font-semibold text-white mt-1 leading-snug">
-                          {body.name}
-                        </h2>
-                      </div>
+                    {/* Brief, Plain-English Description on Crisp White Surface */}
+                    <div className="p-4 sm:p-5 space-y-3">
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B] leading-snug">
+                        <span>{body.name}</span>
+                        <span aria-hidden="true" className="ml-1.5 text-[#D91B8C] text-xs">
+                          ▸
+                        </span>
+                      </h2>
 
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-[#4B556B] leading-relaxed">
                         {body.brief}
                       </p>
 
-                      <div className="pt-2.5 border-t border-white/10 space-y-1.5 text-xs">
+                      <div className="pt-2.5 border-t border-slate-200 space-y-1.5 text-xs">
                         <div>
-                          <span className="text-slate-400">Examples: </span>
-                          <span className="text-slate-200">{body.examples}</span>
+                          <span className="font-semibold text-[#141A3B]">Examples: </span>
+                          <span className="text-[#4B556B]">{body.examples}</span>
                         </div>
-                        <p className="text-slate-400 leading-relaxed">{body.standoutFact}</p>
+                        <p className="text-[#4B556B] leading-relaxed">{body.standoutFact}</p>
                       </div>
                     </div>
                   </div>
 
-                  {/* Clean Footer Link */}
-                  <div className="px-5 py-3.5 border-t border-white/10 bg-[#070B14]/70 flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Learn more</span>
+                  {/* Clean Hairline Footer with Rose Family Tag & Magenta Action */}
+                  <div className="px-4 sm:px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="cosmic-tag-rose">{body.groupLabel}</span>
                     <a
                       href={body.learnMoreHref}
-                      className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 transition-colors"
+                      className="inline-flex items-center gap-1 font-display font-bold text-[11px] text-[#D91B8C] hover:text-[#B81475] transition-colors whitespace-nowrap"
                     >
                       <span>{body.learnMoreLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

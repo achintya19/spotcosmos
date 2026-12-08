@@ -20,19 +20,12 @@ import {
   ORIGIN_THEORIES,
   type CosmicEpoch,
   type OriginTheory,
-  type TheoryStatus,
 } from '../data/universeOriginData';
 import { ROUTES } from '../lib/routes';
 import { UniverseOriginIcon } from './UniverseOriginIcon';
 import { ParallaxLayer, RevealOnScroll } from './MotionPrimitives';
 
 type OriginTab = 'timeline' | 'theories' | 'evidence';
-
-function statusToneClasses(status: TheoryStatus): string {
-  if (status === 'consensus') return 'text-emerald-400';
-  if (status === 'active') return 'text-sky-300';
-  return 'text-slate-400';
-}
 
 /**
  * High-DPI animated HTML5 Canvas simulating each of the 7 cosmic epochs in real time.
@@ -678,11 +671,11 @@ export function UniverseOriginPage() {
             </div>
           </ParallaxLayer>
 
-          {/* 3 Calm Top-Level Mode Tabs */}
+          {/* 3 Architectural Segmented Mode Tabs */}
           <div
             role="tablist"
             aria-label="Origin of the Universe sections"
-            className="mt-7 inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl border border-white/12 bg-[#0B101D]/95"
+            className="mt-7 inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/95"
           >
             {(
               [
@@ -700,14 +693,20 @@ export function UniverseOriginPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative inline-flex items-center gap-2 px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-white text-slate-950 font-semibold'
-                      : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                      ? 'bg-[#324D7C] text-white font-semibold'
+                      : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{tab.label}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#7AA2E3]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -817,63 +816,70 @@ export function UniverseOriginPage() {
               </div>
 
               {/* Right 5 Columns: Plain-English Concept Deck */}
-              <div className="lg:col-span-5 rounded-xl border border-white/12 bg-[#0B101D]/94 p-6 flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-5 cosmic-card-glow p-5 sm:p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div>
-                    <p className="text-xs font-mono tabular-nums text-emerald-400">
+                    <span className="cosmic-tag-rose font-mono tabular-nums">
                       Stage 0{activeEpoch.step} · {activeEpoch.ageLabel}
-                    </p>
-                    <h2 className="font-display text-2xl font-semibold text-white mt-1">
+                    </span>
+                    <h2 className="font-display text-2xl font-bold text-[#141A3B] mt-2">
                       {activeEpoch.title}
+                      <span aria-hidden="true" className="text-[#D91B8C] ml-1">
+                        ▸
+                      </span>
                     </h2>
                   </div>
 
                   {/* Compact Live Cosmic Readings */}
-                  <div className="grid grid-cols-2 gap-3 p-3.5 rounded-lg border border-white/10 bg-[#070B14]">
+                  <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[4px] border border-slate-200 bg-slate-50">
                     <div>
-                      <div className="text-[11px] text-slate-400">Temperature</div>
-                      <div className="font-mono tabular-nums text-sm font-semibold text-white mt-0.5">
+                      <div className="text-[11px] font-medium text-slate-500">Temperature</div>
+                      <div className="font-mono tabular-nums text-sm font-bold text-[#141A3B] mt-0.5">
                         {activeEpoch.temperature}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] text-slate-400">Cosmic Scale</div>
-                      <div className="text-xs font-medium text-slate-200 mt-0.5">
+                      <div className="text-[11px] font-medium text-slate-500">Cosmic Scale</div>
+                      <div className="text-xs font-semibold text-[#141A3B] mt-0.5">
                         {activeEpoch.scaleNote}
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-xs font-semibold text-slate-300">What Happened</h3>
-                    <p className="text-sm text-slate-200 leading-relaxed mt-1.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                      What Happened
+                    </h3>
+                    <p className="text-sm text-[#4B556B] leading-relaxed mt-1.5">
                       {activeEpoch.summary}
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-lg border border-amber-300/25 bg-amber-400/[0.06]">
-                    <div className="text-xs font-semibold text-amber-200">Think of it like...</div>
-                    <p className="text-xs sm:text-sm text-amber-100/90 leading-relaxed mt-1">
+                  <div className="p-3.5 rounded-[4px] border border-[#F3C6E2] bg-[#FDF2F8]">
+                    <div className="text-xs font-bold text-[#8C115B]">Think of it like...</div>
+                    <p className="text-xs sm:text-sm text-[#4B556B] leading-relaxed mt-1">
                       {activeEpoch.analogy}
                     </p>
                   </div>
 
                   <div>
-                    <div className="text-xs font-semibold text-emerald-400">How We Know</div>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#D91B8C]">
+                      How We Know
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#4B556B] leading-relaxed mt-1">
                       {activeEpoch.evidence}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
                   <button
                     type="button"
                     onClick={() => setActiveTab('theories')}
-                    className="inline-flex items-center gap-1.5 font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                    className="cosmic-cta-magenta cursor-pointer"
                   >
                     <span>Explore 6 Origin Theories next</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>
               </div>
@@ -963,28 +969,28 @@ export function UniverseOriginPage() {
 
             {!compareMode ? (
               /* Single Focused Theory Spotlight Card */
-              <div className="rounded-xl border border-white/12 bg-[#0B101D]/94 p-6 sm:p-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="cosmic-card-glow p-5 sm:p-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
                   {/* Left 5 Columns: Custom Visual Diagram + Metadata */}
                   <div className="lg:col-span-5 space-y-4">
                     <TheoryDiagramSvg theory={selectedTheory} />
 
-                    <div className="p-4 rounded-lg border border-white/10 bg-[#070B14] space-y-2 text-xs">
+                    <div className="p-4 rounded-[3px] border border-slate-200 bg-slate-50 space-y-2 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-400">Scientific Standing</span>
-                        <span className={`font-medium ${statusToneClasses(selectedTheory.status)}`}>
+                        <span className="text-slate-500 font-medium">Scientific Standing</span>
+                        <span className="cosmic-tag-rose">
                           {selectedTheory.statusLabel}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-400">Era</span>
-                        <span className="font-mono tabular-nums text-slate-200">
+                        <span className="text-slate-500 font-medium">Era</span>
+                        <span className="font-mono tabular-nums font-bold text-[#141A3B]">
                           {selectedTheory.era}
                         </span>
                       </div>
-                      <div className="pt-2 border-t border-white/10">
-                        <span className="text-slate-400 block">Key Thinkers</span>
-                        <span className="text-slate-200 mt-0.5 block">
+                      <div className="pt-2 border-t border-slate-200">
+                        <span className="text-slate-500 font-medium block">Key Thinkers</span>
+                        <span className="text-[#141A3B] font-semibold mt-0.5 block">
                           {selectedTheory.proposers}
                         </span>
                       </div>
@@ -994,51 +1000,53 @@ export function UniverseOriginPage() {
                   {/* Right 7 Columns: Calm Clear Explanation */}
                   <div className="lg:col-span-7 space-y-5">
                     <div>
-                      <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141A3B]">
                         {selectedTheory.name}
                       </h2>
-                      <p className="text-base text-emerald-200/95 mt-2 leading-relaxed">
+                      <p className="text-base font-semibold text-[#D91B8C] mt-2 leading-relaxed">
                         {selectedTheory.oneLiner}
                       </p>
                     </div>
 
                     <div>
-                      <h3 className="text-xs font-semibold text-slate-300">How It Works</h3>
-                      <p className="text-sm text-slate-300 leading-relaxed mt-1.5">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                        How It Works
+                      </h3>
+                      <p className="text-sm text-[#4B556B] leading-relaxed mt-1.5">
                         {selectedTheory.howItWorks}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-lg border border-amber-300/25 bg-amber-400/[0.06]">
-                      <div className="text-xs font-semibold text-amber-200">Simple Analogy</div>
-                      <p className="text-sm text-amber-100/90 leading-relaxed mt-1">
+                    <div className="p-4 rounded-[3px] border border-[#D91B8C]/25 bg-[#FDF2F8]">
+                      <div className="text-xs font-bold text-[#8C115B]">Simple Analogy</div>
+                      <p className="text-sm text-[#141A3B] leading-relaxed mt-1">
                         {selectedTheory.analogy}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                      <div className="p-4 rounded-lg border border-white/10 bg-[#070B14]">
-                        <h3 className="text-xs font-semibold text-emerald-400 mb-2.5">
+                      <div className="p-4 rounded-[3px] border border-slate-200 bg-slate-50">
+                        <h3 className="text-xs font-bold text-emerald-700 mb-2.5">
                           Why Scientists Study It
                         </h3>
-                        <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
+                        <ul className="space-y-2 text-xs text-[#4B556B] leading-relaxed">
                           {selectedTheory.strengths.map((item) => (
                             <li key={item} className="flex items-start gap-2">
-                              <span className="text-emerald-400 shrink-0">+</span>
+                              <span className="text-emerald-600 font-bold shrink-0">+</span>
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="p-4 rounded-lg border border-white/10 bg-[#070B14]">
-                        <h3 className="text-xs font-semibold text-amber-300 mb-2.5">
+                      <div className="p-4 rounded-[3px] border border-slate-200 bg-slate-50">
+                        <h3 className="text-xs font-bold text-amber-700 mb-2.5">
                           Open Questions &amp; Limits
                         </h3>
-                        <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
+                        <ul className="space-y-2 text-xs text-[#4B556B] leading-relaxed">
                           {selectedTheory.challenges.map((item) => (
                             <li key={item} className="flex items-start gap-2">
-                              <span className="text-amber-300 shrink-0">?</span>
+                              <span className="text-amber-600 font-bold shrink-0">?</span>
                               <span>{item}</span>
                             </li>
                           ))}
@@ -1049,7 +1057,7 @@ export function UniverseOriginPage() {
                 </div>
               </div>
             ) : (
-              /* Side-by-Side Theory Comparator */
+              /* Side-by-Side Theory Comparator (Crisp White Editorial Split Cards) */
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
                   {
@@ -1065,15 +1073,17 @@ export function UniverseOriginPage() {
                 ].map((slot) => (
                   <div
                     key={slot.label}
-                    className="card-interactive rounded-xl border border-white/12 hover:border-emerald-400/45 bg-[#0B101D]/94 p-5 sm:p-6 space-y-4"
+                    className="cosmic-card p-5 sm:p-6 space-y-4"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <label className="text-xs font-medium text-slate-400">{slot.label}</label>
+                      <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        {slot.label}
+                      </label>
                       <select
                         value={slot.theory.id}
                         onChange={(e) => slot.onChange(e.target.value)}
                         aria-label={`Select ${slot.label}`}
-                        className="px-3 py-1.5 text-xs font-medium text-white bg-[#070B14] border border-white/15 rounded-lg focus:outline-none focus:border-emerald-400 cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-semibold text-[#141A3B] bg-slate-50 border border-slate-300 rounded-[2px] focus:outline-none focus:border-[#D91B8C] cursor-pointer"
                       >
                         {ORIGIN_THEORIES.map((t) => (
                           <option key={t.id} value={t.id}>
@@ -1086,29 +1096,29 @@ export function UniverseOriginPage() {
                     <TheoryDiagramSvg theory={slot.theory} />
 
                     <div>
-                      <div className={`text-xs font-medium ${statusToneClasses(slot.theory.status)}`}>
+                      <span className="cosmic-tag-rose">
                         {slot.theory.statusLabel} · {slot.theory.era}
-                      </div>
-                      <h3 className="font-display text-xl font-semibold text-white mt-1">
+                      </span>
+                      <h3 className="font-display text-xl font-bold text-[#141A3B] mt-2">
                         {slot.theory.name}
                       </h3>
-                      <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                      <p className="text-sm text-[#4B556B] mt-2 leading-relaxed">
                         {slot.theory.oneLiner}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-lg border border-white/10 bg-[#070B14]">
-                      <div className="text-[11px] font-semibold text-amber-200">Analogy</div>
-                      <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                    <div className="p-3.5 rounded-[3px] border border-[#D91B8C]/25 bg-[#FDF2F8]">
+                      <div className="text-[11px] font-bold text-[#8C115B]">Analogy</div>
+                      <p className="text-xs text-[#141A3B] mt-1 leading-relaxed">
                         {slot.theory.analogy}
                       </p>
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="font-semibold text-emerald-400">Key Strength</div>
-                      <p className="text-slate-300 leading-relaxed">{slot.theory.strengths[0]}</p>
-                      <div className="font-semibold text-amber-300 pt-2">Main Challenge</div>
-                      <p className="text-slate-300 leading-relaxed">{slot.theory.challenges[0]}</p>
+                      <div className="font-bold text-emerald-700">Key Strength</div>
+                      <p className="text-[#4B556B] leading-relaxed">{slot.theory.strengths[0]}</p>
+                      <div className="font-bold text-amber-700 pt-2">Main Challenge</div>
+                      <p className="text-[#4B556B] leading-relaxed">{slot.theory.challenges[0]}</p>
                     </div>
                   </div>
                 ))}
@@ -1141,23 +1151,23 @@ export function UniverseOriginPage() {
                         key={pillar.id}
                         type="button"
                         onClick={() => setActiveEvidenceId(pillar.id)}
-                        className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                        className={`w-full text-left p-4 rounded-[4px] border transition-all cursor-pointer ${
                           active
-                            ? 'border-emerald-400 bg-emerald-500/12 text-white'
-                            : 'border-white/10 bg-[#0B101D]/90 text-slate-300 hover:border-white/25 hover:text-white'
+                            ? 'bg-white border-white text-[#141A3B] ring-2 ring-[#D91B8C]'
+                            : 'bg-white/95 border-white/80 text-[#141A3B] hover:bg-white'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-display text-sm font-semibold">
+                          <span className="font-display text-sm font-bold text-[#141A3B]">
                             0{idx + 1}. {pillar.title}
                           </span>
                           <ArrowRight
                             className={`w-3.5 h-3.5 shrink-0 ${
-                              active ? 'text-emerald-400' : 'text-slate-500'
+                              active ? 'text-[#D91B8C]' : 'text-slate-400'
                             }`}
                           />
                         </div>
-                        <p className="text-xs text-slate-400 mt-1 line-clamp-1">
+                        <p className="text-xs text-[#4B556B] mt-1 line-clamp-1">
                           {pillar.shortFact}
                         </p>
                       </button>
@@ -1165,22 +1175,24 @@ export function UniverseOriginPage() {
                   })}
                 </div>
 
-                <div className="lg:col-span-7 rounded-xl border border-white/12 bg-[#0B101D]/94 p-6 sm:p-7 flex flex-col justify-between">
+                <div className="lg:col-span-7 cosmic-card-glow p-5 sm:p-7 flex flex-col justify-between">
                   <div className="space-y-4">
-                    <div className="text-xs text-emerald-400 font-medium">
+                    <span className="cosmic-tag-rose">
                       {activeEvidence.discoveredBy}
-                    </div>
-                    <h3 className="font-display text-2xl font-semibold text-white">
+                    </span>
+                    <h3 className="font-display text-2xl font-bold text-[#141A3B]">
                       {activeEvidence.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#4B556B] leading-relaxed">
                       {activeEvidence.explanation}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-5 border-t border-white/10 flex items-baseline justify-between gap-4">
-                    <span className="text-xs text-slate-400">{activeEvidence.metricLabel}</span>
-                    <span className="font-mono tabular-nums text-xl font-semibold text-emerald-300">
+                  <div className="mt-6 pt-5 border-t border-slate-200 flex items-baseline justify-between gap-4">
+                    <span className="text-xs font-medium text-slate-500">
+                      {activeEvidence.metricLabel}
+                    </span>
+                    <span className="font-mono tabular-nums text-xl font-bold text-[#D91B8C]">
                       {activeEvidence.metricValue}
                     </span>
                   </div>
@@ -1226,11 +1238,11 @@ export function UniverseOriginPage() {
                   return (
                     <div
                       key={item.id}
-                      className="rounded-xl border border-white/12 bg-[#0B101D]/92 p-5"
+                      className="cosmic-card p-4 sm:p-5"
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <p className="text-sm sm:text-base text-white leading-snug">
-                          <span className="font-mono tabular-nums text-slate-400 mr-2">
+                        <p className="text-sm sm:text-base font-medium text-[#141A3B] leading-snug">
+                          <span className="font-mono tabular-nums text-[#D91B8C] font-bold mr-2">
                             {idx + 1}.
                           </span>
                           {item.statement}
@@ -1242,12 +1254,12 @@ export function UniverseOriginPage() {
                             onClick={() =>
                               setMythAnswers((prev) => ({ ...prev, [item.id]: true }))
                             }
-                            className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                            className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
                               chosen === true
                                 ? item.isTrue
-                                  ? 'bg-emerald-400 text-slate-950 border-emerald-400 font-semibold'
-                                  : 'bg-rose-500/20 text-rose-200 border-rose-400/60'
-                                : 'border-white/15 text-slate-200 hover:bg-white/[0.06]'
+                                  ? 'bg-emerald-600 text-white border-emerald-600'
+                                  : 'bg-rose-100 text-rose-800 border-rose-300'
+                                : 'border-slate-300 bg-white text-[#141A3B] hover:border-[#D91B8C] hover:text-[#D91B8C]'
                             }`}
                           >
                             Fact
@@ -1257,12 +1269,12 @@ export function UniverseOriginPage() {
                             onClick={() =>
                               setMythAnswers((prev) => ({ ...prev, [item.id]: false }))
                             }
-                            className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                            className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
                               chosen === false
                                 ? !item.isTrue
-                                  ? 'bg-emerald-400 text-slate-950 border-emerald-400 font-semibold'
-                                  : 'bg-rose-500/20 text-rose-200 border-rose-400/60'
-                                : 'border-white/15 text-slate-200 hover:bg-white/[0.06]'
+                                  ? 'bg-emerald-600 text-white border-emerald-600'
+                                  : 'bg-rose-100 text-rose-800 border-rose-300'
+                                : 'border-slate-300 bg-white text-[#141A3B] hover:border-[#D91B8C] hover:text-[#D91B8C]'
                             }`}
                           >
                             Myth
@@ -1271,22 +1283,22 @@ export function UniverseOriginPage() {
                       </div>
 
                       {answered && (
-                        <div className="mt-4 pt-3.5 border-t border-white/10 flex items-start gap-2.5 text-xs sm:text-sm">
+                        <div className="mt-4 pt-3.5 border-t border-slate-200 flex items-start gap-2.5 text-xs sm:text-sm">
                           {isCorrect ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                            <XCircle className="w-4 h-4 text-[#D91B8C] shrink-0 mt-0.5" />
                           )}
                           <div>
                             <div
                               className={`font-semibold ${
-                                isCorrect ? 'text-emerald-300' : 'text-amber-200'
+                                isCorrect ? 'text-emerald-700' : 'text-[#8C115B]'
                               }`}
                             >
                               {isCorrect ? 'Spot on! ' : 'Good guess — '}
                               {item.verdictLabel}
                             </div>
-                            <p className="text-slate-300 mt-1 leading-relaxed">
+                            <p className="text-[#4B556B] mt-1 leading-relaxed">
                               {item.explanation}
                             </p>
                           </div>

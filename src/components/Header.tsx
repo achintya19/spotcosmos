@@ -5,6 +5,7 @@ import { ROUTES } from '../lib/routes';
 import { useDismissibleLayer } from '../hooks/useDismissibleLayer';
 import { UniverseOriginIcon } from './UniverseOriginIcon';
 import { SpaceFactIcon } from './SpaceFactIcon';
+import { BrandLogo } from './BrandLogo';
 import { MissionsDropdownMenu, TopicsDropdownMenu } from './header/HeaderDesktopMenus';
 import { HeaderMobileDrawer } from './header/HeaderMobileDrawer';
 import type { MissionDropdownGroupId } from './header/missionDropdownData';
@@ -108,57 +109,44 @@ export function Header({
     <header
       ref={headerRef}
       onMouseLeave={handleScheduleClose}
-      className="sticky top-0 z-40 border-b border-white/10 bg-[#06080F]/92 backdrop-blur-md"
+      className="sticky top-0 z-40 border-b border-white/[0.12] bg-[#070A12]/95 backdrop-blur-md"
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
-        {/* Zone 1: Brand Wordmark */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+        {/* Zone 1: Compact Professional SpotCosmos Brand Logo */}
         <a
           href={ROUTES.home}
-          className="group inline-flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-sm"
+          aria-label="SpotCosmos Home"
+          className="group inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-[3px]"
         >
-          <span
-            aria-hidden="true"
-            className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-          >
-            <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
-              <path
-                d="M18 0 C18 11 25 18 36 18 C25 18 18 25 18 36 C18 25 11 18 0 18 C11 18 18 11 18 0 Z"
-                fill="#0B0D17"
-              />
-            </svg>
-          </span>
-          <span
-            className="text-base sm:text-xl tracking-[0.06em] sm:tracking-[0.08em] text-white group-hover:text-[#D0D6F9] transition-colors"
-            style={{ fontFamily: 'var(--font-editorial)' }}
-          >
-            SpotCosmos
-          </span>
+          <BrandLogo size="md" />
         </a>
 
-        {/* Zone 2: Clean Primary Navigation */}
+        {/* Zone 2: Segmented Architectural Navigation Tabs */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-4 lg:gap-7 h-full"
+          className="hidden md:flex items-stretch h-full border-x border-white/[0.11] divide-x divide-white/[0.11]"
         >
           <a
             href={ROUTES.explore}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'explore' ? 'page' : undefined}
-            className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'explore' ? 'text-white' : 'text-white/85 hover:text-white'
+            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'explore'
+                ? 'bg-[#324D7C]/35 text-white'
+                : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
             }`}
           >
             <span>Explore</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'explore' ? 'bg-white opacity-100' : 'opacity-0'
+                activePage === 'explore' ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
               }`}
             />
           </a>
 
           <div
-            className="relative h-full flex items-center"
+            className="relative h-full flex items-stretch"
             onMouseEnter={() => handleOpenMenu('missions')}
           >
             <button
@@ -166,15 +154,15 @@ export function Header({
               aria-expanded={missionsMenuOpen}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === 'missions' ? null : 'missions'))}
-              className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
+              className={`relative h-full px-3 lg:px-4.5 inline-flex items-center gap-1.5 font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
                 activePage === 'missions' || missionsMenuOpen
-                  ? 'text-white'
-                  : 'text-white/85 hover:text-white'
+                  ? 'bg-[#324D7C]/35 text-white'
+                  : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
               }`}
             >
               <span>Missions</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-white/75 transition-transform duration-150 ${
+                className={`w-3.5 h-3.5 text-white/70 transition-transform duration-150 ${
                   missionsMenuOpen ? 'rotate-180 text-white' : ''
                 }`}
               />
@@ -182,9 +170,9 @@ export function Header({
                 aria-hidden="true"
                 className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
                   activePage === 'missions'
-                    ? 'bg-white opacity-100'
+                    ? 'bg-[#7AA2E3] opacity-100'
                     : missionsMenuOpen
-                      ? 'bg-white/60 opacity-100'
+                      ? 'bg-[#7AA2E3]/70 opacity-100'
                       : 'opacity-0'
                 }`}
               />
@@ -192,7 +180,7 @@ export function Header({
           </div>
 
           <div
-            className="relative h-full flex items-center"
+            className="relative h-full flex items-stretch"
             onMouseEnter={() => handleOpenMenu('topics')}
           >
             <button
@@ -200,15 +188,15 @@ export function Header({
               aria-expanded={topicsMenuOpen}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === 'topics' ? null : 'topics'))}
-              className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
+              className={`relative h-full px-3 lg:px-4.5 inline-flex items-center gap-1.5 font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
                 isTopicsActive || topicsMenuOpen
-                  ? 'text-white'
-                  : 'text-white/85 hover:text-white'
+                  ? 'bg-[#324D7C]/35 text-white'
+                  : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
               }`}
             >
               <span>Topics</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-white/75 transition-transform duration-150 ${
+                className={`w-3.5 h-3.5 text-white/70 transition-transform duration-150 ${
                   topicsMenuOpen ? 'rotate-180 text-white' : ''
                 }`}
               />
@@ -216,9 +204,9 @@ export function Header({
                 aria-hidden="true"
                 className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
                   isTopicsActive
-                    ? 'bg-white opacity-100'
+                    ? 'bg-[#7AA2E3] opacity-100'
                     : topicsMenuOpen
-                      ? 'bg-white/60 opacity-100'
+                      ? 'bg-[#7AA2E3]/70 opacity-100'
                       : 'opacity-0'
                 }`}
               />
@@ -229,15 +217,17 @@ export function Header({
             href={ROUTES.solarSystem3D}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'solar-system-3d' ? 'page' : undefined}
-            className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'solar-system-3d' ? 'text-white' : 'text-white/85 hover:text-white'
+            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'solar-system-3d'
+                ? 'bg-[#324D7C]/35 text-white'
+                : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
             }`}
           >
             <span>3D Solar</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'solar-system-3d' ? 'bg-white opacity-100' : 'opacity-0'
+                activePage === 'solar-system-3d' ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
               }`}
             />
           </a>
@@ -246,15 +236,17 @@ export function Header({
             href={ROUTES.spaceClub}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'space-club' ? 'page' : undefined}
-            className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'space-club' ? 'text-white' : 'text-white/85 hover:text-white'
+            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'space-club'
+                ? 'bg-[#324D7C]/35 text-white'
+                : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
             }`}
           >
             <span>Space Club</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'space-club' ? 'bg-white opacity-100' : 'opacity-0'
+                activePage === 'space-club' ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
               }`}
             />
           </a>
@@ -263,22 +255,24 @@ export function Header({
             href={ROUTES.timeline}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'chronicle' ? 'page' : undefined}
-            className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'chronicle' ? 'text-white' : 'text-white/85 hover:text-white'
+            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+              activePage === 'chronicle'
+                ? 'bg-[#324D7C]/35 text-white'
+                : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
             }`}
           >
             <span>Timeline</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'chronicle' ? 'bg-white opacity-100' : 'opacity-0'
+                activePage === 'chronicle' ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
               }`}
             />
           </a>
         </nav>
 
         {/* Zone 3: Space Fact of the Day + Origin of Universe Icon + Primary Action + Mobile Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -291,7 +285,7 @@ export function Header({
                 : 'Space Science Fact of the Day'
             }
             title="Space Fact of the Day"
-            className="group relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-sky-300/35 bg-sky-400/[0.08] text-sky-300 hover:border-sky-300/80 hover:bg-sky-400/18 hover:text-sky-200 transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            className="group relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#6E92CC]/40 bg-[#324D7C]/20 text-sky-200 hover:border-[#7AA2E3] hover:bg-[#324D7C]/40 hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
           >
             <SpaceFactIcon className="w-4 h-4 sm:w-5 sm:h-5 fact-icon-float" />
             {hasUnseenFact && (
@@ -300,12 +294,12 @@ export function Header({
                 className="pointer-events-none absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5"
               >
                 <span className="absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75 animate-ping motion-reduce:animate-none" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-300 ring-2 ring-[#06080F]" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-300 ring-2 ring-[#070A12]" />
               </span>
             )}
             <span
               role="tooltip"
-              className="pointer-events-none hidden sm:block absolute top-full right-0 mt-2 px-2.5 py-1 rounded-md border border-sky-300/25 bg-[#080C16]/96 text-[11px] font-medium text-sky-100 whitespace-nowrap opacity-0 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all shadow-lg"
+              className="pointer-events-none hidden sm:block absolute top-full right-0 mt-2 px-2.5 py-1 rounded-[2px] border border-white/15 bg-[#080C16]/96 font-display text-[10px] uppercase tracking-[0.14em] font-medium text-white whitespace-nowrap opacity-0 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all shadow-lg"
             >
               Space Fact of the Day
             </span>
@@ -316,16 +310,16 @@ export function Header({
             aria-label="Origin of the Universe"
             aria-current={activePage === 'universe-origin' ? 'page' : undefined}
             title="Origin of the Universe"
-            className={`group relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+            className={`group relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3] ${
               activePage === 'universe-origin'
-                ? 'border-emerald-400 bg-emerald-500/20 text-emerald-300'
-                : 'border-white/20 bg-white/[0.04] text-emerald-300 hover:border-emerald-400/70 hover:bg-emerald-500/15 hover:text-emerald-200'
+                ? 'border-[#7AA2E3] bg-[#324D7C]/45 text-white'
+                : 'border-white/20 bg-white/[0.04] text-slate-200 hover:border-[#7AA2E3]/80 hover:bg-[#324D7C]/30 hover:text-white'
             }`}
           >
             <UniverseOriginIcon className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 group-hover:scale-110" />
             <span
               role="tooltip"
-              className="pointer-events-none hidden sm:block absolute top-full right-0 mt-2 px-2.5 py-1 rounded-md border border-white/15 bg-[#080C16]/96 text-[11px] font-medium text-white whitespace-nowrap opacity-0 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all shadow-lg"
+              className="pointer-events-none hidden sm:block absolute top-full right-0 mt-2 px-2.5 py-1 rounded-[2px] border border-white/15 bg-[#080C16]/96 font-display text-[10px] uppercase tracking-[0.14em] font-medium text-white whitespace-nowrap opacity-0 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all shadow-lg"
             >
               Origin of the Universe
             </span>
@@ -337,10 +331,13 @@ export function Header({
               dismissMenus();
               onOpenSchedule();
             }}
-            className="px-2.5 sm:px-4 py-2 text-xs font-semibold tracking-wide text-[#0B0D17] bg-white hover:bg-[#D0D6F9] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06080F]"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 font-display text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.15em] text-white bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/45 rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070A12]"
           >
             <span className="sm:hidden">Launches</span>
             <span className="hidden sm:inline">Launch Schedule</span>
+            <span aria-hidden="true" className="text-[10px] leading-none opacity-85">
+              ▸
+            </span>
           </button>
 
           <button
@@ -348,9 +345,9 @@ export function Header({
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-white/15 text-slate-200 hover:bg-white/5 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-[2px] border border-white/15 text-white hover:bg-white/5 transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>

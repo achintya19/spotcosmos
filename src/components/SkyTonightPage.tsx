@@ -972,109 +972,115 @@ export function SkyTonightPage() {
         <RevealOnScroll distancePx={16}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             {/* Left 4 Cols: Real-Time Stargazing Quality & Advice */}
-            <div className="card-interactive lg:col-span-4 rounded-xl border border-white/15 hover:border-emerald-400/40 bg-[#090D18]/94 p-5 flex flex-col justify-between gap-4">
-            <div>
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-                <span className="text-xs font-medium text-slate-300">Stargazing Conditions</span>
-                <span className={`text-xs font-mono font-semibold ${snapshot.darkness.colorClass}`}>
-                  {snapshot.darkness.label}
+            <div className="cosmic-card-glow card-interactive lg:col-span-4 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                    Stargazing Conditions
+                  </span>
+                  <span className="cosmic-tag-rose font-mono">{snapshot.darkness.label}</span>
+                </div>
+
+                <div className="py-4 flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-full cosmic-icon-gradient flex flex-col items-center justify-center shrink-0 font-mono tabular-nums shadow-sm">
+                    <span className="text-xl font-bold text-white leading-none">
+                      {snapshot.stargazingScore}
+                    </span>
+                    <span className="text-[10px] text-white/90 mt-0.5">/ 100</span>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-display text-base font-bold text-[#141A3B]">
+                      {snapshot.scoreVerdict}
+                    </div>
+                    <p className="text-xs text-[#4B556B] mt-1 leading-relaxed">
+                      {snapshot.observingAdvice}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-slate-200 grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <div className="text-[11px] text-slate-500">Moon Phase</div>
+                  <div className="font-mono text-xs font-bold text-[#141A3B] mt-0.5 truncate">
+                    {snapshot.moonIllumination.toFixed(0)}% {snapshot.moonPhaseName.split(' ')[0]}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-500">Dark Window</div>
+                  <div className="font-mono tabular-nums text-xs font-bold text-[#D91B8C] mt-0.5">
+                    {schedule.darkHours > 0.05
+                      ? `${darkHoursWhole}h ${String(darkMinsRemainder).padStart(2, '0')}m`
+                      : 'No True Dark'}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-500">Site Sky</div>
+                  <div className="font-mono tabular-nums text-xs font-bold text-[#141A3B] mt-0.5">
+                    Bortle {location.bortleEstimate}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Middle 4 Cols: Complete Twilight & Lunar Timetable */}
+            <div className="cosmic-card card-interactive lg:col-span-4 p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <span className="font-display text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                  Tonight’s Sky Schedule
+                </span>
+                <span className="text-[11px] font-mono font-semibold text-slate-500">
+                  {formatUtcOffsetLabel(utcOffset)}
                 </span>
               </div>
 
-              <div className="py-4 flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl border border-emerald-400/35 bg-emerald-500/10 flex flex-col items-center justify-center shrink-0 font-mono tabular-nums">
-                  <span className="text-2xl font-bold text-white leading-none">
-                    {snapshot.stargazingScore}
-                  </span>
-                  <span className="text-[10px] text-emerald-300 mt-0.5">/ 100</span>
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display text-base font-semibold text-white">
-                    {snapshot.scoreVerdict}
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 py-3.5 text-xs">
+                {[
+                  { label: 'Sunset', val: schedule.sunset, accent: 'text-amber-700' },
+                  { label: 'Sunrise', val: schedule.sunrise, accent: 'text-amber-700' },
+                  { label: 'Civil Dusk', val: schedule.civilDusk, accent: 'text-orange-700' },
+                  { label: 'Civil Dawn', val: schedule.civilDawn, accent: 'text-orange-700' },
+                  { label: 'Nautical Dusk', val: schedule.nauticalDusk, accent: 'text-sky-700' },
+                  { label: 'Nautical Dawn', val: schedule.nauticalDawn, accent: 'text-sky-700' },
+                  { label: 'True Dark Starts', val: schedule.astroDusk, accent: 'text-[#D91B8C]' },
+                  { label: 'True Dark Ends', val: schedule.astroDawn, accent: 'text-[#D91B8C]' },
+                  { label: 'Moonrise', val: schedule.moonrise, accent: 'text-[#141A3B]' },
+                  { label: 'Moonset', val: schedule.moonset, accent: 'text-[#141A3B]' },
+                ].map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100"
+                  >
+                    <span className="text-[#4B556B] truncate">{row.label}</span>
+                    <span className={`font-mono tabular-nums font-bold ${row.accent}`}>
+                      {formatLocalTime(row.val, utcOffset)}
+                    </span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    {snapshot.observingAdvice}
-                  </p>
-                </div>
+                ))}
+              </div>
+
+              <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] font-medium text-slate-500">
+                <span>{visiblePlanetsCount} solar bodies above horizon</span>
+                <span>
+                  {activeShowersCount} active meteor {activeShowersCount === 1 ? 'shower' : 'showers'}
+                </span>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-white/10 grid grid-cols-3 gap-2 text-xs">
-              <div>
-                <div className="text-[11px] text-slate-400">Moon Phase</div>
-                <div className="font-mono text-xs font-semibold text-white mt-0.5 truncate">
-                  {snapshot.moonIllumination.toFixed(0)}% {snapshot.moonPhaseName.split(' ')[0]}
-                </div>
-              </div>
-              <div>
-                <div className="text-[11px] text-slate-400">Dark Window</div>
-                <div className="font-mono tabular-nums text-xs font-semibold text-emerald-300 mt-0.5">
-                  {schedule.darkHours > 0.05
-                    ? `${darkHoursWhole}h ${String(darkMinsRemainder).padStart(2, '0')}m`
-                    : 'No True Dark'}
-                </div>
-              </div>
-              <div>
-                <div className="text-[11px] text-slate-400">Site Sky</div>
-                <div className="font-mono tabular-nums text-xs font-semibold text-white mt-0.5">
-                  Bortle {location.bortleEstimate}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Middle 4 Cols: Complete Twilight & Lunar Timetable */}
-          <div className="card-interactive lg:col-span-4 rounded-xl border border-white/15 hover:border-sky-400/40 bg-[#090D18]/94 p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <span className="text-xs font-medium text-slate-300">Tonight’s Sky Schedule</span>
-              <span className="text-[11px] font-mono text-slate-400">
-                {formatUtcOffsetLabel(utcOffset)}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 py-3.5 text-xs">
-              {[
-                { label: 'Sunset', val: schedule.sunset, accent: 'text-amber-300' },
-                { label: 'Sunrise', val: schedule.sunrise, accent: 'text-amber-300' },
-                { label: 'Civil Dusk', val: schedule.civilDusk, accent: 'text-orange-300' },
-                { label: 'Civil Dawn', val: schedule.civilDawn, accent: 'text-orange-300' },
-                { label: 'Nautical Dusk', val: schedule.nauticalDusk, accent: 'text-sky-300' },
-                { label: 'Nautical Dawn', val: schedule.nauticalDawn, accent: 'text-sky-300' },
-                { label: 'True Dark Starts', val: schedule.astroDusk, accent: 'text-emerald-300' },
-                { label: 'True Dark Ends', val: schedule.astroDawn, accent: 'text-emerald-300' },
-                { label: 'Moonrise', val: schedule.moonrise, accent: 'text-slate-200' },
-                { label: 'Moonset', val: schedule.moonset, accent: 'text-slate-200' },
-              ].map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/[0.06]"
+            {/* Right 4 Cols: Live Local Horizon Sky Dome Radar */}
+            <div className="cosmic-card card-interactive lg:col-span-4 p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <span className="font-display text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                  Live Sky Dome Radar
+                </span>
+                <a
+                  href={ROUTES.starMap}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#D91B8C] hover:text-[#B81475]"
                 >
-                  <span className="text-slate-400 truncate">{row.label}</span>
-                  <span className={`font-mono tabular-nums font-semibold ${row.accent}`}>
-                    {formatLocalTime(row.val, utcOffset)}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400">
-              <span>{visiblePlanetsCount} solar bodies above horizon</span>
-              <span>{activeShowersCount} active meteor {activeShowersCount === 1 ? 'shower' : 'showers'}</span>
-            </div>
-          </div>
-
-          {/* Right 4 Cols: Live Local Horizon Sky Dome Radar */}
-          <div className="card-interactive lg:col-span-4 rounded-xl border border-white/15 hover:border-sky-400/40 bg-[#090D18]/94 p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <span className="text-xs font-medium text-slate-300">Live Sky Dome Radar</span>
-              <a
-                href={ROUTES.starMap}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-300 hover:text-sky-200"
-              >
-                <span>Open Full Star Map</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </a>
-            </div>
+                  <span>Open Full Star Map</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
 
             <div className="py-2 flex items-center justify-center">
               <svg
@@ -1217,7 +1223,7 @@ export function SkyTonightPage() {
             <div
               role="tablist"
               aria-label="Sky Tonight observing sections"
-              className="flex flex-wrap items-center gap-1.5"
+              className="inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90"
             >
               {(
                 [
@@ -1239,16 +1245,26 @@ export function SkyTonightPage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setGuideTab(tab.id)}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative px-3.5 py-2 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-emerald-400 text-slate-950 border-emerald-400 font-semibold'
-                        : 'border-white/12 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/25'
+                        ? 'bg-[#324D7C] text-white font-semibold'
+                        : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
                     }`}
                   >
-                    {tab.label}{' '}
-                    <span className={active ? 'text-slate-900/75' : 'text-slate-400'}>
+                    <span>{tab.label} </span>
+                    <span
+                      className={`font-mono tabular-nums ${
+                        active ? 'text-sky-200' : 'text-slate-400'
+                      }`}
+                    >
                       ({tab.count})
                     </span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#7AA2E3]"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -1262,84 +1278,81 @@ export function SkyTonightPage() {
           <div className="p-4 sm:p-5">
             {/* TAB 1: Planets & Moon Tonight */}
             {guideTab === 'planets' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {snapshot.planets.map((item) => {
                   const statusTone =
                     item.visibilityStatus === 'prime'
-                      ? 'text-emerald-300'
+                      ? 'text-emerald-700'
                       : item.visibilityStatus === 'visible'
-                        ? 'text-sky-300'
+                        ? 'text-sky-700'
                         : item.visibilityStatus === 'low'
-                          ? 'text-amber-300'
+                          ? 'text-amber-700'
                           : 'text-slate-500';
                   return (
                     <div
                       key={item.planet.id}
-                      className="card-interactive rounded-xl border border-white/10 hover:border-emerald-400/45 bg-[#0B1222]/90 p-4 flex flex-col justify-between gap-3.5"
+                      className="cosmic-card card-interactive p-4 flex flex-col justify-between gap-3.5"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5">
                             <span
-                              className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border border-white/15 shrink-0"
-                              style={{
-                                backgroundColor: `${item.planet.color}22`,
-                                color: item.planet.color,
-                              }}
+                              className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border border-slate-200 bg-slate-900 shrink-0"
+                              style={{ color: item.planet.color }}
                             >
                               {item.planet.symbol}
                             </span>
                             <div>
-                              <h3 className="font-display text-base font-semibold text-white">
+                              <h3 className="font-display text-base font-bold text-[#141A3B]">
                                 {item.planet.name}
                               </h3>
-                              <div className={`text-[11px] font-medium ${statusTone}`}>
+                              <div className={`text-[11px] font-semibold ${statusTone}`}>
                                 {item.statusLabel}
                               </div>
                             </div>
                           </div>
-                          <span className="text-xs font-mono tabular-nums text-slate-300">
+                          <span className="cosmic-tag-rose font-mono tabular-nums">
                             Mag {item.planet.mag >= 0 ? '+' : ''}
                             {item.planet.mag.toFixed(1)}
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10 text-xs font-mono tabular-nums">
+                        <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-200 text-xs font-mono tabular-nums">
                           <div>
-                            <div className="text-[10px] font-sans text-slate-400">Altitude</div>
-                            <div className="text-white font-semibold mt-0.5">
+                            <div className="text-[10px] font-sans text-slate-500">Altitude</div>
+                            <div className="text-[#141A3B] font-bold mt-0.5">
                               {item.altDeg >= 0 ? '+' : ''}
                               {item.altDeg.toFixed(0)}°
                             </div>
                           </div>
                           <div>
-                            <div className="text-[10px] font-sans text-slate-400">Direction</div>
-                            <div className="text-white font-semibold mt-0.5">
+                            <div className="text-[10px] font-sans text-slate-500">Direction</div>
+                            <div className="text-[#141A3B] font-bold mt-0.5">
                               {item.compass} ({Math.round(item.azDeg)}°)
                             </div>
                           </div>
                           <div>
-                            <div className="text-[10px] font-sans text-slate-400">Rise / Set</div>
-                            <div className="text-slate-200 mt-0.5">
+                            <div className="text-[10px] font-sans text-slate-500">Rise / Set</div>
+                            <div className="text-[#4B556B] font-medium mt-0.5">
                               {formatLocalTime(item.riseTime, utcOffset)} /{' '}
                               {formatLocalTime(item.setTime, utcOffset)}
                             </div>
                           </div>
                         </div>
 
-                        <p className="text-xs text-slate-400 mt-3 leading-relaxed">
+                        <p className="text-xs text-[#4B556B] mt-3 leading-relaxed">
                           {item.planet.summary}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
-                        <span className="text-slate-300 inline-flex items-center gap-1 truncate">
-                          <Telescope className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+                        <span className="text-[#4B556B] inline-flex items-center gap-1 truncate font-medium">
+                          <Telescope className="w-3.5 h-3.5 text-[#D91B8C] shrink-0" />
                           <span className="truncate">{item.equipment}</span>
                         </span>
                         <a
                           href={`${ROUTES.starMap}?planet=${encodeURIComponent(item.planet.id)}`}
-                          className="inline-flex items-center gap-1 font-medium text-sky-300 hover:text-sky-200 whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 font-display font-bold text-[#D91B8C] hover:text-[#B81475] whitespace-nowrap shrink-0"
                         >
                           <span>Star Map</span>
                           <ArrowUpRight className="w-3 h-3" />
@@ -1358,39 +1371,39 @@ export function SkyTonightPage() {
                   <h3 className="font-display text-base font-semibold text-white mb-3">
                     Constellations Ranked by Current Elevation
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                     {snapshot.constellations.map((c) => {
                       const above = c.altDeg > 0;
                       return (
                         <a
                           key={c.id}
                           href={`${ROUTES.starMap}?constellation=${encodeURIComponent(c.id)}`}
-                          className="card-interactive group p-4 rounded-xl border border-white/10 hover:border-sky-400/55 bg-[#0B1222]/85 flex items-center justify-between gap-3"
+                          className="cosmic-card card-interactive group p-4 flex items-center justify-between gap-3"
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
                               <span
-                                className="w-2 h-2 rounded-full shrink-0"
+                                className="w-2.5 h-2.5 rounded-full shrink-0"
                                 style={{ backgroundColor: c.accentColor }}
                               />
-                              <span className="font-display text-sm font-semibold text-white group-hover:text-sky-200 truncate">
+                              <span className="font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] truncate">
                                 {c.name}
                               </span>
-                              <span className="text-[11px] text-slate-400 truncate">
+                              <span className="text-[11px] text-slate-500 truncate">
                                 {c.latinSubtitle}
                               </span>
                             </div>
                             <div className="text-xs font-mono tabular-nums mt-1.5 flex items-center gap-2">
-                              <span className={above ? 'text-emerald-300' : 'text-slate-500'}>
+                              <span className={above ? 'text-[#8C115B] font-semibold' : 'text-slate-400'}>
                                 {above ? `Alt +${c.altDeg.toFixed(0)}° · ${c.compass}` : 'Below horizon'}
                               </span>
-                              <span className="text-slate-600">·</span>
-                              <span className="text-slate-400 font-sans truncate">
+                              <span className="text-slate-300">·</span>
+                              <span className="text-[#4B556B] font-sans truncate">
                                 Lead: {c.brightestStarName}
                               </span>
                             </div>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-sky-300 shrink-0" />
+                          <ArrowUpRight className="w-4 h-4 text-[#D91B8C] shrink-0" />
                         </a>
                       );
                     })}
@@ -1402,29 +1415,29 @@ export function SkyTonightPage() {
                     <h3 className="font-display text-base font-semibold text-white mb-3">
                       Brightest Stars Above Your Horizon Right Now
                     </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                       {snapshot.brightStars.map((star) => (
                         <a
                           key={star.id}
                           href={`${ROUTES.starMap}?star=${encodeURIComponent(star.id)}`}
-                          className="card-interactive group p-3.5 rounded-lg border border-white/10 hover:border-emerald-400/55 bg-white/[0.02]"
+                          className="cosmic-card card-interactive group p-3.5"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-emerald-200 truncate">
+                            <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] truncate">
                               <span
-                                className="w-2.5 h-2.5 rounded-full shrink-0"
+                                className="w-2.5 h-2.5 rounded-full shrink-0 border border-slate-300"
                                 style={{ backgroundColor: star.color }}
                               />
                               {star.name}
                             </span>
-                            <span className="text-[11px] font-mono tabular-nums text-slate-400">
+                            <span className="text-[11px] font-mono tabular-nums text-slate-500">
                               {star.mag.toFixed(2)}m
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-400 mt-1 truncate">
+                          <div className="text-[11px] text-[#4B556B] mt-1 truncate">
                             {star.constellationName}
                           </div>
-                          <div className="text-[11px] font-mono tabular-nums text-emerald-300 mt-1">
+                          <div className="text-[11px] font-mono tabular-nums font-semibold text-[#8C115B] mt-1">
                             +{star.altDeg.toFixed(0)}° · {star.compass}
                           </div>
                         </a>
@@ -1439,36 +1452,39 @@ export function SkyTonightPage() {
             {guideTab === 'deepsky' && (
               <div>
                 {snapshot.deepSky.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {snapshot.deepSky.map((item) => (
                       <a
                         key={item.dso.id}
                         href={`${ROUTES.starMap}?dso=${encodeURIComponent(item.dso.id)}`}
-                        className="card-interactive group rounded-xl border border-white/10 hover:border-violet-400/60 bg-[#0B1222]/90 p-4 flex flex-col justify-between gap-3"
+                        className="cosmic-card card-interactive group p-4 flex flex-col justify-between gap-3"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="font-mono font-semibold text-violet-300">
+                            <span className="cosmic-tag-rose font-mono">
                               {item.dso.catalogId}
                             </span>
-                            <span className="font-mono tabular-nums text-emerald-300">
+                            <span className="font-mono tabular-nums font-bold text-[#141A3B]">
                               +{item.altDeg.toFixed(0)}° {item.compass}
                             </span>
                           </div>
-                          <h3 className="font-display text-base font-semibold text-white group-hover:text-violet-200 mt-1">
-                            {item.dso.name}
+                          <h3 className="font-display text-base font-bold text-[#141A3B] group-hover:text-[#D91B8C] mt-2">
+                            <span>{item.dso.name}</span>
+                            <span aria-hidden="true" className="ml-1 text-[#D91B8C] text-xs">
+                              ▸
+                            </span>
                           </h3>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                          <p className="text-[11px] text-slate-500 mt-0.5">
                             {item.dso.kindLabel} in {item.dso.constellation} · {item.dso.distanceLabel} · Mag {item.dso.mag.toFixed(1)}
                           </p>
-                          <p className="text-xs text-slate-300 mt-2.5 leading-relaxed line-clamp-2">
+                          <p className="text-xs text-[#4B556B] mt-2.5 leading-relaxed line-clamp-2">
                             {item.dso.summary}
                           </p>
                         </div>
 
-                        <div className="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
-                          <span className="text-slate-400">{item.equipment}</span>
-                          <span className="inline-flex items-center gap-1 text-violet-300 font-medium">
+                        <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                          <span className="text-[#4B556B] font-medium">{item.equipment}</span>
+                          <span className="inline-flex items-center gap-1 text-[#D91B8C] font-bold">
                             <span>Fly to Target</span>
                             <ArrowUpRight className="w-3 h-3" />
                           </span>
@@ -1491,10 +1507,10 @@ export function SkyTonightPage() {
                 {snapshot.meteors.map((item) => {
                   const statusColor =
                     item.status === 'peak'
-                      ? 'text-emerald-300'
+                      ? 'text-[#D91B8C]'
                       : item.status === 'active'
-                        ? 'text-sky-300'
-                        : 'text-slate-400';
+                        ? 'text-sky-700'
+                        : 'text-slate-500';
                   const peakText =
                     item.daysFromPeak === 0
                       ? 'Peaking Tonight'
@@ -1505,55 +1521,51 @@ export function SkyTonightPage() {
                   return (
                     <div
                       key={item.shower.id}
-                      className={`card-interactive rounded-xl border p-4 flex flex-col justify-between gap-3 ${
-                        item.status === 'peak'
-                          ? 'border-emerald-400/45 hover:border-emerald-300/75 bg-emerald-500/[0.06]'
-                          : item.status === 'active'
-                            ? 'border-sky-400/35 hover:border-sky-300/70 bg-sky-500/[0.05]'
-                            : 'border-white/10 hover:border-white/25 bg-[#0B1222]/85'
+                      className={`cosmic-card card-interactive p-4 sm:p-5 flex flex-col justify-between gap-3 ${
+                        item.status === 'peak' ? 'ring-2 ring-[#D91B8C]' : ''
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <h3 className="font-display text-base font-semibold text-white">
+                            <h3 className="font-display text-base font-bold text-[#141A3B]">
                               {item.shower.name}
                             </h3>
-                            <p className="text-[11px] text-slate-400 mt-0.5">
+                            <p className="text-[11px] text-slate-500 mt-0.5">
                               Parent: {item.shower.parentBody} · Radiant in {item.shower.constellation}
                             </p>
                           </div>
-                          <div className={`text-xs font-mono font-semibold text-right shrink-0 ${statusColor}`}>
+                          <div className={`text-xs font-mono font-bold text-right shrink-0 ${statusColor}`}>
                             <div>{item.status === 'peak' ? '● Peak' : item.status === 'active' ? '● Active' : 'Upcoming'}</div>
-                            <div className="text-[10px] text-slate-400 font-normal mt-0.5">
+                            <div className="text-[10px] text-slate-500 font-normal mt-0.5">
                               {peakText}
                             </div>
                           </div>
                         </div>
 
-                        <p className="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                        <p className="text-xs text-[#4B556B] mt-2.5 leading-relaxed">
                           {item.shower.summary}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-2 text-xs font-mono tabular-nums">
+                      <div className="pt-3 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-2 text-xs font-mono tabular-nums">
                         <div>
-                          <div className="text-[10px] font-sans text-slate-400">Peak Rate</div>
-                          <div className="text-white font-semibold mt-0.5">
+                          <div className="text-[10px] font-sans text-slate-500">Peak Rate</div>
+                          <div className="text-[#141A3B] font-bold mt-0.5">
                             {item.shower.zhr}/hr
                           </div>
                         </div>
                         <div>
-                          <div className="text-[10px] font-sans text-slate-400">Speed</div>
-                          <div className="text-white font-semibold mt-0.5">
+                          <div className="text-[10px] font-sans text-slate-500">Speed</div>
+                          <div className="text-[#141A3B] font-bold mt-0.5">
                             {item.shower.velocityKms} km/s
                           </div>
                         </div>
                         <div>
-                          <div className="text-[10px] font-sans text-slate-400">Radiant Now</div>
+                          <div className="text-[10px] font-sans text-slate-500">Radiant Now</div>
                           <div
-                            className={`font-semibold mt-0.5 ${
-                              item.radiantAltDeg > 0 ? 'text-emerald-300' : 'text-slate-500'
+                            className={`font-bold mt-0.5 ${
+                              item.radiantAltDeg > 0 ? 'text-emerald-700' : 'text-slate-400'
                             }`}
                           >
                             {item.radiantAltDeg > 0
@@ -1562,14 +1574,14 @@ export function SkyTonightPage() {
                           </div>
                         </div>
                         <div>
-                          <div className="text-[10px] font-sans text-slate-400">Moon Glare</div>
+                          <div className="text-[10px] font-sans text-slate-500">Moon Glare</div>
                           <div
-                            className={`font-semibold mt-0.5 ${
+                            className={`font-bold mt-0.5 ${
                               item.moonInterference === 'Low'
-                                ? 'text-emerald-300'
+                                ? 'text-emerald-700'
                                 : item.moonInterference === 'Moderate'
-                                  ? 'text-amber-300'
-                                  : 'text-rose-300'
+                                  ? 'text-amber-700'
+                                  : 'text-rose-700'
                             }`}
                           >
                             {item.moonInterference}
@@ -1585,28 +1597,36 @@ export function SkyTonightPage() {
         </div>
         </RevealOnScroll>
 
-        {/* 6. Practical Backyard Stargazing Field Checklist */}
+        {/* 6. Practical Backyard Stargazing Field Checklist (Glowing White 3-Column Strip) */}
         <RevealOnScroll delayMs={80} distancePx={16}>
-          <div className="rounded-xl border border-white/10 bg-[#070B15]/90 p-5">
-            <div className="flex items-center gap-2 mb-3">
-              <Sun className="w-4 h-4 text-emerald-400" />
-              <h2 className="font-display text-base font-semibold text-white">
+          <div className="cosmic-card-glow overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 flex items-center gap-2.5 bg-white">
+              <div className="w-7 h-7 rounded-full cosmic-icon-gradient flex items-center justify-center shrink-0">
+                <Sun className="w-3.5 h-3.5 text-white" />
+              </div>
+              <h2 className="font-display text-base font-bold text-[#141A3B]">
                 Quick Stargazing Field Tips for Tonight
               </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300 leading-relaxed">
-              <div className="card-interactive p-3.5 rounded-lg border border-white/10 hover:border-emerald-400/35 bg-white/[0.02]">
-                <div className="font-semibold text-white mb-1">1. Adapt Your Eyes (20 Minutes)</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 text-xs text-[#4B556B] leading-relaxed bg-white">
+              <div className="p-4 sm:p-5">
+                <div className="font-display font-bold text-[#141A3B] mb-1.5">
+                  1. Adapt Your Eyes (20 Minutes)
+                </div>
                 Avoid bright phone screens or switch to dim red light — your pupils expand fully after
                 15–25 minutes, revealing up to 10× more faint stars and Milky Way dust lanes.
               </div>
-              <div className="card-interactive p-3.5 rounded-lg border border-white/10 hover:border-emerald-400/35 bg-white/[0.02]">
-                <div className="font-semibold text-white mb-1">2. Aim High Above 30° Elevation</div>
+              <div className="p-4 sm:p-5">
+                <div className="font-display font-bold text-[#141A3B] mb-1.5">
+                  2. Aim High Above 30° Elevation
+                </div>
                 Objects near the horizon shine through 3× more turbulent atmosphere. Use the time
                 scrubber above to catch planets and Messier targets near their highest meridian transit.
               </div>
-              <div className="card-interactive p-3.5 rounded-lg border border-white/10 hover:border-emerald-400/35 bg-white/[0.02]">
-                <div className="font-semibold text-white mb-1">3. Pair Binoculars with Star Map</div>
+              <div className="p-4 sm:p-5">
+                <div className="font-display font-bold text-[#141A3B] mb-1.5">
+                  3. Pair Binoculars with Star Map
+                </div>
                 Standard 7×50 or 10×50 binoculars instantly resolve Jupiter’s four Galilean moons,
                 Pleiades, Orion Nebula, Andromeda Galaxy, and lunar crater rims along the terminator.
               </div>

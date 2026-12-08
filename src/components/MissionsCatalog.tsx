@@ -163,17 +163,17 @@ export function MissionsCatalog({ variant = 'page' }: MissionsCatalogProps) {
 
   const cardsGridElement =
     displayedMissions.length === 0 ? (
-      <div className="rounded-xl border border-white/12 bg-[#0B101D]/92 p-10 text-center">
-        <p className="font-display text-lg font-semibold text-white">
+      <div className="cosmic-card p-8 sm:p-10 text-center">
+        <p className="font-display text-lg font-bold text-[#141A3B]">
           No missions match this combination
         </p>
-        <p className="text-xs sm:text-sm text-slate-400 mt-1.5">
+        <p className="text-xs sm:text-sm text-[#4B556B] mt-1.5">
           Try clearing your search or selecting another program, status, or destination.
         </p>
         <button
           type="button"
           onClick={resetFilters}
-          className="mt-4 px-4 py-2 text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors cursor-pointer"
+          className="mt-5 cosmic-cta-magenta cursor-pointer"
         >
           Show all {SPACE_MISSIONS.length} missions
         </button>

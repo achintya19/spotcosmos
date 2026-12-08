@@ -52,19 +52,19 @@ export function AboutPage() {
     >
       <section
         id="mission"
-        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-4"
+        className="scroll-mt-24 cosmic-card-glow p-5 sm:p-7 space-y-4"
       >
-        <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141A3B]">
           Our Mission
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-          SpotCosmos (<span className="text-sky-200">spotcosmos.com</span>) exists to bridge the gap
-          between dense astrophysics papers and shallow space trivia. Whether you are a student
-          preparing a science project, an amateur astronomer checking tonight’s sky, or a spaceflight
-          enthusiast following lunar and planetary launches, our goal is to present verified cosmic
-          knowledge in an intuitive, fast, and distraction-free environment.
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
+          SpotCosmos (<span className="font-semibold text-[#D91B8C]">spotcosmos.com</span>) exists to
+          bridge the gap between dense astrophysics papers and shallow space trivia. Whether you are
+          a student preparing a science project, an amateur astronomer checking tonight’s sky, or a
+          spaceflight enthusiast following lunar and planetary launches, our goal is to present
+          verified cosmic knowledge in an intuitive, fast, and distraction-free environment.
         </p>
-        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           Every interactive feature on SpotCosmos—from our 3D Solar System and local twilight sky
           calculator to our Indian (ISRO) and global mission catalogs—is engineered to run cleanly in
           modern desktop and mobile browsers without requiring accounts, subscriptions, or paywalls.
@@ -75,25 +75,29 @@ export function AboutPage() {
         <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
           What You Can Explore
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {CORE_ATLAS_AREAS.map((area) => (
             <div
               key={area.title}
-              className="rounded-xl border border-white/10 bg-[#090D18]/90 p-5 flex flex-col justify-between gap-4"
+              className="cosmic-card card-interactive p-5 sm:p-6 flex flex-col justify-between gap-5"
             >
-              <div className="space-y-2">
-                <h3 className="font-display text-base font-semibold text-white">{area.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <div className="space-y-2.5">
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#141A3B]">
+                  {area.title}
+                  <span aria-hidden="true" className="text-[#D91B8C] ml-1">
+                    ▸
+                  </span>
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4B556B] leading-relaxed">
                   {area.description}
                 </p>
               </div>
-              <a
-                href={area.href}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200 transition-colors w-fit"
-              >
-                <span>{area.cta}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              <div className="pt-4 border-t border-slate-200">
+                <a href={area.href} className="cosmic-cta-magenta">
+                  <span>{area.cta}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </div>
             </div>
           ))}
         </div>
@@ -101,23 +105,26 @@ export function AboutPage() {
 
       <section
         id="editorial-standards"
-        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-4"
+        className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-4"
       >
-        <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141A3B]">
           Editorial Standards &amp; Scientific Sources
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           Accuracy matters in science communication. Mission timelines, planetary parameters,
           cosmological measurements, and daily space facts on SpotCosmos are compiled from publicly
           published documentation, peer-reviewed literature, and mission archives maintained by
           organizations including ISRO, NASA, ESA, JAXA, CSA, and major ground- and space-based
           observatories.
         </p>
-        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           Because launch schedules, orbital elements, and scientific discoveries evolve continually,
           we review and update our mission entries and educational guides periodically. If you spot a
           factual error, outdated launch window, or unit discrepancy, please share it via our{' '}
-          <a href={ROUTES.contact} className="text-sky-300 hover:text-sky-200 underline">
+          <a
+            href={ROUTES.contact}
+            className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+          >
             Contact page
           </a>{' '}
           so we can verify and correct it promptly.
@@ -126,12 +133,12 @@ export function AboutPage() {
 
       <section
         id="independence"
-        className="scroll-mt-24 rounded-xl border border-white/10 bg-[#090D18]/90 p-6 sm:p-7 space-y-3"
+        className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
       >
-        <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-[#141A3B]">
           Independence &amp; Attribution
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           SpotCosmos is an independent educational web publication. We are not affiliated with,
           sponsored by, or officially endorsed by ISRO, NASA, ESA, SpaceX, JAXA, or any other
           government or commercial aerospace agency. All space agency names, mission designations,
