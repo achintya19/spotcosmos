@@ -1,45 +1,101 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  NAV_CATEGORIES,
-  SPACE_TOPICS,
-  type CategoryId,
-  type GalleryPlate,
-  type SpaceTopic,
-} from './data/spaceData';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import type { CategoryId, GalleryPlate } from './data/spaceData';
 import { resolveCurrentRoute, type ResolvedRoute } from './lib/routes';
 import { trackEvent, trackPageView } from './lib/analytics';
-import { getFactOfTheDay } from './data/spaceFacts';
-import { SpaceCanvas, type AnimationSpeedMode } from './components/SpaceCanvas';
+import type { AnimationSpeedMode } from './components/SpaceCanvas';
 import { Header, type ActivePage } from './components/Header';
-import { Footer } from './components/Footer';
-import { SpaceVideoTheater } from './components/SpaceVideoTheater';
-import { SpaceHomeHero } from './components/SpaceHomeHero';
-import { InteractiveStarMap } from './components/InteractiveStarMap';
-import { CelestialWeightMeter } from './components/CelestialWeightMeter';
-import { LiveOrbitalMonitor } from './components/LiveOrbitalMonitor';
-import { SkyTonightPage } from './components/SkyTonightPage';
-import { HumanSpaceChroniclePage } from './components/HumanSpaceChroniclePage';
-import { CategoryPage } from './components/CategoryPage';
-import { TopicDetailPage } from './components/TopicDetailPage';
-import { SolarSystem3DPage } from './components/SolarSystem3DPage';
-import { KidsSpaceCartoonSection } from './components/KidsSpaceCartoonSection';
-import { UniverseOriginPage } from './components/UniverseOriginPage';
-import { CelestialBodiesPage } from './components/CelestialBodiesPage';
-import { MissionsCatalog } from './components/MissionsCatalog';
-import { LaunchScheduleModal } from './components/LaunchScheduleModal';
-import { SpaceFactModal } from './components/SpaceFactModal';
-import { GalleryLightboxModal } from './components/GalleryLightboxModal';
 import { ScrollProgressBar } from './components/MotionPrimitives';
-import {
-  ObservatoryQuickRail,
-  type InteractiveLabTab,
-  type ObservatoryRouteKind,
+import type {
+  InteractiveLabTab,
+  ObservatoryRouteKind,
 } from './components/ObservatoryQuickRail';
-import { ExplorePage } from './components/explore/ExplorePage';
-import { AboutPage } from './components/legal/AboutPage';
-import { ContactPage } from './components/legal/ContactPage';
-import { PrivacyPolicyPage } from './components/legal/PrivacyPolicyPage';
-import { TermsPage } from './components/legal/TermsPage';
+
+// Route-level & feature-level code splitting so each page downloads only what it needs
+const SpaceCanvas = lazy(() =>
+  import('./components/SpaceCanvas').then((m) => ({ default: m.SpaceCanvas }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({ default: m.Footer }))
+);
+const SpaceHomeHero = lazy(() =>
+  import('./components/SpaceHomeHero').then((m) => ({ default: m.SpaceHomeHero }))
+);
+const ExplorePage = lazy(() =>
+  import('./components/explore/ExplorePage').then((m) => ({ default: m.ExplorePage }))
+);
+const InteractiveStarMap = lazy(() =>
+  import('./components/InteractiveStarMap').then((m) => ({ default: m.InteractiveStarMap }))
+);
+const LiveOrbitalMonitor = lazy(() =>
+  import('./components/LiveOrbitalMonitor').then((m) => ({ default: m.LiveOrbitalMonitor }))
+);
+const SkyTonightPage = lazy(() =>
+  import('./components/SkyTonightPage').then((m) => ({ default: m.SkyTonightPage }))
+);
+const HumanSpaceChroniclePage = lazy(() =>
+  import('./components/HumanSpaceChroniclePage').then((m) => ({
+    default: m.HumanSpaceChroniclePage,
+  }))
+);
+const CategoryPage = lazy(() =>
+  import('./components/CategoryPage').then((m) => ({ default: m.CategoryPage }))
+);
+const TopicDetailPage = lazy(() =>
+  import('./components/TopicDetailPage').then((m) => ({ default: m.TopicDetailPage }))
+);
+const SolarSystem3DPage = lazy(() =>
+  import('./components/SolarSystem3DPage').then((m) => ({ default: m.SolarSystem3DPage }))
+);
+const KidsSpaceCartoonSection = lazy(() =>
+  import('./components/KidsSpaceCartoonSection').then((m) => ({
+    default: m.KidsSpaceCartoonSection,
+  }))
+);
+const UniverseOriginPage = lazy(() =>
+  import('./components/UniverseOriginPage').then((m) => ({ default: m.UniverseOriginPage }))
+);
+const CelestialBodiesPage = lazy(() =>
+  import('./components/CelestialBodiesPage').then((m) => ({ default: m.CelestialBodiesPage }))
+);
+const MissionsCatalog = lazy(() =>
+  import('./components/MissionsCatalog').then((m) => ({ default: m.MissionsCatalog }))
+);
+const AboutPage = lazy(() =>
+  import('./components/legal/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./components/legal/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./components/legal/PrivacyPolicyPage').then((m) => ({
+    default: m.PrivacyPolicyPage,
+  }))
+);
+const TermsPage = lazy(() =>
+  import('./components/legal/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const ObservatoryQuickRail = lazy(() =>
+  import('./components/ObservatoryQuickRail').then((m) => ({
+    default: m.ObservatoryQuickRail,
+  }))
+);
+const CelestialWeightMeter = lazy(() =>
+  import('./components/CelestialWeightMeter').then((m) => ({
+    default: m.CelestialWeightMeter,
+  }))
+);
+const SpaceVideoTheater = lazy(() =>
+  import('./components/SpaceVideoTheater').then((m) => ({ default: m.SpaceVideoTheater }))
+);
+const LaunchScheduleModal = lazy(() =>
+  import('./components/LaunchScheduleModal').then((m) => ({ default: m.LaunchScheduleModal }))
+);
+const SpaceFactModal = lazy(() =>
+  import('./components/SpaceFactModal').then((m) => ({ default: m.SpaceFactModal }))
+);
+const GalleryLightboxModal = lazy(() =>
+  import('./components/GalleryLightboxModal').then((m) => ({ default: m.GalleryLightboxModal }))
+);
 
 const SPEED_STORAGE_KEY = 'meridian-galaxy-speed';
 const FACT_VIEWED_DATE_STORAGE_KEY = 'spotcosmos-fact-last-viewed';
@@ -62,6 +118,14 @@ const STATIC_ROUTE_TITLES: Partial<Record<ResolvedRoute['kind'], string>> = {
   terms: 'Terms and Conditions — SpotCosmos',
 };
 
+const CATEGORY_TITLES: Record<CategoryId, string> = {
+  missions: 'Space Missions — SpotCosmos',
+  'solar-system': 'Solar System — SpotCosmos',
+  'deep-universe': 'Deep Universe — SpotCosmos',
+  observatories: 'Space Observatories — SpotCosmos',
+  'human-spaceflight': 'Human Spaceflight — SpotCosmos',
+};
+
 const FLOATING_LEFT_RAIL_ROUTES = new Set<ObservatoryRouteKind>([
   'explore',
   'sky-tonight',
@@ -72,6 +136,14 @@ const FLOATING_LEFT_RAIL_ROUTES = new Set<ObservatoryRouteKind>([
 
 function isObservatoryRouteKind(kind: ResolvedRoute['kind']): kind is ObservatoryRouteKind {
   return FLOATING_LEFT_RAIL_ROUTES.has(kind as ObservatoryRouteKind);
+}
+
+function getTodayDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 function readStoredSpeedMode(): AnimationSpeedMode {
@@ -104,32 +176,55 @@ function resolveActivePage(route: ResolvedRoute): ActivePage {
   return route.kind;
 }
 
-function resolveDocumentTitle(route: ResolvedRoute, currentTopic: SpaceTopic | null): string {
-  if (route.kind === 'topic' && currentTopic) {
-    return `${currentTopic.subTopicLabel} — SpotCosmos`;
-  }
-  if (route.kind === 'category') {
-    const category = NAV_CATEGORIES.find((c) => c.id === route.categoryId);
-    if (category) return `${category.label} — SpotCosmos`;
-  }
+function PageFallback() {
   return (
-    STATIC_ROUTE_TITLES[route.kind] ??
-    'SpotCosmos — Exploration, Astronomy & Deep Universe'
+    <div
+      aria-busy="true"
+      className="min-h-[60vh] w-full flex items-center justify-center px-6 py-20"
+    >
+      <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-[#7AA2E3] animate-spin" />
+    </div>
   );
 }
 
 export default function App() {
   const route = useMemo(() => resolveCurrentRoute(), []);
-  const dailyFact = useMemo(() => getFactOfTheDay(), []);
+  const todayDateKey = useMemo(() => getTodayDateKey(), []);
 
   const [activeLabTab, setActiveLabTab] = useState<InteractiveLabTab>('planets');
   const [speedMode, setSpeedMode] = useState<AnimationSpeedMode>(() => readStoredSpeedMode());
   const [scheduleOpen, setScheduleOpen] = useState<boolean>(false);
   const [factOpen, setFactOpen] = useState<boolean>(false);
   const [hasUnseenFact, setHasUnseenFact] = useState<boolean>(
-    () => !hasViewedFactToday(dailyFact.dateKey)
+    () => !hasViewedFactToday(todayDateKey)
   );
   const [activePlate, setActivePlate] = useState<GalleryPlate | null>(null);
+  const [mountAmbientCanvas, setMountAmbientCanvas] = useState<boolean>(false);
+
+  const isStandaloneViewport = route.kind === 'home' || route.kind === 'solar-system-3d';
+  const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
+
+  // Defer ambient 3D WebGL galaxy backdrop on desktop non-standalone pages until after first paint
+  // (skipped on homepage which has its own lightweight 2D orbital horizon, and on mobile/reduced-motion)
+  useEffect(() => {
+    if (isStandaloneViewport) return;
+    if (typeof window === 'undefined') return;
+    const isDesktop = window.innerWidth >= 768;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || reducedMotion) return;
+
+    const enable = () => setMountAmbientCanvas(true);
+    const win = window as Window & {
+      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(enable, { timeout: 600 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = globalThis.setTimeout(enable, 250);
+    return () => globalThis.clearTimeout(timer);
+  }, [isStandaloneViewport]);
 
   const handleSpeedModeChange = (mode: AnimationSpeedMode) => {
     setSpeedMode(mode);
@@ -144,11 +239,6 @@ export default function App() {
   const activeCategory: CategoryId | 'all' =
     route.kind === 'category' || route.kind === 'topic' ? route.categoryId : 'all';
 
-  const currentTopic = useMemo(() => {
-    if (route.kind !== 'topic') return null;
-    return SPACE_TOPICS.find((t) => t.id === route.topicId) ?? null;
-  }, [route]);
-
   const handleOpenSchedule = () => {
     setScheduleOpen(true);
     trackEvent('open_launch_schedule', { source_page: route.kind });
@@ -158,13 +248,12 @@ export default function App() {
     setFactOpen(true);
     setHasUnseenFact(false);
     try {
-      window.localStorage.setItem(FACT_VIEWED_DATE_STORAGE_KEY, dailyFact.dateKey);
+      window.localStorage.setItem(FACT_VIEWED_DATE_STORAGE_KEY, todayDateKey);
     } catch {
       // Ignore storage errors in sandboxed contexts
     }
     trackEvent('open_fact_of_the_day', {
-      fact_id: dailyFact.fact.id,
-      fact_category: dailyFact.fact.category,
+      date_key: todayDateKey,
       source_page: route.kind,
     });
   };
@@ -175,13 +264,16 @@ export default function App() {
   };
 
   useEffect(() => {
-    const title = resolveDocumentTitle(route, currentTopic);
-    document.title = title;
+    let title = document.title;
+    if (route.kind === 'category') {
+      title = CATEGORY_TITLES[route.categoryId] ?? title;
+      document.title = title;
+    } else if (route.kind !== 'topic') {
+      title = STATIC_ROUTE_TITLES[route.kind] ?? title;
+      document.title = title;
+    }
     trackPageView(`${window.location.pathname}${window.location.search}`, title);
-  }, [route, currentTopic]);
-
-  const isStandaloneViewport = route.kind === 'home' || route.kind === 'solar-system-3d';
-  const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
+  }, [route]);
 
   const renderPageContent = () => {
     switch (route.kind) {
@@ -226,16 +318,7 @@ export default function App() {
           <CategoryPage categoryId={route.categoryId} onInspectPlate={handleInspectPlate} />
         );
       case 'topic':
-        return currentTopic ? (
-          <TopicDetailPage topic={currentTopic} onInspectPlate={handleInspectPlate} />
-        ) : (
-          <ExplorePage
-            activeLabTab={activeLabTab}
-            onSelectLabTab={setActiveLabTab}
-            onOpenSchedule={handleOpenSchedule}
-            onInspectPlate={handleInspectPlate}
-          />
-        );
+        return <TopicDetailPage topicId={route.topicId} onInspectPlate={handleInspectPlate} />;
       case 'explore':
       default:
         return (
@@ -250,13 +333,21 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen text-slate-100">
+    <div className="relative min-h-screen text-slate-100 bg-[#05070D]">
       {/* Subtle Top Reading Progress Bar */}
       {!isStandaloneViewport && <ScrollProgressBar />}
 
-      {/* Ambient Deep-Space Backdrop (disabled on 3D Solar System page for full GPU focus) */}
-      {route.kind !== 'solar-system-3d' && (
-        <SpaceCanvas activeCategory={activeCategory} speedMode={speedMode} />
+      {/* Lightweight CSS Deep-Space Backdrop (instant 0ms paint) + Lazy Desktop WebGL Galaxies */}
+      {!isStandaloneViewport && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_15%,rgba(30,58,138,0.22),transparent_55%),radial-gradient(ellipse_at_80%_75%,rgba(126,34,206,0.14),transparent_55%),#04060D]"
+        />
+      )}
+      {mountAmbientCanvas && (
+        <Suspense fallback={null}>
+          <SpaceCanvas activeCategory={activeCategory} speedMode={speedMode} />
+        </Suspense>
       )}
 
       {/* Main Page Layer */}
@@ -278,45 +369,59 @@ export default function App() {
                 : ''
           }`}
         >
-          {renderPageContent()}
+          <Suspense fallback={<PageFallback />}>{renderPageContent()}</Suspense>
         </main>
 
-        {!isStandaloneViewport && <Footer />}
+        {!isStandaloneViewport && (
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
+        )}
       </div>
 
       {/* Responsive Observatory Navigation (Desktop floating left rail + Mobile bottom dock) */}
       {isObservatoryRouteKind(route.kind) && (
-        <ObservatoryQuickRail
-          currentRouteKind={route.kind}
-          activeLabTab={activeLabTab}
-          onSelectLabTab={setActiveLabTab}
-        />
+        <Suspense fallback={null}>
+          <ObservatoryQuickRail
+            currentRouteKind={route.kind}
+            activeLabTab={activeLabTab}
+            onSelectLabTab={setActiveLabTab}
+          />
+        </Suspense>
       )}
 
       {/* Compact Fixed Floating Right-Side Dock: Cosmic Weight Meter & Space Cinema */}
       {!isStandaloneViewport && (
-        <div
-          className={`fixed right-2 md:right-3 z-30 flex flex-col items-end gap-2 md:gap-2.5 pointer-events-none ${
-            showFloatingLeftRail
-              ? 'bottom-[74px] md:bottom-auto md:top-1/2 md:-translate-y-1/2'
-              : 'bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2'
-          }`}
-        >
-          <CelestialWeightMeter />
-          <SpaceVideoTheater />
-        </div>
+        <Suspense fallback={null}>
+          <div
+            className={`fixed right-2 md:right-3 z-30 flex flex-col items-end gap-2 md:gap-2.5 pointer-events-none ${
+              showFloatingLeftRail
+                ? 'bottom-[74px] md:bottom-auto md:top-1/2 md:-translate-y-1/2'
+                : 'bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2'
+            }`}
+          >
+            <CelestialWeightMeter />
+            <SpaceVideoTheater />
+          </div>
+        </Suspense>
       )}
 
-      {/* Interactive Utility Modals */}
-      <LaunchScheduleModal open={scheduleOpen} onClose={() => setScheduleOpen(false)} />
-      <SpaceFactModal
-        open={factOpen}
-        onClose={() => setFactOpen(false)}
-        fact={dailyFact.fact}
-        formattedDate={dailyFact.formattedDate}
-        dayOfYear={dailyFact.dayOfYear}
-      />
-      <GalleryLightboxModal plate={activePlate} onClose={() => setActivePlate(null)} />
+      {/* Interactive Utility Modals (only loaded on demand when opened) */}
+      {scheduleOpen && (
+        <Suspense fallback={null}>
+          <LaunchScheduleModal open={scheduleOpen} onClose={() => setScheduleOpen(false)} />
+        </Suspense>
+      )}
+      {factOpen && (
+        <Suspense fallback={null}>
+          <SpaceFactModal open={factOpen} onClose={() => setFactOpen(false)} />
+        </Suspense>
+      )}
+      {activePlate && (
+        <Suspense fallback={null}>
+          <GalleryLightboxModal plate={activePlate} onClose={() => setActivePlate(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

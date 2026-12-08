@@ -38,13 +38,13 @@ export function Footer() {
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-4 gap-y-2 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] text-slate-300"
+            className="flex flex-wrap items-center gap-x-4 gap-y-1 font-display text-[11px] font-medium uppercase tracking-[0.13em] text-slate-300"
           >
             {FOOTER_PRIMARY_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[38px] text-slate-300 hover:text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -52,39 +52,39 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10 text-[10.5px]">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-display uppercase tracking-[0.13em]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10 text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-display uppercase tracking-[0.12em]">
             {NAV_CATEGORIES.map((category) => (
               <a
                 key={category.id}
                 href={ROUTES.category(category.id)}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[36px] text-slate-300 hover:text-white transition-colors"
               >
                 {category.label}
               </a>
             ))}
           </div>
-          <p className="text-xs text-slate-500">
-            Astronomy, planetary science &amp; spaceflight atlas.
+          <p className="text-xs text-slate-400">
+            Interactive astronomy, planetary atlas &amp; spaceflight guide.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[10.5px]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px]">
           <nav
             aria-label="Site information and legal"
-            className="flex flex-wrap items-center gap-1.5 sm:gap-0 sm:inline-flex sm:border sm:border-white/10 sm:divide-x sm:divide-white/10 sm:rounded-[2px] w-full sm:w-fit font-display uppercase tracking-[0.14em]"
+            className="flex flex-wrap items-center gap-2 sm:gap-0 sm:inline-flex sm:border sm:border-white/10 sm:divide-x sm:divide-white/10 sm:rounded-[2px] w-full sm:w-fit font-display uppercase tracking-[0.13em]"
           >
             {FOOTER_LEGAL_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-2.5 sm:px-3 py-1.5 border border-white/10 sm:border-0 rounded-[2px] sm:rounded-none text-slate-300 hover:text-white hover:bg-white/[0.04] transition-colors whitespace-nowrap"
+                className="inline-flex items-center min-h-[40px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/10 sm:border-0 rounded-[2px] sm:rounded-none text-slate-300 hover:text-white hover:bg-white/[0.04] transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <p className="text-xs text-[#6E89B5]">
+          <p className="text-xs text-[#8FA8D0]">
             © {new Date().getFullYear()} SpotCosmos. All rights reserved.
           </p>
         </div>

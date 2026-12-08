@@ -125,8 +125,25 @@ export default defineConfig(({command, mode}) => {
       },
     ],
     build: {
+      cssCodeSplit: true,
       rollupOptions: {
         input: command === 'build' ? discoverMpaInputs(__dirname) : undefined,
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+              return 'react-vendor';
+            }
+            if (id.includes('node_modules/three')) {
+              return 'three-vendor';
+            }
+            if (id.includes('node_modules/world-atlas') || id.includes('node_modules/topojson-client')) {
+              return 'map-vendor';
+            }
+            if (id.includes('node_modules/lucide-react')) {
+              return 'icons-vendor';
+            }
+          },
+        },
       },
     },
     resolve: {

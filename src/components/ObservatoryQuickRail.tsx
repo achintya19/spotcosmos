@@ -227,7 +227,7 @@ export function ObservatoryQuickRail({
       {/* Mobile (< md): Ergonomic Bottom Observatory Bar (Unlocks 100% Content Width) */}
       <nav
         aria-label="Mobile live observatory quick bar"
-        className="md:hidden fixed bottom-2 inset-x-2 z-30 rounded-2xl border border-white/15 bg-[#080C17]/96 backdrop-blur-md shadow-2xl px-1.5 py-1.5"
+        className="md:hidden fixed bottom-2 inset-x-2 z-30 rounded-2xl border border-white/15 bg-[#080C17]/96 backdrop-blur-md shadow-2xl px-1.5 py-1"
       >
         <div className="grid grid-cols-5 gap-1">
           {OBSERVATORY_PAGE_LINKS.map((item) => {
@@ -238,14 +238,14 @@ export function ObservatoryQuickRail({
                 key={item.id}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
+                className={`min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
                   active
                     ? 'bg-white text-slate-950 font-semibold'
                     : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
-                <span className="text-[10px] font-medium leading-tight tracking-tight truncate">
+                <span className="text-[10.5px] font-medium leading-tight tracking-tight truncate">
                   {item.mobileLabel}
                 </span>
               </a>
@@ -256,20 +256,20 @@ export function ObservatoryQuickRail({
             <button
               type="button"
               onClick={() => scrollToLab('planets')}
-              className="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors active:scale-95 cursor-pointer"
+              className="min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors active:scale-95 cursor-pointer"
             >
               <Orbit className="w-4 h-4 shrink-0" />
-              <span className="text-[10px] font-medium leading-tight tracking-tight truncate">
+              <span className="text-[10.5px] font-medium leading-tight tracking-tight truncate">
                 Planets
               </span>
             </button>
           ) : (
             <a
               href={`${ROUTES.explore}#interactive-lab`}
-              className="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors active:scale-95"
+              className="min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors active:scale-95"
             >
               <Orbit className="w-4 h-4 shrink-0" />
-              <span className="text-[10px] font-medium leading-tight tracking-tight truncate">
+              <span className="text-[10.5px] font-medium leading-tight tracking-tight truncate">
                 Planets
               </span>
             </a>

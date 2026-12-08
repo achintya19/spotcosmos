@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Copy, X } from 'lucide-react';
-import type { SpaceFact } from '../data/spaceFacts';
+import { getFactOfTheDay, type SpaceFact } from '../data/spaceFacts';
 import { useDismissibleLayer } from '../hooks/useDismissibleLayer';
 import { trackEvent } from '../lib/analytics';
 import { SpaceFactIcon } from './SpaceFactIcon';
@@ -8,9 +8,9 @@ import { SpaceFactIcon } from './SpaceFactIcon';
 interface SpaceFactModalProps {
   open: boolean;
   onClose: () => void;
-  fact: SpaceFact;
-  formattedDate: string;
-  dayOfYear: number;
+  fact?: SpaceFact;
+  formattedDate?: string;
+  dayOfYear?: number;
 }
 
 async function copyTextToClipboard(text: string): Promise<boolean> {
@@ -42,10 +42,14 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 export function SpaceFactModal({
   open,
   onClose,
-  fact,
-  formattedDate,
-  dayOfYear,
+  fact: factProp,
+  formattedDate: formattedDateProp,
+  dayOfYear: dayOfYearProp,
 }: SpaceFactModalProps) {
+  const daily = useMemo(() => getFactOfTheDay(), []);
+  const fact = factProp ?? daily.fact;
+  const formattedDate = formattedDateProp ?? daily.formattedDate;
+  const dayOfYear = dayOfYearProp ?? daily.dayOfYear;
   const [copied, setCopied] = useState(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);

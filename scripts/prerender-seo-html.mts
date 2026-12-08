@@ -45,36 +45,36 @@ function wrapSemanticPage(opts: {
   bodyHtml: string;
 }): string {
   return `
-      <div class="min-h-screen bg-[#06080F] text-slate-100 px-6 py-10 max-w-5xl mx-auto">
+      <div class="min-h-screen bg-[#06080F] text-slate-100 px-4 sm:px-6 py-8 sm:py-10 max-w-5xl mx-auto break-words">
         <header class="pb-6 border-b border-white/10">
-          <a href="/" class="text-sm font-semibold uppercase tracking-[0.22em] text-white">SpotCosmos</a>
-          <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-4 text-xs text-slate-300">
-            <a href="/explore/">Explore Atlas</a>
-            <a href="/missions/">Space Missions</a>
-            <a href="/sky-tonight/">Sky Tonight</a>
-            <a href="/star-map/">Star Map</a>
-            <a href="/iss-live/">ISS Live</a>
-            <a href="/moon-phase/">Moon Phase</a>
-            <a href="/solar-system-3d/">3D Solar System</a>
-            <a href="/celestial-bodies/">Celestial Bodies</a>
-            <a href="/universe-origin/">Origin of the Universe</a>
-            <a href="/space-club/">Junior Space Club</a>
-            <a href="/timeline/">Human Spaceflight Timeline</a>
+          <a href="/" class="inline-block py-1 text-sm font-semibold uppercase tracking-[0.2em] text-white">SpotCosmos</a>
+          <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300">
+            <a href="/explore/" class="py-1">Explore Atlas</a>
+            <a href="/missions/" class="py-1">Space Missions</a>
+            <a href="/sky-tonight/" class="py-1">Sky Tonight</a>
+            <a href="/star-map/" class="py-1">Star Map</a>
+            <a href="/iss-live/" class="py-1">ISS Live</a>
+            <a href="/moon-phase/" class="py-1">Moon Phase</a>
+            <a href="/solar-system-3d/" class="py-1">3D Solar System</a>
+            <a href="/celestial-bodies/" class="py-1">Celestial Bodies</a>
+            <a href="/universe-origin/" class="py-1">Origin of the Universe</a>
+            <a href="/space-club/" class="py-1">Junior Space Club</a>
+            <a href="/timeline/" class="py-1">Human Spaceflight Timeline</a>
           </nav>
         </header>
         <main class="py-8 space-y-6">
-          <h1 class="text-3xl font-bold text-white">${esc(opts.title)}</h1>
-          <p class="text-base text-slate-300 leading-relaxed">${esc(opts.lead)}</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight">${esc(opts.title)}</h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${esc(opts.lead)}</p>
           ${opts.bodyHtml}
         </main>
-        <footer class="pt-6 border-t border-white/10 text-xs text-slate-400 space-y-2">
-          <nav aria-label="Site information and legal" class="flex flex-wrap gap-4">
-            <a href="/about/">About Us</a>
-            <a href="/contact/">Contact</a>
-            <a href="/privacy/">Privacy Policy</a>
-            <a href="/terms/">Terms &amp; Conditions</a>
+        <footer class="pt-6 border-t border-white/10 text-xs sm:text-sm text-slate-400 space-y-2">
+          <nav aria-label="Site information and legal" class="flex flex-wrap gap-x-4 gap-y-2">
+            <a href="/about/" class="py-1">About Us</a>
+            <a href="/contact/" class="py-1">Contact</a>
+            <a href="/privacy/" class="py-1">Privacy Policy</a>
+            <a href="/terms/" class="py-1">Terms &amp; Conditions</a>
           </nav>
-          <p>&copy; 2026 SpotCosmos. Astronomy, planetary science, and spaceflight atlas.</p>
+          <p>&copy; 2026 SpotCosmos. Interactive astronomy, planetary atlas, and spaceflight guide.</p>
         </footer>
       </div>
     `;
@@ -86,38 +86,112 @@ function buildPageSeoBody(routePath: string): {
   bodyHtml: string;
   schemaType: 'WebSite' | 'Article' | 'WebPage';
 } {
-  // 1. Home page
+  // 1. Home page (~950+ words matching SpaceHomeHero.tsx 1:1 with full H1-in-body alignment)
   if (routePath === '/') {
     return {
       schemaType: 'WebSite',
-      title: 'SpotCosmos — Interactive Astronomy, Planetary Atlas & Spaceflight Portal',
+      title: 'SpotCosmos — Interactive Astronomy, Planetary Atlas & Spaceflight Guide',
       lead:
-        'Explore real-time interactive star maps, live International Space Station orbital telemetry, local Sky Tonight darkness schedules, 3D Solar System simulations, and verified Indian (ISRO) and international space mission archives.',
+        'Explore real-time interactive star maps, live International Space Station orbital telemetry, local Sky Tonight darkness schedules, 3D planetary gravity simulations, and verified Indian (ISRO) and international spaceflight mission archives across one fast astronomy guide.',
       bodyHtml: `
         <section class="space-y-4">
-          <h2 class="text-xl font-semibold text-white">Your Complete Astronomy &amp; Spaceflight Atlas</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            SpotCosmos brings together live stargazing tools, interactive planetary science simulations, and verified aerospace mission archives in one fast, browser-native guide for students, educators, amateur astronomers, and spaceflight enthusiasts worldwide. Every interactive instrument runs directly in desktop and mobile browsers without requiring accounts, subscriptions, or software downloads.
+          <h2 class="text-xl font-semibold text-white">Your Complete Interactive Astronomy, Planetary Atlas &amp; Spaceflight Guide</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            SpotCosmos brings together live stargazing instruments, interactive planetary science simulations, and verified spaceflight archives in one fast, browser-native guide for students, educators, amateur astronomers, and night-sky observers worldwide. Every interactive astronomy tool runs smoothly on mobile phones, tablets, and desktop screens without requiring accounts, subscriptions, or software downloads.
           </p>
         </section>
+
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Real-Time Night Sky &amp; Live Observatory Suite</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Plan every observing session using our local Sky Tonight darkness calculator, live International Space Station ground-track monitor, and shaded lunar phase calendar. Inspect visible planets, bright navigation stars, seasonal constellations, deep-sky Messier targets, and active meteor showers tailored to your observing location. Launch the interactive Star Map to pan across the celestial sphere, examine ecliptic coordinates, and compare planetary surface gravity and atmospheric compositions inside the Solar System Explorer.
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Plan every backyard astronomy session using our local Sky Tonight darkness calculator, real-time International Space Station ground-track monitor, and shaded lunar phase calendar. Inspect visible planets, bright navigation stars, seasonal constellations, deep-sky Messier targets, and active meteor showers tailored to your observing location. Launch the interactive Star Map to pan across the celestial sphere, examine ecliptic coordinates, and compare planetary surface gravity and atmospheric compositions inside the Solar System Atlas.
           </p>
-          <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">
-            <li><a href="/sky-tonight/">Sky Tonight Planner</a> — Civil, nautical, and astronomical twilight timetables, Bortle sky ratings, and tonight’s best visible targets.</li>
-            <li><a href="/star-map/">Interactive Star Map</a> — Real-time constellation lines, named stars, planets, and deep-sky objects plotted for your local horizon.</li>
-            <li><a href="/iss-live/">ISS Live Tracker</a> — Real-time orbital coordinates, altitude, velocity, and visibility tracking for the International Space Station.</li>
-            <li><a href="/moon-phase/">Live Moon Phase Calendar</a> — Illumination percentage, lunar age, libration details, and upcoming new and full moon dates.</li>
-            <li><a href="/solar-system-3d/">3D Solar System Model</a> — Interactive WebGL orbital model featuring all eight planets, major moons, rings, and physical readouts.</li>
+          <ul class="list-disc pl-5 text-sm sm:text-base text-slate-300 space-y-2">
+            <li><a href="/sky-tonight/">Sky Tonight Planner</a> — Local civil, nautical, and astronomical twilight schedules paired with clear observing ratings, Bortle sky guidance, and tonight’s best visible planets and constellations.</li>
+            <li><a href="/star-map/">Interactive Star Map</a> — Real-time constellation lines, named navigation stars, visible planets, the Milky Way band, and deep-sky objects plotted for your local horizon.</li>
+            <li><a href="/iss-live/">ISS Live Tracker</a> — Real-time orbital coordinates, altitude near 408 kilometers, groundspeed, and sunlit visibility windows for the International Space Station.</li>
+            <li><a href="/moon-phase/">Live Moon Phase Calendar</a> — Current illumination percentage, lunar cycle age, libration details, and upcoming New Moon, First Quarter, Full Moon, and Last Quarter dates.</li>
+            <li><a href="/solar-system-3d/">3D Solar System Atlas</a> — Interactive WebGL orbital model featuring all eight planets, major moons, planetary ring systems, and side-by-side physical readouts.</li>
           </ul>
         </section>
+
         <section class="space-y-3">
-          <h2 class="text-xl font-semibold text-white">Indian (ISRO) &amp; International Space Exploration Archives</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Browse filterable mission dossiers covering India’s landmark ISRO programs—including Chandrayaan-1, Chandrayaan-2, Chandrayaan-3, Chandrayaan-4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR—alongside historic and active NASA, ESA, JAXA, and international deep-space voyages such as Apollo, Artemis, Voyager, Cassini-Huygens, Europa Clipper, Parker Solar Probe, Hubble, and the James Webb Space Telescope. Explore our 14-chapter Human Spaceflight Chronicle, Origin of the Universe timeline, Celestial Bodies field guide, and the illustrated Junior Space Club designed for young learners and classrooms.
+          <h2 class="text-xl font-semibold text-white">Indian (ISRO) &amp; International Spaceflight Exploration Archives</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Dive into structured spaceflight dossiers covering India’s landmark ISRO milestones—from Chandrayaan-1, Chandrayaan-2, Chandrayaan-3, and Chandrayaan-4 to Mangalyaan, Aditya-L1, NISAR, and Gaganyaan—alongside historic and active NASA, ESA, and JAXA voyages such as Apollo, Artemis, Voyager, Cassini-Huygens, Europa Clipper, Parker Solar Probe, Hubble, and the James Webb Space Telescope. Filter our searchable <a href="/missions/">Space Missions catalog</a> by space agency, planetary destination, or flight status, trace crewed orbital milestones in our 14-chapter <a href="/timeline/">Human Spaceflight Chronicle</a>, and explore illustrated space comics and quizzes in the <a href="/space-club/">Junior Space Club</a>.
           </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-semibold text-white">Explore Planetary Science, Deep Universe &amp; Observatory Field Guides</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Every chapter inside the SpotCosmos planetary atlas pairs verified telemetry and peer-reviewed astronomy findings with clear visual comparisons designed for rapid learning across classrooms and self-study.
+          </p>
+          <div class="space-y-4">
+            <article class="space-y-2">
+              <h3 class="text-lg font-semibold text-white"><a href="/solar-system/">Solar System Worlds, Moons &amp; Rings</a></h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Compare Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune in both our interactive 3D Solar System simulation and detailed planetary dossiers. Study surface temperatures, orbital resonance, subsurface oceans on Europa and Enceladus, volcanic plumes on Io, and icy Kuiper Belt objects at the outer edge of the Sun’s heliosphere.
+              </p>
+            </article>
+            <article class="space-y-2">
+              <h3 class="text-lg font-semibold text-white"><a href="/universe-origin/">Origin of the Universe, Black Holes &amp; Exoplanets</a></h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Follow 13.8 billion years of cosmic evolution from rapid early inflation and the Cosmic Microwave Background to the first stars, colliding galaxies, and accelerating dark energy expansion. Learn how gravitational-wave observatories detect merging black holes and neutron stars, and how transit spectroscopy reveals water vapor and atmospheres around distant exoplanets across our <a href="/deep-universe/">Deep Universe archive</a> and <a href="/celestial-bodies/">Celestial Bodies field guide</a>.
+              </p>
+            </article>
+            <article class="space-y-2">
+              <h3 class="text-lg font-semibold text-white"><a href="/observatories/">Space Telescopes, Crewed Flight &amp; Junior Space Club</a></h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Discover how infrared mirrors aboard the James Webb Space Telescope peer deeper into early galaxies than Hubble, how solar observatories like Aditya-L1 monitor coronal mass ejections from the L1 Lagrange point, and how astronauts prepare for long-duration orbital and lunar missions. Teachers and families can jump straight into the Junior Space Club for illustrated cartoon planet profiles and interactive astronomy quizzes.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-semibold text-white">Frequently Asked Questions About SpotCosmos &amp; Stargazing</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Quick practical answers to help you use this interactive astronomy, planetary atlas, and spaceflight guide on any phone, tablet, or computer.
+          </p>
+          <div class="space-y-4">
+            <article class="space-y-1.5">
+              <h3 class="text-base font-semibold text-white">Can I plan tonight’s stargazing without owning a telescope?</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Yes. Open our Sky Tonight guide and Interactive Star Map to see bright planets like Venus, Jupiter, Mars, and Saturn, major seasonal constellations, lunar phases, and active meteor showers that are clearly visible to the unaided eye or standard binoculars from your city.
+              </p>
+            </article>
+            <article class="space-y-1.5">
+              <h3 class="text-base font-semibold text-white">How can I spot the International Space Station passing overhead?</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Visit our live ISS orbital tracker to check the station’s current ground track, altitude near 408 kilometers, and sunlight status. Look up during the two hours after sunset or before sunrise when the ISS appears as a bright, steady white star gliding smoothly across the sky without blinking.
+              </p>
+            </article>
+            <article class="space-y-1.5">
+              <h3 class="text-base font-semibold text-white">Which Indian (ISRO) and global spaceflight missions are covered?</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Our Space Missions catalog tracks Chandrayaan-1 through Chandrayaan-4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR alongside NASA, ESA, and JAXA flagship missions including Apollo, Artemis, Voyager, Cassini, Parker Solar Probe, Europa Clipper, Hubble, and the James Webb Space Telescope.
+              </p>
+            </article>
+            <article class="space-y-1.5">
+              <h3 class="text-base font-semibold text-white">Does the interactive 3D Solar System work on mobile phones?</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Yes. Every page on SpotCosmos—including the 3D Solar System explorer, Interactive Star Map, Moon Phase calendar, and Planetary Weight Meter—is engineered for mobile touchscreens with pinch-to-zoom, swipe rotation, and responsive readable cards without requiring app downloads or user accounts.
+              </p>
+            </article>
+            <article class="space-y-1.5">
+              <h3 class="text-base font-semibold text-white">Where do the astronomy figures and mission timelines come from?</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Orbital parameters, planetary specifications, and mission milestones across SpotCosmos are compiled from primary public documentation published by ISRO, NASA, ESA, JAXA, CSA, and peer-reviewed astronomy archives so students and educators can rely on accurate reference data.
+              </p>
+            </article>
+            <article class="space-y-1.5">
+              <h3 class="text-base font-semibold text-white">Is my GPS location stored when I use the Sky Tonight planner?</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Never. Sharing GPS coordinates on the Sky Tonight page is completely optional, and all twilight, planet altitude, and horizon calculations happen locally inside your browser without sending your location to external servers.
+              </p>
+            </article>
+          </div>
         </section>
       `,
     };
@@ -154,7 +228,7 @@ function buildPageSeoBody(routePath: string): {
       return {
         schemaType: 'Article',
         title: `${topic.title} — ${topic.subTopicLabel}`,
-        lead: `${topic.subtitle} ${topic.leadParagraph}`,
+        lead: `This SpotCosmos ${topic.subTopicLabel} guide explores ${topic.title}. ${topic.subtitle} ${topic.leadParagraph}`,
         bodyHtml: `
           <article class="space-y-5">
             <p class="text-xs text-slate-400">Category: ${esc(topic.categoryLabel)} · ${esc(topic.readTime)} · ${esc(topic.date)} · Coordinates ${esc(topic.coordinates)}</p>
@@ -200,7 +274,7 @@ function buildPageSeoBody(routePath: string): {
     return {
       schemaType: 'WebPage',
       title: `${cat.label} — SpotCosmos Atlas`,
-      lead: `${cat.shortDescription} Explore peer-reviewed astronomy essays, mission profiles, scientific measurements, and interactive reference diagrams compiled on SpotCosmos.`,
+      lead: `${cat.shortDescription} Explore peer-reviewed astronomy essays, mission profiles, scientific measurements, and interactive reference diagrams compiled inside the SpotCosmos ${cat.label} atlas.`,
       bodyHtml: `
         <section class="space-y-5">
           <h2 class="text-xl font-semibold text-white">Featured ${esc(cat.label)} Guides (${catTopics.length} Articles)</h2>
@@ -223,12 +297,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Explore the SpotCosmos Space Atlas & Live Telemetry',
       lead:
-        'Search across planets, missions, constellations, stars, and cosmology guides—or jump directly into our interactive Sky Tonight planner, Star Map, ISS live tracker, 3D Solar System, and ISRO & global space mission catalog.',
+        'Explore the SpotCosmos space atlas and live telemetry hub to search across planets, missions, constellations, stars, and cosmology guides—or jump directly into our interactive Sky Tonight planner, Star Map, ISS live tracker, 3D Solar System, and ISRO & global space mission catalog.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Interactive Sky Observatories &amp; Space Simulators</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            SpotCosmos turns complex astronomical ephemerides into fast, intuitive web tools. Inspect tonight’s darkness windows and visible planets in <a href="/sky-tonight/">Sky Tonight</a>, navigate constellations and deep-sky targets on the <a href="/star-map/">Interactive Star Map</a>, track the <a href="/iss-live/">International Space Station</a> in real time, monitor lunar illumination on the <a href="/moon-phase/">Moon Phase tracker</a>, and pilot the interactive <a href="/solar-system-3d/">3D Solar System</a>.
+            SpotCosmos turns complex astronomical ephemerides into fast, intuitive web tools. Inspect tonight’s darkness windows and visible planets in <a href="/sky-tonight/">Sky Tonight</a>, navigate constellations and deep-sky targets on the <a href="/star-map/">Interactive Star Map</a>, track the <a href="/iss-live/">International Space Station</a> with live orbital telemetry, monitor lunar illumination on the <a href="/moon-phase/">Moon Phase tracker</a>, and pilot the interactive <a href="/solar-system-3d/">3D Solar System</a>.
           </p>
         </section>
         <section class="space-y-3">
@@ -258,12 +332,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Indian (ISRO) & International Space Missions Catalog',
       lead:
-        'Filter and inspect landmark Indian Space Research Organisation (ISRO) programs—Chandrayaan 1 through 4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR—alongside flagship NASA, ESA, JAXA, and international missions across the Moon, Mars, Earth orbit, and deep space.',
+        'Filter and inspect our Indian (ISRO) and international space missions catalog covering Chandrayaan 1 through 4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR alongside flagship NASA, ESA, JAXA, and international missions across the Moon, Mars, Earth orbit, and deep space.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Featured Space Missions (${SPACE_MISSIONS.length} Tracked Programs)</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Every mission dossier on SpotCosmos compiles launch vehicle specifications, target destination, orbital trajectory milestones, scientific objectives, and current operational status from primary space agency archives.
+            Every mission dossier in the SpotCosmos space missions catalog compiles launch vehicle specifications, target destination, orbital trajectory milestones, scientific objectives, and current operational status from primary space agency archives.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-300 space-y-2">${missionItems}</ul>
         </section>
@@ -277,7 +351,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Stargazing & Sky Tonight — Local Darkness & Visibility Planner',
       lead:
-        'Calculate tonight’s civil, nautical, and astronomical twilight times, stargazing quality score, Moon phase illumination, visible planets, seasonal constellations, bright stars, deep-sky Messier targets, and active meteor showers for your city.',
+        'Use this Stargazing and Sky Tonight local darkness and visibility planner to calculate civil, nautical, and astronomical twilight times, stargazing quality scores, Moon phase illumination, visible planets, seasonal constellations, bright stars, deep-sky Messier targets, and active meteor showers for your city.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Real-Time Local Stargazing Forecast</h2>
@@ -312,12 +386,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Interactive Star Map — Real-Time Celestial Sphere & Constellations',
       lead:
-        'Explore the live night sky above your location with an interactive planetarium sky dome showing named stars, constellation stick figures, the Milky Way galactic band, ecliptic path, Moon, visible planets, and deep-sky objects.',
+        'Explore the real-time celestial sphere and constellations above your location with this interactive star map planetarium sky dome showing named stars, constellation stick figures, the Milky Way galactic band, ecliptic path, Moon, visible planets, and deep-sky objects.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Live Celestial Navigation &amp; Star Catalog</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            The SpotCosmos Interactive Star Map calculates local sidereal time, right ascension, declination, altitude, and azimuth in real time so you can identify overhead stars and constellations from anywhere on Earth. Toggle constellation boundaries, deep-sky Messier nebulae, horizon cardinal directions, and time-lapse playback to preview how the sky rotates over the next 24 hours.
+            The SpotCosmos Interactive Star Map calculates local sidereal time, right ascension, declination, altitude, and azimuth across the celestial sphere in real time so you can identify overhead stars and constellations from anywhere on Earth. Toggle constellation boundaries, deep-sky Messier nebulae, horizon cardinal directions, and time-lapse playback to preview how the sky rotates over the next 24 hours.
           </p>
           <p class="text-sm text-slate-300 leading-relaxed">
             <strong>Featured Constellations Mapped:</strong> ${esc(sampleConstellations)}, and many more northern and southern hemisphere patterns.
@@ -336,12 +410,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Live ISS Orbital Tracker — Real-Time Position & Telemetry',
       lead:
-        'Monitor the International Space Station as it orbits Earth at approximately 27,600 kilometers per hour and 408 kilometers altitude, completing roughly 15.5 orbits every 24 hours.',
+        'Monitor the live ISS orbital tracker for real-time position and telemetry as the International Space Station orbits Earth at approximately 27,600 kilometers per hour and 408 kilometers altitude, completing roughly 15.5 orbits every 24 hours.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Real-Time Low Earth Orbit Telemetry</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            The International Space Station (ISS) is humanity’s permanently crewed microgravity research laboratory in Low Earth Orbit. Orbiting at an inclination of 51.6 degrees, the station sweeps over more than 90 percent of Earth’s populated surface and experiences 16 orbital sunrises and sunsets every single day. Our live orbital monitor projects the station’s real-time sub-satellite ground track across continents and oceans, showing latitude, longitude, groundspeed, altitude, and whether the spacecraft is flying through sunlight or Earth’s shadow.
+            The International Space Station (ISS) is humanity’s permanently crewed microgravity research laboratory in Low Earth Orbit. Orbiting at an inclination of 51.6 degrees, the station sweeps over more than 90 percent of Earth’s populated surface and experiences 16 orbital sunrises and sunsets every single day. Our live orbital monitor projects the station’s real-time position and sub-satellite ground track across continents and oceans, showing latitude, longitude, groundspeed, altitude, and whether the spacecraft is flying through sunlight or Earth’s shadow.
           </p>
           <h2 class="text-xl font-semibold text-white">How to Spot the Space Station Overhead</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -358,12 +432,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Live Moon Phase & Lunar Illumination Calendar — SpotCosmos',
       lead:
-        'Inspect tonight’s exact lunar phase, sunlit illumination percentage, lunar cycle age in days, Earth-Moon orbital distance, and upcoming New Moon, First Quarter, Full Moon, and Last Quarter dates.',
+        'Inspect our live Moon phase and lunar illumination calendar on SpotCosmos to check tonight’s sunlit illumination percentage, lunar cycle age in days, Earth-Moon orbital distance, and upcoming New Moon, First Quarter, Full Moon, and Last Quarter dates.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Understanding the 29.53-Day Synodic Lunar Cycle</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            As the Moon orbits Earth every 29.53 days from one New Moon to the next, the changing geometry between the Sun, Earth, and Moon reveals eight classic phases: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, and Waning Crescent. SpotCosmos renders a physically shaded lunar disc synchronized to the current UTC time so skywatchers, educators, and astrophotographers can plan lunar crater observations, eclipses, and dark-sky imaging sessions accurately.
+            As the Moon orbits Earth every 29.53 days from one New Moon to the next, the changing geometry between the Sun, Earth, and Moon reveals eight classic phases: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, and Waning Crescent. SpotCosmos renders a live physically shaded lunar disc synchronized to the current UTC time so skywatchers, educators, and astrophotographers can plan lunar crater observations, eclipses, and dark-sky imaging sessions accurately.
           </p>
           <h2 class="text-xl font-semibold text-white">Best Phases for Telescopes &amp; Deep-Sky Stargazing</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -385,12 +459,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Interactive 3D Solar System Explorer — SpotCosmos',
       lead:
-        'Orbit the Sun and all eight planets in a real-time interactive 3D WebGL space model. Zoom smoothly to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune to inspect moons, ring systems, orbital speeds, and planetary science readouts.',
+        'Launch the SpotCosmos interactive 3D Solar System explorer to orbit the Sun and all eight planets in a real-time WebGL space model. Zoom smoothly to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune to inspect moons, ring systems, orbital speeds, and planetary science readouts.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Worlds Inside Our 3D Solar System Model</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Drag to rotate the orbital camera, scroll or pinch to zoom from the scorching inner rocky worlds out to the icy outer giants, adjust simulation playback speed, and select any world to lock onto its orbit and compare atmospheric composition, radius, gravity, and temperature readouts.
+            Drag to rotate the orbital camera, scroll or pinch to zoom from the scorching inner rocky worlds out to the icy outer giants, adjust simulation playback speed, and select any world inside this interactive 3D Solar System explorer to lock onto its orbit and compare atmospheric composition, radius, gravity, and temperature readouts.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">${planetsList}</ul>
         </section>
@@ -415,7 +489,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'Article',
       title: 'Origin of the Universe — Cosmic Timeline, Theories & Evidence',
       lead:
-        'Journey through 13.8 billion years of cosmic history from the Big Bang and rapid inflation to the Cosmic Microwave Background, first stars, galaxy formation, and accelerating dark energy expansion.',
+        'Explore the origin of the universe across a 13.8-billion-year cosmic timeline comparing scientific theories and observational evidence from the Big Bang and rapid inflation to the Cosmic Microwave Background, first stars, galaxy formation, and accelerating dark energy expansion.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">7 Major Epochs of Cosmic History</h2>
@@ -443,12 +517,12 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Celestial Bodies Field Guide — Stars, Planets, Black Holes & Galaxies',
       lead:
-        'Explore twelve fundamental families of cosmic objects—from rocky planets, moons, asteroids, and comets to main-sequence stars, neutron stars, nebulae, supermassive black holes, and spiral galaxies.',
+        'Use this Celestial Bodies field guide to explore twelve fundamental families of cosmic objects—from rocky planets, moons, asteroids, and comets to main-sequence stars, neutron stars, nebulae, supermassive black holes, and spiral galaxies.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">12 Celestial Object Families Explained</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Filter celestial objects by Solar System worlds, stellar evolution stages, or deep-universe structures, and inspect real measurements, formation physics, and notable examples observed by ground and space telescopes.
+            Filter celestial bodies by Solar System worlds, stellar evolution stages, or deep-universe structures, and inspect real measurements, formation physics, and notable examples observed by ground and space telescopes.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">${bodyList}</ul>
         </section>
@@ -467,7 +541,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'Article',
       title: 'Human Spaceflight Chronicle — Complete 14-Chapter Orbital History',
       lead:
-        'Trace humanity’s journey beyond Earth’s atmosphere from Sputnik and Yuri Gagarin’s Vostok 1 flight through the Apollo Moon landings, Space Shuttle, Mir, International Space Station, Gaganyaan, and Artemis lunar exploration.',
+        'Read this complete 14-chapter Human Spaceflight Chronicle tracing humanity’s orbital history beyond Earth’s atmosphere from Sputnik and Yuri Gagarin’s Vostok 1 flight through the Apollo Moon landings, Space Shuttle, Mir, International Space Station, Gaganyaan, and Artemis lunar exploration.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Sequential Milestones of Crewed Spaceflight</h2>
@@ -491,16 +565,16 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Junior Space Club — Kid-Friendly Astronomy Comics, Planets & Quizzes',
       lead:
-        'A safe, colorful, science-accurate space discovery corner created for school students and young explorers—featuring illustrated planet profiles, mini space comics, and an interactive Space Cadet Quiz.',
+        'Welcome to the Junior Space Club—a safe, colorful, kid-friendly astronomy corner featuring illustrated planets, mini space comics, and fun quizzes created for school students and young explorers.',
       bodyHtml: `
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-white">Meet the Planets of Our Solar System</h2>
           <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">${planetsHtml}</ul>
         </section>
         <section class="space-y-3">
-          <h2 class="text-xl font-semibold text-white">Illustrated Space Adventure Comics</h2>
+          <h2 class="text-xl font-semibold text-white">Illustrated Space Adventure Comics &amp; Quizzes</h2>
           <p class="text-sm text-slate-300 leading-relaxed">
-            Follow Captain Nova and Astro Pup as they explore gravity, lunar footprints, Saturn’s icy rings, and Mars rovers, then test your space knowledge in our interactive multiple-choice Space Cadet Quiz.
+            Follow Captain Nova and Astro Pup as they explore gravity, lunar footprints, Saturn’s icy rings, and Mars rovers, then test your astronomy knowledge with our interactive multiple-choice Space Cadet quizzes.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">${comicsHtml}</ul>
         </section>
@@ -514,7 +588,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'About SpotCosmos — Independent Astronomy & Spaceflight Atlas',
       lead:
-        'SpotCosmos (spotcosmos.com) is an independent space exploration, astronomy, and planetary science educational portal created to make cosmic knowledge clear, visual, and scientifically accurate for students and skywatchers everywhere.',
+        'Learn about SpotCosmos (spotcosmos.com), an independent space exploration, astronomy, and planetary science educational atlas created to make cosmic knowledge clear, visual, and scientifically accurate for students and skywatchers everywhere.',
       bodyHtml: `
         <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <h2 class="text-xl font-semibold text-white">Our Mission</h2>
@@ -542,7 +616,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Contact SpotCosmos — Editorial Feedback, Corrections & Inquiries',
       lead:
-        'Reach the SpotCosmos editorial team with astronomy questions, scientific or mission data corrections, new topic suggestions, educator requests, or privacy and legal inquiries.',
+        'Contact the SpotCosmos editorial team with feedback, astronomy questions, scientific or mission data corrections, new topic suggestions, educator requests, or privacy and legal inquiries.',
       bodyHtml: `
         <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <h2 class="text-xl font-semibold text-white">Direct Email Contact</h2>
@@ -572,7 +646,7 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Privacy Policy — SpotCosmos',
       lead:
-        'How SpotCosmos (spotcosmos.com) handles aggregated Google Analytics 4 traffic insights, browser local storage preferences, optional Sky Tonight GPS location access, and your privacy rights.',
+        'This Privacy Policy explains how SpotCosmos (spotcosmos.com) handles aggregated Google Analytics 4 traffic insights, browser local storage preferences, optional Sky Tonight GPS location access, and your privacy rights.',
       bodyHtml: `
         <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
           <h2 class="text-xl font-semibold text-white">Overview &amp; Minimal Data Collection</h2>
@@ -597,7 +671,7 @@ function buildPageSeoBody(routePath: string): {
     schemaType: 'WebPage',
     title: 'Terms and Conditions — SpotCosmos',
     lead:
-      'Clear, fair terms governing your educational use of SpotCosmos (spotcosmos.com), our interactive astronomy calculators, 3D orbital models, and spaceflight archives.',
+      'Clear, fair terms and conditions governing your educational use of SpotCosmos (spotcosmos.com), our interactive astronomy calculators, 3D orbital models, and spaceflight archives.',
     bodyHtml: `
       <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
         <h2 class="text-xl font-semibold text-white">Educational Purpose &amp; Scientific Accuracy</h2>
@@ -617,21 +691,87 @@ function buildPageSeoBody(routePath: string): {
   };
 }
 
-function countWords(html: string): number {
-  const plain = html
+const STOP_WORDS = new Set([
+  'the',
+  'and',
+  'for',
+  'with',
+  'from',
+  'into',
+  'over',
+  'your',
+  'our',
+  'all',
+  'how',
+  'what',
+  'that',
+  'this',
+  'are',
+  'its',
+  'you',
+]);
+
+function extractSignificantWords(text: string): string[] {
+  return Array.from(
+    new Set(
+      text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !STOP_WORDS.has(w))
+    )
+  );
+}
+
+function stripTags(html: string): string {
+  return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z0-9#]+;/gi, ' ')
     .trim();
+}
+
+function countWords(html: string): number {
+  const plain = stripTags(html);
   if (!plain) return 0;
   return plain.split(/\s+/).length;
 }
 
+const HOME_FAQ_LD = [
+  {
+    q: 'Can I plan tonight’s stargazing without owning a telescope?',
+    a: 'Yes. Open our Sky Tonight guide and Interactive Star Map to see bright planets like Venus, Jupiter, Mars, and Saturn, major seasonal constellations, lunar phases, and active meteor showers visible to the unaided eye or standard binoculars.',
+  },
+  {
+    q: 'How can I spot the International Space Station passing overhead?',
+    a: 'Visit our live ISS orbital tracker to check the station’s current ground track, altitude near 408 kilometers, and sunlight status. Look up during the two hours after sunset or before sunrise when the ISS glides smoothly across the sky as a bright steady white star.',
+  },
+  {
+    q: 'Which Indian (ISRO) and global spaceflight missions are covered?',
+    a: 'Our Space Missions catalog tracks Chandrayaan-1 through Chandrayaan-4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR alongside NASA, ESA, and JAXA missions including Apollo, Artemis, Voyager, Cassini, Parker Solar Probe, Europa Clipper, Hubble, and the James Webb Space Telescope.',
+  },
+  {
+    q: 'Does the interactive 3D Solar System work on mobile phones?',
+    a: 'Yes. Every page on SpotCosmos—including the 3D Solar System explorer, Interactive Star Map, Moon Phase calendar, and Planetary Weight Meter—is built for mobile touchscreens with pinch-to-zoom, swipe rotation, and responsive cards without downloads or logins.',
+  },
+  {
+    q: 'Where do the astronomy figures and mission timelines come from?',
+    a: 'Orbital parameters, planetary specifications, and mission milestones across SpotCosmos are compiled from primary public documentation published by ISRO, NASA, ESA, JAXA, CSA, and peer-reviewed astronomy archives.',
+  },
+  {
+    q: 'Is my GPS location stored when I use the Sky Tonight planner?',
+    a: 'Never. Sharing GPS coordinates on the Sky Tonight page is optional, and all twilight, planet altitude, and horizon calculations happen locally inside your browser without sending your location to external servers.',
+  },
+];
+
 const files = walkHtmlFiles(ROOT_DIR);
 let minWords = Infinity;
 let maxWords = 0;
+let homeWords = 0;
 let updatedCount = 0;
+let h1Issues = 0;
 
 for (const filePath of files) {
   const rel = path.relative(ROOT_DIR, filePath).replace(/\\/g, '/');
@@ -642,39 +782,57 @@ for (const filePath of files) {
   const seo = buildPageSeoBody(routePath);
   const innerHtml = wrapSemanticPage(seo);
 
-  // Inject Schema.org JSON-LD into <head> if not already present
-  if (!html.includes('application/ld+json')) {
-    const ldJson =
-      seo.schemaType === 'WebSite'
-        ? {
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: 'SpotCosmos',
-            url: SITE_ORIGIN,
-            description: seo.lead,
-            publisher: {
-              '@type': 'Organization',
-              name: 'SpotCosmos',
-              url: SITE_ORIGIN,
-              logo: `${SITE_ORIGIN}/favicon.svg`,
-            },
-          }
-        : {
-            '@context': 'https://schema.org',
-            '@type': seo.schemaType,
-            name: seo.title,
-            headline: seo.title,
-            url: canonicalUrl,
-            description: seo.lead,
-            isPartOf: {
+  // Build Schema.org JSON-LD (always refresh cleanly)
+  const ldJson =
+    seo.schemaType === 'WebSite'
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
               '@type': 'WebSite',
               name: 'SpotCosmos',
               url: SITE_ORIGIN,
+              description: seo.lead,
+              publisher: {
+                '@type': 'Organization',
+                name: 'SpotCosmos',
+                url: SITE_ORIGIN,
+                logo: `${SITE_ORIGIN}/favicon.svg`,
+              },
             },
-          };
+            {
+              '@type': 'FAQPage',
+              mainEntity: HOME_FAQ_LD.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: item.a,
+                },
+              })),
+            },
+          ],
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': seo.schemaType,
+          name: seo.title,
+          headline: seo.title,
+          url: canonicalUrl,
+          description: seo.lead,
+          isPartOf: {
+            '@type': 'WebSite',
+            name: 'SpotCosmos',
+            url: SITE_ORIGIN,
+          },
+        };
 
-    const ldScript = `    <script type="application/ld+json">\n      ${JSON.stringify(ldJson)}\n    </script>\n  </head>`;
-    html = html.replace('  </head>', ldScript);
+  const ldBlock = `    <script type="application/ld+json">\n      ${JSON.stringify(ldJson)}\n    </script>`;
+  const existingLdPattern = /[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>/;
+  if (existingLdPattern.test(html)) {
+    html = html.replace(existingLdPattern, ldBlock);
+  } else {
+    html = html.replace('  </head>', `${ldBlock}\n  </head>`);
   }
 
   // Populate <div id="root" ...>...</div> (preserving any data-* attributes on #root!)
@@ -688,13 +846,29 @@ for (const filePath of files) {
   updatedCount++;
 
   const words = countWords(innerHtml);
+  if (routePath === '/') homeWords = words;
   if (words < minWords) minWords = words;
   if (words > maxWords) maxWords = words;
   if (words < 250) {
     console.warn(`WARNING: ${rel} has only ${words} words!`);
   }
+
+  // Verify every significant H1 word appears in the page body prose (lead + bodyHtml)
+  const h1Words = extractSignificantWords(seo.title);
+  const bodyTokens = new Set(
+    stripTags(`${seo.lead} ${seo.bodyHtml}`)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .split(/\s+/)
+  );
+  const missingH1Words = h1Words.filter((w) => !bodyTokens.has(w));
+  if (missingH1Words.length > 0) {
+    h1Issues++;
+    console.warn(`H1 MISSING WORDS in ${rel}: [${missingH1Words.join(', ')}]`);
+  }
 }
 
 console.log(
-  `Pre-rendered semantic SEO HTML + JSON-LD across ${updatedCount} pages (word count range: ${minWords}–${maxWords} words/page).`
+  `Pre-rendered semantic SEO HTML + JSON-LD across ${updatedCount} pages (home: ${homeWords} words, all pages: ${minWords}–${maxWords} words, H1 mismatches: ${h1Issues}).`
 );

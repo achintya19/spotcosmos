@@ -1,6 +1,6 @@
 {
   "name": "Meridian Space",
-  "description": "An editorial space exploration and astronomy portal featuring missions, planetary science, deep universe research, space observatories, human spaceflight, and a high-resolution animated space background.",
+  "description": "Explore interactive star maps, live ISS tracking, Sky Tonight planner, 3D Solar System, and ISRO & global space missions on SpotCosmos.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

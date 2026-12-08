@@ -19,14 +19,24 @@ import { ResilientImage } from './ResilientImage';
 import { TopicDiagram } from './TopicDiagram';
 
 interface TopicDetailPageProps {
-  topic: SpaceTopic;
+  topic?: SpaceTopic;
+  topicId?: string;
   onInspectPlate: (plate: GalleryPlate) => void;
 }
 
 type ReadingTab = 'overview' | 'deep-dive' | 'gallery';
 
-export function TopicDetailPage({ topic, onInspectPlate }: TopicDetailPageProps) {
+export function TopicDetailPage({
+  topic: topicProp,
+  topicId,
+  onInspectPlate,
+}: TopicDetailPageProps) {
   const [activeTab, setActiveTab] = useState<ReadingTab>('overview');
+
+  const topic =
+    topicProp ??
+    (topicId ? SPACE_TOPICS.find((item) => item.id === topicId) : undefined) ??
+    SPACE_TOPICS[0];
 
   const enrichment = getTopicEnrichment(topic.id, topic.categoryId);
   const parentCategory =
