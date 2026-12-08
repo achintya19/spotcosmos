@@ -23,6 +23,8 @@
       property="og:description"
       content="Explore planetary missions, the solar system, black holes, space observatories, and human spaceflight."
     />
+    <link rel="canonical" href="https://spotcosmos.com/" />
+    <meta property="og:url" content="https://spotcosmos.com/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,9 +33,71 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":"SpotCosmos","url":"https://spotcosmos.com","description":"Explore real-time interactive star maps, live International Space Station orbital telemetry, local Sky Tonight darkness schedules, 3D Solar System simulations, and verified Indian (ISRO) and international space mission archives.","publisher":{"@type":"Organization","name":"SpotCosmos","url":"https://spotcosmos.com","logo":"https://spotcosmos.com/favicon.svg"}}
+    </script>
   </head>
   <body class="bg-[#06080F] text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div class="min-h-screen bg-[#06080F] text-slate-100 px-6 py-10 max-w-5xl mx-auto">
+        <header class="pb-6 border-b border-white/10">
+          <a href="/" class="text-sm font-semibold uppercase tracking-[0.22em] text-white">SpotCosmos</a>
+          <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-4 text-xs text-slate-300">
+            <a href="/explore/">Explore Atlas</a>
+            <a href="/missions/">Space Missions</a>
+            <a href="/sky-tonight/">Sky Tonight</a>
+            <a href="/star-map/">Star Map</a>
+            <a href="/iss-live/">ISS Live</a>
+            <a href="/moon-phase/">Moon Phase</a>
+            <a href="/solar-system-3d/">3D Solar System</a>
+            <a href="/celestial-bodies/">Celestial Bodies</a>
+            <a href="/universe-origin/">Origin of the Universe</a>
+            <a href="/space-club/">Junior Space Club</a>
+            <a href="/timeline/">Human Spaceflight Timeline</a>
+          </nav>
+        </header>
+        <main class="py-8 space-y-6">
+          <h1 class="text-3xl font-bold text-white">SpotCosmos — Interactive Astronomy, Planetary Atlas &amp; Spaceflight Portal</h1>
+          <p class="text-base text-slate-300 leading-relaxed">Explore real-time interactive star maps, live International Space Station orbital telemetry, local Sky Tonight darkness schedules, 3D Solar System simulations, and verified Indian (ISRO) and international space mission archives.</p>
+          
+        <section class="space-y-4">
+          <h2 class="text-xl font-semibold text-white">Your Complete Astronomy &amp; Spaceflight Atlas</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            SpotCosmos brings together live stargazing tools, interactive planetary science simulations, and verified aerospace mission archives in one fast, browser-native guide for students, educators, amateur astronomers, and spaceflight enthusiasts worldwide. Every interactive instrument runs directly in desktop and mobile browsers without requiring accounts, subscriptions, or software downloads.
+          </p>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Real-Time Night Sky &amp; Live Observatory Suite</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Plan every observing session using our local Sky Tonight darkness calculator, live International Space Station ground-track monitor, and shaded lunar phase calendar. Inspect visible planets, bright navigation stars, seasonal constellations, deep-sky Messier targets, and active meteor showers tailored to your observing location. Launch the interactive Star Map to pan across the celestial sphere, examine ecliptic coordinates, and compare planetary surface gravity and atmospheric compositions inside the Solar System Explorer.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">
+            <li><a href="/sky-tonight/">Sky Tonight Planner</a> — Civil, nautical, and astronomical twilight timetables, Bortle sky ratings, and tonight’s best visible targets.</li>
+            <li><a href="/star-map/">Interactive Star Map</a> — Real-time constellation lines, named stars, planets, and deep-sky objects plotted for your local horizon.</li>
+            <li><a href="/iss-live/">ISS Live Tracker</a> — Real-time orbital coordinates, altitude, velocity, and visibility tracking for the International Space Station.</li>
+            <li><a href="/moon-phase/">Live Moon Phase Calendar</a> — Illumination percentage, lunar age, libration details, and upcoming new and full moon dates.</li>
+            <li><a href="/solar-system-3d/">3D Solar System Model</a> — Interactive WebGL orbital model featuring all eight planets, major moons, rings, and physical readouts.</li>
+          </ul>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Indian (ISRO) &amp; International Space Exploration Archives</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Browse filterable mission dossiers covering India’s landmark ISRO programs—including Chandrayaan-1, Chandrayaan-2, Chandrayaan-3, Chandrayaan-4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR—alongside historic and active NASA, ESA, JAXA, and international deep-space voyages such as Apollo, Artemis, Voyager, Cassini-Huygens, Europa Clipper, Parker Solar Probe, Hubble, and the James Webb Space Telescope. Explore our 14-chapter Human Spaceflight Chronicle, Origin of the Universe timeline, Celestial Bodies field guide, and the illustrated Junior Space Club designed for young learners and classrooms.
+          </p>
+        </section>
+      
+        </main>
+        <footer class="pt-6 border-t border-white/10 text-xs text-slate-400 space-y-2">
+          <nav aria-label="Site information and legal" class="flex flex-wrap gap-4">
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms &amp; Conditions</a>
+          </nav>
+          <p>&copy; 2026 SpotCosmos. Astronomy, planetary science, and spaceflight atlas.</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

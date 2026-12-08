@@ -17,6 +17,8 @@
     <meta name="description" content="High-detail interactive 60fps planetarium sky dome with 1,750 twinkling stars, Milky Way dust lanes, 14 Messier deep-sky objects, live planets, and constellations." />
     <meta property="og:title" content="Interactive Night Sky Star Map — SpotCosmos" />
     <meta property="og:description" content="High-detail interactive 60fps planetarium sky dome with 1,750 twinkling stars, Milky Way dust lanes, 14 Messier deep-sky objects, live planets, and constellations." />
+    <link rel="canonical" href="https://spotcosmos.com/star-map/" />
+    <meta property="og:url" content="https://spotcosmos.com/star-map/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,9 +27,58 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"Interactive Star Map — Real-Time Celestial Sphere & Constellations","headline":"Interactive Star Map — Real-Time Celestial Sphere & Constellations","url":"https://spotcosmos.com/star-map/","description":"Explore the live night sky above your location with an interactive planetarium sky dome showing named stars, constellation stick figures, the Milky Way galactic band, ecliptic path, Moon, visible planets, and deep-sky objects.","isPartOf":{"@type":"WebSite","name":"SpotCosmos","url":"https://spotcosmos.com"}}
+    </script>
   </head>
   <body class="bg-[#06080F] text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
-    <div id="root" data-page-kind="star-map"></div>
+    <div id="root" data-page-kind="star-map">
+      <div class="min-h-screen bg-[#06080F] text-slate-100 px-6 py-10 max-w-5xl mx-auto">
+        <header class="pb-6 border-b border-white/10">
+          <a href="/" class="text-sm font-semibold uppercase tracking-[0.22em] text-white">SpotCosmos</a>
+          <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-4 text-xs text-slate-300">
+            <a href="/explore/">Explore Atlas</a>
+            <a href="/missions/">Space Missions</a>
+            <a href="/sky-tonight/">Sky Tonight</a>
+            <a href="/star-map/">Star Map</a>
+            <a href="/iss-live/">ISS Live</a>
+            <a href="/moon-phase/">Moon Phase</a>
+            <a href="/solar-system-3d/">3D Solar System</a>
+            <a href="/celestial-bodies/">Celestial Bodies</a>
+            <a href="/universe-origin/">Origin of the Universe</a>
+            <a href="/space-club/">Junior Space Club</a>
+            <a href="/timeline/">Human Spaceflight Timeline</a>
+          </nav>
+        </header>
+        <main class="py-8 space-y-6">
+          <h1 class="text-3xl font-bold text-white">Interactive Star Map — Real-Time Celestial Sphere &amp; Constellations</h1>
+          <p class="text-base text-slate-300 leading-relaxed">Explore the live night sky above your location with an interactive planetarium sky dome showing named stars, constellation stick figures, the Milky Way galactic band, ecliptic path, Moon, visible planets, and deep-sky objects.</p>
+          
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Live Celestial Navigation &amp; Star Catalog</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            The SpotCosmos Interactive Star Map calculates local sidereal time, right ascension, declination, altitude, and azimuth in real time so you can identify overhead stars and constellations from anywhere on Earth. Toggle constellation boundaries, deep-sky Messier nebulae, horizon cardinal directions, and time-lapse playback to preview how the sky rotates over the next 24 hours.
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <strong>Featured Constellations Mapped:</strong> Orion (Winter / Dec–Mar), Ursa Major (Circumpolar / Spring), Cassiopeia (Circumpolar / Autumn), Cygnus (Summer / Jul–Oct), Scorpius (Summer / Jun–Aug), Leo (Spring / Mar–Jun), Taurus (Winter / Nov–Feb), Gemini (Winter / Jan–Apr), Lyra (Summer / Jun–Oct), Aquila (Summer / Jul–Oct), Canis Major (Winter / Jan–Mar), Crux (Southern Circumpolar), and many more northern and southern hemisphere patterns.
+          </p>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            <strong>Prominent Catalog Stars:</strong> Betelgeuse (mag 0.5), Rigel (mag 0.1), Bellatrix (mag 1.6), Mintaka (mag 2.2), Alnilam (mag 1.7), Alnitak (mag 1.8), Saiph (mag 2.1), Meissa (mag 3.3), Dubhe (mag 1.8), Merak (mag 2.4), Phecda (mag 2.4), Megrez (mag 3.3). Pair the Star Map with our <a href="/sky-tonight/">Sky Tonight planner</a> and <a href="/iss-live/">ISS Live orbital monitor</a> for complete backyard observing sessions.
+          </p>
+        </section>
+      
+        </main>
+        <footer class="pt-6 border-t border-white/10 text-xs text-slate-400 space-y-2">
+          <nav aria-label="Site information and legal" class="flex flex-wrap gap-4">
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms &amp; Conditions</a>
+          </nav>
+          <p>&copy; 2026 SpotCosmos. Astronomy, planetary science, and spaceflight atlas.</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

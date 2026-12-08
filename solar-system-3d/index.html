@@ -17,6 +17,8 @@
     <meta name="description" content="High-resolution interactive 3D Solar System model with smooth orbital animation, Saturn’s rings, Galilean moons, asteroid belts, and live camera tracking." />
     <meta property="og:title" content="3D Interactive Solar System — SpotCosmos" />
     <meta property="og:description" content="High-resolution interactive 3D Solar System model with smooth orbital animation, Saturn’s rings, Galilean moons, asteroid belts, and live camera tracking." />
+    <link rel="canonical" href="https://spotcosmos.com/solar-system-3d/" />
+    <meta property="og:url" content="https://spotcosmos.com/solar-system-3d/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,9 +27,60 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"Interactive 3D Solar System Explorer — SpotCosmos","headline":"Interactive 3D Solar System Explorer — SpotCosmos","url":"https://spotcosmos.com/solar-system-3d/","description":"Orbit the Sun and all eight planets in a real-time interactive 3D WebGL space model. Zoom smoothly to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune to inspect moons, ring systems, orbital speeds, and planetary science readouts.","isPartOf":{"@type":"WebSite","name":"SpotCosmos","url":"https://spotcosmos.com"}}
+    </script>
   </head>
   <body class="bg-[#06080F] text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
-    <div id="root" data-page-kind="solar-system-3d"></div>
+    <div id="root" data-page-kind="solar-system-3d">
+      <div class="min-h-screen bg-[#06080F] text-slate-100 px-6 py-10 max-w-5xl mx-auto">
+        <header class="pb-6 border-b border-white/10">
+          <a href="/" class="text-sm font-semibold uppercase tracking-[0.22em] text-white">SpotCosmos</a>
+          <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-4 text-xs text-slate-300">
+            <a href="/explore/">Explore Atlas</a>
+            <a href="/missions/">Space Missions</a>
+            <a href="/sky-tonight/">Sky Tonight</a>
+            <a href="/star-map/">Star Map</a>
+            <a href="/iss-live/">ISS Live</a>
+            <a href="/moon-phase/">Moon Phase</a>
+            <a href="/solar-system-3d/">3D Solar System</a>
+            <a href="/celestial-bodies/">Celestial Bodies</a>
+            <a href="/universe-origin/">Origin of the Universe</a>
+            <a href="/space-club/">Junior Space Club</a>
+            <a href="/timeline/">Human Spaceflight Timeline</a>
+          </nav>
+        </header>
+        <main class="py-8 space-y-6">
+          <h1 class="text-3xl font-bold text-white">Interactive 3D Solar System Explorer — SpotCosmos</h1>
+          <p class="text-base text-slate-300 leading-relaxed">Orbit the Sun and all eight planets in a real-time interactive 3D WebGL space model. Zoom smoothly to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune to inspect moons, ring systems, orbital speeds, and planetary science readouts.</p>
+          
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Worlds Inside Our 3D Solar System Model</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Drag to rotate the orbital camera, scroll or pinch to zoom from the scorching inner rocky worlds out to the icy outer giants, adjust simulation playback speed, and select any world to lock onto its orbit and compare atmospheric composition, radius, gravity, and temperature readouts.
+          </p>
+          <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5"><li><strong>Mercury (Terrestrial Planet · 0.39 AU):</strong> Innermost rocky world with an oversized metallic core and permanent polar crater ice. Surface gravity is 3.7 m/s² with an orbital period of 88.0 days.</li>
+<li><strong>Venus (Terrestrial Planet · 0.72 AU):</strong> Earth-sized volcanic world locked under a crushing 92-bar carbon dioxide greenhouse. Surface gravity is 8.87 m/s² with an orbital period of 224.7 days.</li>
+<li><strong>Earth (Terrestrial Planet · 1 AU):</strong> Active plate-tectonic ocean world shielded by a dipolar liquid-iron magnetic field. Surface gravity is 9.81 m/s² with an orbital period of 365.25 days.</li>
+<li><strong>Mars (Terrestrial Planet · 1.52 AU):</strong> Cold desert world preserving ancient river deltas, polar water ice, and towering shield volcanoes. Surface gravity is 3.72 m/s² with an orbital period of 1.88 years.</li>
+<li><strong>Jupiter (Gas Giant · 5.2 AU):</strong> Largest Solar System planet with metallic hydrogen interior and a vast magnetosphere. Surface gravity is 24.79 m/s² with an orbital period of 11.86 years.</li>
+<li><strong>Saturn (Gas Giant · 9.58 AU):</strong> Low-density ringed giant orbited by ocean worlds Enceladus and haze-shrouded Titan. Surface gravity is 10.44 m/s² with an orbital period of 29.45 years.</li>
+<li><strong>Uranus (Ice Giant · 19.2 AU):</strong> Sideways-tilted (97.8°) ice giant with superionic water-ammonia mantle dynamics. Surface gravity is 8.69 m/s² with an orbital period of 84.02 years.</li>
+<li><strong>Neptune (Ice Giant · 30.05 AU):</strong> Outermost major planet driving supersonic 2,100 km/h atmospheric winds. Surface gravity is 11.15 m/s² with an orbital period of 164.8 years.</li></ul>
+        </section>
+      
+        </main>
+        <footer class="pt-6 border-t border-white/10 text-xs text-slate-400 space-y-2">
+          <nav aria-label="Site information and legal" class="flex flex-wrap gap-4">
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms &amp; Conditions</a>
+          </nav>
+          <p>&copy; 2026 SpotCosmos. Astronomy, planetary science, and spaceflight atlas.</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

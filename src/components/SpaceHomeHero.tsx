@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ArrowRight, Compass, Globe, Rocket, Telescope } from 'lucide-react';
 import { ROUTES } from '../lib/routes';
 import { createSeededRng } from '../utils/math';
 import { BrandLogo } from './BrandLogo';
@@ -270,83 +271,243 @@ function EarthNightHorizonCanvas() {
 
 export function SpaceHomeHero() {
   return (
-    <section
-      aria-labelledby="home-hero-space-title"
-      className="relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-between overflow-hidden"
-    >
-      {/* Subtle deep-indigo top vignette so live colliding galaxies shimmer softly behind */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#070A16]/72 via-[#080C1B]/50 to-[#050812]/84 pointer-events-none"
-      />
-
-      {/* Earth-at-Night Curved Orbital Horizon with Golden City Lights & Atmospheric Limb */}
-      <EarthNightHorizonCanvas />
-
-      {/* Subtle Concentric Orbital Telemetry Rings framing the center, echoing NewSpace documentary aesthetics */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1200 720"
-        fill="none"
-        className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-75"
-        preserveAspectRatio="xMidYMid slice"
+    <div className="relative flex flex-col">
+      <section
+        aria-labelledby="home-hero-space-title"
+        className="relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-between overflow-hidden"
       >
-        <circle cx="600" cy="365" r="245" stroke="rgba(110, 146, 204, 0.22)" strokeWidth="1" />
-        <circle cx="600" cy="365" r="295" stroke="rgba(110, 146, 204, 0.16)" strokeWidth="1" />
-        <circle cx="600" cy="365" r="440" stroke="rgba(110, 146, 204, 0.12)" strokeWidth="1" />
-        {/* Orbital node markers */}
-        <circle cx="535" cy="77" r="14" stroke="rgba(110, 146, 204, 0.28)" strokeWidth="1" />
-        <circle cx="535" cy="77" r="4.5" fill="rgba(110, 146, 204, 0.55)" />
-        <circle cx="852" cy="296" r="14" stroke="rgba(110, 146, 204, 0.28)" strokeWidth="1" />
-        <circle cx="852" cy="296" r="4" fill="rgba(110, 146, 204, 0.55)" />
-      </svg>
+        {/* Subtle deep-indigo top vignette so live colliding galaxies shimmer softly behind */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#070A16]/72 via-[#080C1B]/50 to-[#050812]/84 pointer-events-none"
+        />
 
-      {/* Top spacer to vertically balance the centerpiece */}
-      <div aria-hidden="true" className="h-8 sm:h-12" />
+        {/* Earth-at-Night Curved Orbital Horizon with Golden City Lights & Atmospheric Limb */}
+        <EarthNightHorizonCanvas />
 
-      {/* Centered Geometric Display Title, Documentary Subtitle & Architectural Steel-Blue CTA */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-12 text-center flex flex-col items-center">
-        <h1
-          id="home-hero-space-title"
-          className="font-display text-3xl sm:text-5xl md:text-[56px] font-light uppercase tracking-[0.34em] text-white pl-[0.34em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+        {/* Subtle Concentric Orbital Telemetry Rings framing the center, echoing NewSpace documentary aesthetics */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 720"
+          fill="none"
+          className="absolute inset-0 w-full h-full pointer-events-none select-none opacity-75"
+          preserveAspectRatio="xMidYMid slice"
         >
-          SPOTCOSMOS
-        </h1>
+          <circle cx="600" cy="365" r="245" stroke="rgba(110, 146, 204, 0.22)" strokeWidth="1" />
+          <circle cx="600" cy="365" r="295" stroke="rgba(110, 146, 204, 0.16)" strokeWidth="1" />
+          <circle cx="600" cy="365" r="440" stroke="rgba(110, 146, 204, 0.12)" strokeWidth="1" />
+          {/* Orbital node markers */}
+          <circle cx="535" cy="77" r="14" stroke="rgba(110, 146, 204, 0.28)" strokeWidth="1" />
+          <circle cx="535" cy="77" r="4.5" fill="rgba(110, 146, 204, 0.55)" />
+          <circle cx="852" cy="296" r="14" stroke="rgba(110, 146, 204, 0.28)" strokeWidth="1" />
+          <circle cx="852" cy="296" r="4" fill="rgba(110, 146, 204, 0.55)" />
+        </svg>
 
-        <p className="mt-5 font-display text-[10.5px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.24em] text-white/90 max-w-2xl leading-relaxed">
-          An Interactive Astronomy, Planetary Atlas &amp; Spaceflight Experience
-        </p>
+        {/* Top spacer to vertically balance the centerpiece */}
+        <div aria-hidden="true" className="h-8 sm:h-12" />
 
-        <p className="max-w-lg mx-auto mt-4 text-xs sm:text-sm text-slate-300/85 leading-relaxed font-light">
-          Explore real-time interactive star maps, live ISS orbital telemetry, planetary gravity
-          simulations, and verified deep-space mission archives.
-        </p>
-
-        <div className="mt-10 flex flex-col items-center gap-4">
-          <a
-            href={ROUTES.explore}
-            className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-[2px] bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/55 text-white font-display text-xs font-semibold uppercase tracking-[0.2em] shadow-[0_12px_36px_rgba(5,10,24,0.65)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
+        {/* Centered Geometric Display Title, Documentary Subtitle & Architectural Steel-Blue CTA */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 py-12 text-center flex flex-col items-center">
+          <h1
+            id="home-hero-space-title"
+            className="font-display text-3xl sm:text-5xl md:text-[56px] font-light uppercase tracking-[0.34em] text-white pl-[0.34em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
           >
-            <span>Explore The Atlas</span>
-            <span
-              aria-hidden="true"
-              className="text-[10px] leading-none text-sky-200 group-hover:translate-x-0.5 transition-transform"
+            SPOTCOSMOS
+          </h1>
+
+          <p className="mt-5 font-display text-[10.5px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.24em] text-white/90 max-w-2xl leading-relaxed">
+            An Interactive Astronomy, Planetary Atlas &amp; Spaceflight Experience
+          </p>
+
+          <p className="max-w-lg mx-auto mt-4 text-xs sm:text-sm text-slate-300/85 leading-relaxed font-light">
+            Explore real-time interactive star maps, live ISS orbital telemetry, planetary gravity
+            simulations, and verified deep-space mission archives.
+          </p>
+
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <a
+              href={ROUTES.explore}
+              className="group inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-[2px] bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/55 text-white font-display text-xs font-semibold uppercase tracking-[0.2em] shadow-[0_12px_36px_rgba(5,10,24,0.65)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
             >
-              ▸
-            </span>
-          </a>
+              <span>Explore The Atlas</span>
+              <span
+                aria-hidden="true"
+                className="text-[10px] leading-none text-sky-200 group-hover:translate-x-0.5 transition-transform"
+              >
+                ▸
+              </span>
+            </a>
 
-          <a
-            href={ROUTES.skyTonight}
-            className="inline-flex items-center gap-1.5 font-display text-[11px] font-medium tracking-[0.14em] text-white/85 hover:text-white transition-colors"
-          >
-            <span>View Sky Tonight</span>
-            <span aria-hidden="true" className="text-[9px] text-[#7AA2E3]">
-              ▸
-            </span>
-          </a>
+            <a
+              href={ROUTES.skyTonight}
+              className="inline-flex items-center gap-1.5 font-display text-[11px] font-medium tracking-[0.14em] text-white/85 hover:text-white transition-colors"
+            >
+              <span>View Sky Tonight</span>
+              <span aria-hidden="true" className="text-[9px] text-[#7AA2E3]">
+                ▸
+              </span>
+            </a>
+          </div>
         </div>
-      </div>
+
+        {/* Bottom spacer above editorial overview */}
+        <div aria-hidden="true" className="h-8 sm:h-12" />
+      </section>
+
+      {/* Below-the-Fold Editorial Overview (Crisp White Card System) */}
+      <section
+        aria-labelledby="home-atlas-overview-heading"
+        className="relative z-10 border-t border-white/[0.1] bg-[#060913]/92 py-14 sm:py-20"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Glowing 4-Column Feature Strip */}
+          <div className="cosmic-card-glow overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+              <a
+                href={ROUTES.skyTonight}
+                className="group p-6 text-center flex flex-col items-center hover:bg-slate-50/80 transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full cosmic-icon-gradient flex items-center justify-center shadow-sm mb-3.5">
+                  <Telescope className="w-5 h-5 text-white" />
+                </span>
+                <h2 className="font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
+                  Sky Tonight &amp; Star Map
+                </h2>
+                <p className="mt-2 text-xs text-[#4B556B] leading-relaxed">
+                  Check local darkness windows, visible planets, constellations, and active meteor
+                  showers with a 24-hour twilight planner.
+                </p>
+              </a>
+
+              <a
+                href={ROUTES.missions}
+                className="group p-6 text-center flex flex-col items-center hover:bg-slate-50/80 transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full cosmic-icon-gradient flex items-center justify-center shadow-sm mb-3.5">
+                  <Rocket className="w-5 h-5 text-white" />
+                </span>
+                <h2 className="font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
+                  ISRO &amp; Global Missions
+                </h2>
+                <p className="mt-2 text-xs text-[#4B556B] leading-relaxed">
+                  Track Chandrayaan, Gaganyaan, Aditya-L1, Artemis, Voyager, and James Webb in a
+                  searchable spacecraft catalog.
+                </p>
+              </a>
+
+              <a
+                href={ROUTES.solarSystem3D}
+                className="group p-6 text-center flex flex-col items-center hover:bg-slate-50/80 transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full cosmic-icon-gradient flex items-center justify-center shadow-sm mb-3.5">
+                  <Globe className="w-5 h-5 text-white" />
+                </span>
+                <h2 className="font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
+                  3D Solar System Model
+                </h2>
+                <p className="mt-2 text-xs text-[#4B556B] leading-relaxed">
+                  Orbit all eight planets in interactive WebGL 3D, compare surface gravity and
+                  atmospheres, and inspect moons and rings.
+                </p>
+              </a>
+
+              <a
+                href={ROUTES.universeOrigin}
+                className="group p-6 text-center flex flex-col items-center hover:bg-slate-50/80 transition-colors"
+              >
+                <span className="w-12 h-12 rounded-full cosmic-icon-gradient flex items-center justify-center shadow-sm mb-3.5">
+                  <Compass className="w-5 h-5 text-white" />
+                </span>
+                <h2 className="font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
+                  Cosmology &amp; Field Guides
+                </h2>
+                <p className="mt-2 text-xs text-[#4B556B] leading-relaxed">
+                  Explore the origin of the universe, black holes, exoplanets, deep-space
+                  observatories, and human spaceflight milestones.
+                </p>
+              </a>
+            </div>
+          </div>
+
+          {/* Section Heading */}
+          <div className="text-center max-w-2xl mx-auto">
+            <h2
+              id="home-atlas-overview-heading"
+              className="font-display text-2xl sm:text-3xl font-bold text-white"
+            >
+              Your Complete Astronomy &amp; Spaceflight Atlas
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              SpotCosmos brings together live stargazing tools, interactive planetary simulations,
+              and verified aerospace archives in one fast, browser-native guide for students,
+              educators, and night-sky observers.
+            </p>
+          </div>
+
+          {/* Two Editorial Split White Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article className="cosmic-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-3.5">
+                <span className="cosmic-tag-rose">Live Observatory Suite</span>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#141A3B]">
+                  Real-Time Night Sky &amp; Orbital Tracking
+                  <span aria-hidden="true" className="text-[#D91B8C] ml-1">
+                    ▸
+                  </span>
+                </h3>
+                <p className="text-sm text-[#4B556B] leading-relaxed">
+                  Plan every observing session with our local Sky Tonight darkness calculator,
+                  real-time International Space Station ground-track monitor, and shaded lunar phase
+                  calendar. Inspect bright stars, seasonal constellations, and planetary elongations
+                  for your city—or launch the interactive Star Map to pan across the celestial sphere
+                  with zero downloads or accounts.
+                </p>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-[#4B556B] list-disc pl-5">
+                  <li>Local civil, nautical, and astronomical twilight schedules with Bortle ratings</li>
+                  <li>Live ISS orbital position, altitude, velocity, and upcoming visibility windows</li>
+                  <li>Interactive planetary weight calculator and side-by-side Solar System comparator</li>
+                </ul>
+              </div>
+              <div className="pt-4 border-t border-slate-200">
+                <a href={ROUTES.skyTonight} className="cosmic-cta-magenta">
+                  <span>Open Live Sky Tonight</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </div>
+            </article>
+
+            <article className="cosmic-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-3.5">
+                <span className="cosmic-tag-rose">Verified Space Archives</span>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#141A3B]">
+                  Indian (ISRO) &amp; International Space Exploration
+                  <span aria-hidden="true" className="text-[#D91B8C] ml-1">
+                    ▸
+                  </span>
+                </h3>
+                <p className="text-sm text-[#4B556B] leading-relaxed">
+                  Dive into detailed mission dossiers covering India’s ISRO milestones—including
+                  Chandrayaan-1 through Chandrayaan-4, Mangalyaan, Aditya-L1, and Gaganyaan—alongside
+                  flagship NASA, ESA, and JAXA voyages such as Apollo, Artemis, Voyager, Cassini,
+                  Europa Clipper, Hubble, and the James Webb Space Telescope. Younger explorers can
+                  also discover comics and quizzes in our Junior Space Club.
+                </p>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-[#4B556B] list-disc pl-5">
+                  <li>Filterable mission catalog by space agency, destination, and active flight status</li>
+                  <li>14-chapter Human Spaceflight Chronicle from Vostok 1 to Lunar Gateway</li>
+                  <li>Illustrated celestial body field guide and daily Space Science Fact dispatches</li>
+                </ul>
+              </div>
+              <div className="pt-4 border-t border-slate-200">
+                <a href={ROUTES.missions} className="cosmic-cta-magenta">
+                  <span>Browse Space Missions</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       {/* Bottom Full-Width Architectural Bar with Hairline-Divided Info Tabs */}
       <div className="relative z-10 w-full border-t border-white/[0.11] bg-[#070A12]/90 backdrop-blur-md">
@@ -394,6 +555,6 @@ export function SpaceHomeHero() {
           </span>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

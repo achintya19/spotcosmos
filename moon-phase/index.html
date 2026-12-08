@@ -17,6 +17,8 @@
     <meta name="description" content="Live high-resolution shaded lunar phase disc with real-time illumination percentage, lunar age, Earth-Moon distance, next Full and New Moon dates, and an interactive cycle scrubber." />
     <meta property="og:title" content="Moon Phase Live &amp; Lunar Cycle Calendar — SpotCosmos" />
     <meta property="og:description" content="Live high-resolution shaded lunar phase disc with real-time illumination percentage, lunar age, Earth-Moon distance, next Full and New Moon dates, and an interactive cycle scrubber." />
+    <link rel="canonical" href="https://spotcosmos.com/moon-phase/" />
+    <meta property="og:url" content="https://spotcosmos.com/moon-phase/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,9 +27,56 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebPage","name":"Live Moon Phase & Lunar Illumination Calendar — SpotCosmos","headline":"Live Moon Phase & Lunar Illumination Calendar — SpotCosmos","url":"https://spotcosmos.com/moon-phase/","description":"Inspect tonight’s exact lunar phase, sunlit illumination percentage, lunar cycle age in days, Earth-Moon orbital distance, and upcoming New Moon, First Quarter, Full Moon, and Last Quarter dates.","isPartOf":{"@type":"WebSite","name":"SpotCosmos","url":"https://spotcosmos.com"}}
+    </script>
   </head>
   <body class="bg-[#06080F] text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
-    <div id="root" data-page-kind="moon-phase"></div>
+    <div id="root" data-page-kind="moon-phase">
+      <div class="min-h-screen bg-[#06080F] text-slate-100 px-6 py-10 max-w-5xl mx-auto">
+        <header class="pb-6 border-b border-white/10">
+          <a href="/" class="text-sm font-semibold uppercase tracking-[0.22em] text-white">SpotCosmos</a>
+          <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-4 text-xs text-slate-300">
+            <a href="/explore/">Explore Atlas</a>
+            <a href="/missions/">Space Missions</a>
+            <a href="/sky-tonight/">Sky Tonight</a>
+            <a href="/star-map/">Star Map</a>
+            <a href="/iss-live/">ISS Live</a>
+            <a href="/moon-phase/">Moon Phase</a>
+            <a href="/solar-system-3d/">3D Solar System</a>
+            <a href="/celestial-bodies/">Celestial Bodies</a>
+            <a href="/universe-origin/">Origin of the Universe</a>
+            <a href="/space-club/">Junior Space Club</a>
+            <a href="/timeline/">Human Spaceflight Timeline</a>
+          </nav>
+        </header>
+        <main class="py-8 space-y-6">
+          <h1 class="text-3xl font-bold text-white">Live Moon Phase &amp; Lunar Illumination Calendar — SpotCosmos</h1>
+          <p class="text-base text-slate-300 leading-relaxed">Inspect tonight’s exact lunar phase, sunlit illumination percentage, lunar cycle age in days, Earth-Moon orbital distance, and upcoming New Moon, First Quarter, Full Moon, and Last Quarter dates.</p>
+          
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Understanding the 29.53-Day Synodic Lunar Cycle</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            As the Moon orbits Earth every 29.53 days from one New Moon to the next, the changing geometry between the Sun, Earth, and Moon reveals eight classic phases: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous, Full Moon, Waning Gibbous, Last Quarter, and Waning Crescent. SpotCosmos renders a physically shaded lunar disc synchronized to the current UTC time so skywatchers, educators, and astrophotographers can plan lunar crater observations, eclipses, and dark-sky imaging sessions accurately.
+          </p>
+          <h2 class="text-xl font-semibold text-white">Best Phases for Telescopes &amp; Deep-Sky Stargazing</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            For viewing lunar craters such as Tycho, Copernicus, and Clavius alongside mountain ridges and mare basins through binoculars or a backyard telescope, Waxing Crescent, First Quarter, and Last Quarter phases offer the sharpest topographic contrast along the day-night terminator line where low-angle sunlight casts long shadows. Conversely, deep-sky observers hunting faint galaxies, emission nebulae, and meteor showers prefer the dark week surrounding New Moon when natural skyglow is minimal. Explore past and upcoming lunar landings—including Chandrayaan-3, Apollo, and Artemis—in our <a href="/missions/">Space Missions catalog</a> and <a href="/sky-tonight/">Sky Tonight planner</a>.
+          </p>
+        </section>
+      
+        </main>
+        <footer class="pt-6 border-t border-white/10 text-xs text-slate-400 space-y-2">
+          <nav aria-label="Site information and legal" class="flex flex-wrap gap-4">
+            <a href="/about/">About Us</a>
+            <a href="/contact/">Contact</a>
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms &amp; Conditions</a>
+          </nav>
+          <p>&copy; 2026 SpotCosmos. Astronomy, planetary science, and spaceflight atlas.</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
