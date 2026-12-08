@@ -87,10 +87,10 @@ export function ObservatoryQuickRail({
 
   return (
     <>
-      {/* Desktop: Slim Floating Vertical Left Rail */}
+      {/* Desktop: Slim Floating Vertical Left Rail inside reserved 96px left gutter */}
       <aside
         aria-label="Live Sky & Interactive Space Lab quick rail"
-        className="hidden md:block fixed left-2.5 lg:left-3 top-1/2 -translate-y-1/2 z-30 w-[68px] lg:w-[72px]"
+        className="hidden md:block fixed left-2.5 lg:left-3 top-1/2 -translate-y-1/2 z-30 w-[68px] lg:w-[72px] max-h-[calc(100vh-5.5rem)]"
       >
         <nav
           aria-label="Live observatory pages and space tools"
@@ -243,10 +243,10 @@ export function ObservatoryQuickRail({
         </nav>
       </aside>
 
-      {/* Mobile (< md): Ergonomic Bottom Observatory Bar (Unlocks 100% Content Width) */}
+      {/* Mobile (< md): Clean In-Flow Observatory Sub-Bar below header (Zero Overlap) */}
       <nav
         aria-label="Mobile live observatory quick bar"
-        className="md:hidden fixed bottom-2 inset-x-2 z-30 rounded-2xl border border-white/15 bg-[#080C17]/96 backdrop-blur-md shadow-2xl px-1.5 py-1"
+        className="md:hidden border-b border-white/10 bg-[#080C17]/95 px-2.5 py-2"
       >
         <div className="grid grid-cols-5 gap-1">
           {OBSERVATORY_PAGE_LINKS.map((item) => {

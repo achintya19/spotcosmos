@@ -99,6 +99,9 @@ function buildHtml({ relDir, title, description, rootAttrs }) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070D" />
+    <style id="sc-boot">html,body{margin:0;padding:0;background-color:#05070D;color:#f1f5f9;color-scheme:dark}html.sc-js #root>[data-seo-shell]{display:none!important}</style>
+    <script>document.documentElement.classList.add('sc-js');</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>${safeTitle}</title>
     <meta name="description" content="${safeDesc}" />

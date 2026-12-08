@@ -46,7 +46,7 @@ function wrapSemanticPage(opts: {
   bodyHtml: string;
 }): string {
   return `
-      <div class="min-h-screen bg-[#06080F] text-slate-100 px-4 sm:px-6 py-8 sm:py-10 max-w-5xl mx-auto break-words">
+      <div data-seo-shell="" class="min-h-screen bg-[#06080F] text-slate-100 px-4 sm:px-6 py-8 sm:py-10 max-w-5xl mx-auto break-words">
         <header class="pb-6 border-b border-white/10">
           <a href="/" class="inline-block py-1 text-sm font-semibold uppercase tracking-[0.2em] text-white">SpotCosmos</a>
           <nav aria-label="Primary navigation" class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300">
@@ -59,6 +59,7 @@ function wrapSemanticPage(opts: {
             <a href="/space-weather/" class="py-1">Space Weather &amp; Aurora</a>
             <a href="/solar-system-3d/" class="py-1">3D Solar System</a>
             <a href="/celestial-bodies/" class="py-1">Celestial Bodies</a>
+            <a href="/space-myths/" class="py-1">Space Myth Buster</a>
             <a href="/universe-origin/" class="py-1">Origin of the Universe</a>
             <a href="/space-club/" class="py-1">Junior Space Club</a>
             <a href="/timeline/" class="py-1">Human Spaceflight Timeline</a>

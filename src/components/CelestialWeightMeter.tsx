@@ -103,17 +103,22 @@ function gravityMeterPercent(gFactor: number): number {
   return Math.min(92, Math.max(6, (gFactor / 2.65) * 90));
 }
 
-export function CelestialWeightMeter() {
+interface CelestialWeightMeterProps {
+  variant?: 'floating' | 'inline';
+}
+
+export function CelestialWeightMeter({ variant = 'floating' }: CelestialWeightMeterProps) {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [unit, setUnit] = useState<WeightUnit>('kg');
   const [weightInput, setWeightInput] = useState<string>('70');
   const [selectedBodyId, setSelectedBodyId] = useState<string | null>(null);
   const containerRef = useRef<HTMLElement | null>(null);
+  const isInline = variant === 'inline';
 
   const closeMeter = useCallback(() => setIsExpanded(false), []);
 
   useDismissibleLayer({
-    enabled: isExpanded,
+    enabled: isExpanded && !isInline,
     onDismiss: closeMeter,
     containerRef,
   });
@@ -137,52 +142,77 @@ export function CelestialWeightMeter() {
   return (
     <aside
       ref={containerRef}
-      id="cosmic-weight-meter"
+      id={isInline ? 'cosmic-weight-meter-mobile' : 'cosmic-weight-meter'}
       aria-label="Cosmic weight meter"
       className={`pointer-events-auto border border-white/15 bg-[#080C17]/94 backdrop-blur-md shadow-2xl transition-all duration-200 ${
-        isExpanded
-          ? 'w-[315px] sm:w-[350px] max-w-[calc(100vw-1.25rem)] rounded-xl overflow-hidden'
-          : 'w-[54px] sm:w-[68px] md:w-[72px] rounded-2xl overflow-visible card-interactive hover:border-emerald-400/50'
+        isInline
+          ? 'w-full rounded-xl overflow-hidden'
+          : isExpanded
+            ? 'w-[315px] sm:w-[350px] max-w-[calc(100vw-1.25rem)] rounded-xl overflow-hidden'
+            : 'w-[54px] sm:w-[68px] md:w-[72px] rounded-2xl overflow-visible card-interactive hover:border-emerald-400/50'
       }`}
     >
       {!isExpanded ? (
-        /* Compact Minimized Right-Side Tab */
-        <button
-          type="button"
-          onClick={() => setIsExpanded(true)}
-          aria-expanded={false}
-          aria-label="Expand Cosmic Weight Meter"
-          title="Cosmic Weight Meter"
-          className="group relative w-full py-2 sm:py-2.5 px-1 sm:px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-center hover:bg-white/[0.06] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-        >
-          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-emerald-400/30 bg-emerald-500/12 flex items-center justify-center shrink-0 group-hover:border-emerald-400/60 transition-colors">
-            <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
-          </span>
-
-          <span className="text-[9px] sm:text-[9.5px] font-semibold leading-tight text-slate-200 group-hover:text-white tracking-tight">
-            Weight
-          </span>
-
-          {selectedBody && selectedWeight !== null && (
-            <span className="hidden sm:block text-[9px] font-mono tabular-nums text-emerald-300 leading-none truncate max-w-full">
-              {formatWeight(selectedWeight)}
-              {unit}
-            </span>
-          )}
-
-          {/* Left-Side Hover Tooltip */}
-          <span
-            role="tooltip"
-            className="pointer-events-none hidden md:block absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all shadow-xl"
+        isInline ? (
+          <button
+            type="button"
+            onClick={() => setIsExpanded(true)}
+            aria-expanded={false}
+            aria-label="Open Cosmic Weight Meter"
+            className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-white/[0.06] transition-colors cursor-pointer"
           >
-            <span className="block text-xs font-semibold text-white">Cosmic Weight Meter</span>
-            <span className="block text-[10px] font-mono tabular-nums text-emerald-300 mt-0.5">
-              {selectedBody && selectedWeight !== null
-                ? `${selectedBody.name}: ${formatWeight(selectedWeight)} ${unit}`
-                : `Earth: ${formatWeight(parsedWeight)} ${unit} · Click to open`}
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="w-9 h-9 rounded-lg border border-emerald-400/35 bg-emerald-500/15 flex items-center justify-center shrink-0">
+                <Scale className="w-4 h-4 text-emerald-400" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-white">Cosmic Weight Meter</span>
+                <span className="block text-xs text-slate-400 truncate">
+                  Calculate your weight across 8 planets, the Moon &amp; Sun
+                </span>
+              </span>
             </span>
-          </span>
-        </button>
+            <span className="text-xs font-semibold text-emerald-300 shrink-0">Open</span>
+          </button>
+        ) : (
+          /* Compact Minimized Right-Side Tab */
+          <button
+            type="button"
+            onClick={() => setIsExpanded(true)}
+            aria-expanded={false}
+            aria-label="Expand Cosmic Weight Meter"
+            title="Cosmic Weight Meter"
+            className="group relative w-full py-2 sm:py-2.5 px-1 sm:px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-center hover:bg-white/[0.06] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl border border-emerald-400/30 bg-emerald-500/12 flex items-center justify-center shrink-0 group-hover:border-emerald-400/60 transition-colors">
+              <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
+            </span>
+
+            <span className="text-[9px] sm:text-[9.5px] font-semibold leading-tight text-slate-200 group-hover:text-white tracking-tight">
+              Weight
+            </span>
+
+            {selectedBody && selectedWeight !== null && (
+              <span className="hidden sm:block text-[9px] font-mono tabular-nums text-emerald-300 leading-none truncate max-w-full">
+                {formatWeight(selectedWeight)}
+                {unit}
+              </span>
+            )}
+
+            {/* Left-Side Hover Tooltip */}
+            <span
+              role="tooltip"
+              className="pointer-events-none hidden md:block absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all shadow-xl"
+            >
+              <span className="block text-xs font-semibold text-white">Cosmic Weight Meter</span>
+              <span className="block text-[10px] font-mono tabular-nums text-emerald-300 mt-0.5">
+                {selectedBody && selectedWeight !== null
+                  ? `${selectedBody.name}: ${formatWeight(selectedWeight)} ${unit}`
+                  : `Earth: ${formatWeight(parsedWeight)} ${unit} · Click to open`}
+              </span>
+            </span>
+          </button>
+        )
       ) : (
         /* Expanded Floating Weight Meter Drawer */
         <div className="p-3.5 max-h-[62vh] sm:max-h-[72vh] overflow-y-auto">

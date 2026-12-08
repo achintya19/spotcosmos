@@ -107,12 +107,17 @@ function formatTimecode(seconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function SpaceVideoTheater() {
+interface SpaceVideoTheaterProps {
+  variant?: 'floating' | 'inline';
+}
+
+export function SpaceVideoTheater({ variant = 'floating' }: SpaceVideoTheaterProps) {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [activeReelId, setActiveReelId] = useState<string>(CINEMA_REELS[0].id);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
+  const isInline = variant === 'inline';
 
   const containerRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -128,7 +133,7 @@ export function SpaceVideoTheater() {
   const isFullscreenActive = useCallback(() => Boolean(document.fullscreenElement), []);
 
   useDismissibleLayer({
-    enabled: isExpanded,
+    enabled: isExpanded && !isInline,
     onDismiss: closeTheater,
     containerRef,
     ignoreWhen: isFullscreenActive,
@@ -344,51 +349,83 @@ export function SpaceVideoTheater() {
   return (
     <aside
       ref={containerRef}
-      id="space-cinema"
-      aria-label="Space Cinema corner player"
+      id={isInline ? 'space-cinema-mobile' : 'space-cinema'}
+      aria-label="Space Cinema player"
       className={`pointer-events-auto border border-white/15 bg-[#080C17]/94 backdrop-blur-md shadow-2xl transition-all duration-200 ${
-        isExpanded
-          ? 'w-[330px] sm:w-[385px] max-w-[calc(100vw-1.25rem)] max-h-[72vh] overflow-y-auto rounded-xl'
-          : 'w-[54px] sm:w-[68px] md:w-[72px] rounded-2xl overflow-visible card-interactive hover:border-emerald-400/50'
+        isInline
+          ? 'w-full rounded-xl overflow-hidden'
+          : isExpanded
+            ? 'w-[330px] sm:w-[385px] max-w-[calc(100vw-1.25rem)] max-h-[72vh] overflow-y-auto rounded-xl'
+            : 'w-[54px] sm:w-[68px] md:w-[72px] rounded-2xl overflow-visible card-interactive hover:border-emerald-400/50'
       }`}
     >
       {!isExpanded ? (
-        /* Compact Minimized Right-Side Cinema Tile */
-        <button
-          type="button"
-          onClick={() => setIsExpanded(true)}
-          aria-expanded={false}
-          aria-label="Expand Space Cinema player"
-          title="Space Cinema"
-          className="group relative w-full py-2 sm:py-2.5 px-1 sm:px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 sm:gap-1.5 text-center hover:bg-white/[0.06] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-        >
-          {/* Tiny Live Motion Canvas Preview */}
-          <span className="relative w-10 h-7 sm:w-12 sm:h-8 rounded-lg overflow-hidden border border-white/20 group-hover:border-emerald-400/60 bg-black block shrink-0 transition-colors">
-            <canvas
-              ref={canvasRef}
-              className="w-full h-full block"
-              aria-hidden="true"
-            />
-            <span className="absolute inset-0 bg-black/25 flex items-center justify-center">
-              <Film className="w-3 h-3 text-white/90 drop-shadow" />
-            </span>
-          </span>
-
-          <span className="text-[9px] sm:text-[9.5px] font-semibold leading-tight text-slate-200 group-hover:text-white tracking-tight">
-            Cinema
-          </span>
-
-          {/* Left-Side Hover Tooltip */}
-          <span
-            role="tooltip"
-            className="pointer-events-none hidden md:block absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all shadow-xl"
+        isInline ? (
+          <button
+            type="button"
+            onClick={() => setIsExpanded(true)}
+            aria-expanded={false}
+            aria-label="Open Space Cinema player"
+            className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-white/[0.06] transition-colors cursor-pointer"
           >
-            <span className="block text-xs font-semibold text-white">Space Cinema</span>
-            <span className="block text-[10px] font-mono text-slate-300 mt-0.5">
-              0{activeIndex + 1}/0{CINEMA_REELS.length} · {activeReel.title}
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="relative w-11 h-8 rounded-lg overflow-hidden border border-white/20 bg-black block shrink-0">
+                <canvas
+                  ref={canvasRef}
+                  className="w-full h-full block"
+                  aria-hidden="true"
+                />
+                <span className="absolute inset-0 bg-black/25 flex items-center justify-center">
+                  <Film className="w-3.5 h-3.5 text-white/90" />
+                </span>
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-white">Space Cinema</span>
+                <span className="block text-xs text-slate-400 truncate">
+                  Watch {CINEMA_REELS.length} curated cosmic 4K motion reels
+                </span>
+              </span>
             </span>
-          </span>
-        </button>
+            <span className="text-xs font-semibold text-emerald-300 shrink-0">Watch</span>
+          </button>
+        ) : (
+          /* Compact Minimized Right-Side Cinema Tile */
+          <button
+            type="button"
+            onClick={() => setIsExpanded(true)}
+            aria-expanded={false}
+            aria-label="Expand Space Cinema player"
+            title="Space Cinema"
+            className="group relative w-full py-2 sm:py-2.5 px-1 sm:px-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 sm:gap-1.5 text-center hover:bg-white/[0.06] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            {/* Tiny Live Motion Canvas Preview */}
+            <span className="relative w-10 h-7 sm:w-12 sm:h-8 rounded-lg overflow-hidden border border-white/20 group-hover:border-emerald-400/60 bg-black block shrink-0 transition-colors">
+              <canvas
+                ref={canvasRef}
+                className="w-full h-full block"
+                aria-hidden="true"
+              />
+              <span className="absolute inset-0 bg-black/25 flex items-center justify-center">
+                <Film className="w-3 h-3 text-white/90 drop-shadow" />
+              </span>
+            </span>
+
+            <span className="text-[9px] sm:text-[9.5px] font-semibold leading-tight text-slate-200 group-hover:text-white tracking-tight">
+              Cinema
+            </span>
+
+            {/* Left-Side Hover Tooltip */}
+            <span
+              role="tooltip"
+              className="pointer-events-none hidden md:block absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all shadow-xl"
+            >
+              <span className="block text-xs font-semibold text-white">Space Cinema</span>
+              <span className="block text-[10px] font-mono text-slate-300 mt-0.5">
+                0{activeIndex + 1}/0{CINEMA_REELS.length} · {activeReel.title}
+              </span>
+            </span>
+          </button>
+        )
       ) : (
         /* Expanded Corner Cinema Theater Panel */
         <div className="flex flex-col">

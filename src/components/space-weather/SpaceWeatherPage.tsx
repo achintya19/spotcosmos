@@ -489,62 +489,6 @@ export function SpaceWeatherPage({ mode = 'all' }: SpaceWeatherPageProps) {
           </>
         ) : null}
       </div>
-
-      {/* Mobile Sticky Bottom Bar (< 768px, >= 48px touch targets) */}
-      <nav
-        aria-label="Space Weather mobile navigation"
-        className="md:hidden fixed bottom-2 inset-x-2 z-40 rounded-2xl border border-cyan-300/35 bg-[#100F3B]/96 backdrop-blur-md shadow-2xl px-1.5 py-1.5"
-      >
-        {mode === 'all' ? (
-          <div className="grid grid-cols-3 gap-1.5">
-            {MOBILE_ALL_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  aria-current={active ? 'page' : undefined}
-                  className={`min-h-[48px] px-2 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 cursor-pointer ${
-                    active
-                      ? 'bg-[#D91A8C] text-white font-bold shadow-sm'
-                      : 'text-indigo-200 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="text-[11px] leading-tight truncate">{tab.shortLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-1.5">
-            {PAGE_LINKS.filter((l) => l.id !== 'all').map((link) => {
-              const Icon = link.icon;
-              const active = mode === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`min-h-[48px] px-2 py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
-                    active
-                      ? 'bg-[#D91A8C] text-white font-bold shadow-sm'
-                      : 'text-indigo-200 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="text-[11px] leading-tight truncate">{link.shortLabel}</span>
-                </a>
-              );
-            })}
-          </div>
-        )}
-      </nav>
     </div>
   );
 }

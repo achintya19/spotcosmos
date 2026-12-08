@@ -27,7 +27,7 @@ const FOOTER_LEGAL_LINKS: { label: string; href: string }[] = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.12] bg-[#070A12]/96 py-8 pb-24 md:pb-10">
+    <footer className="border-t border-white/[0.12] bg-[#070A12]/96 py-8 sm:py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
           <a

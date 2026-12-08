@@ -222,6 +222,14 @@ export default function App() {
     route.kind === 'aurora-map' ||
     route.kind === 'space-myths';
   const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
+  const showFloatingRightDock = !isStandaloneViewport && !isDedicatedDashboard;
+  const desktopGutterClass = showFloatingLeftRail
+    ? 'md:pl-[96px] md:pr-[96px] 2xl:px-0'
+    : showFloatingRightDock
+      ? 'md:pr-[96px] 2xl:pr-0'
+      : '';
+  const mainSurfaceClass =
+    route.kind === 'iss-live' || route.kind === 'moon-phase' ? 'bg-[#141347]' : '';
 
   // Defer ambient 3D WebGL galaxy backdrop on desktop non-standalone pages until after first paint
   // (skipped on homepage which has its own lightweight 2D orbital horizon, and on mobile/reduced-motion)
@@ -389,48 +397,56 @@ export default function App() {
           hasUnseenFact={hasUnseenFact}
         />
 
-        <main
-          className={`flex-1 ${
-            showFloatingLeftRail
-              ? 'md:pl-[88px] md:pr-[88px] xl:px-0 pb-20 md:pb-0'
-              : !isStandaloneViewport && !isDedicatedDashboard
-                ? 'md:pr-[88px] xl:pr-0'
-                : ''
-          }`}
-        >
+        {/* Observatory Navigation: In-flow sub-bar on mobile (<md) so it never overlaps text; fixed left rail inside reserved gutter on desktop (md+) */}
+        {showFloatingLeftRail && (
+          <Suspense fallback={null}>
+            <ObservatoryQuickRail
+              currentRouteKind={route.kind as ObservatoryRouteKind}
+              activeLabTab={activeLabTab}
+              onSelectLabTab={setActiveLabTab}
+            />
+          </Suspense>
+        )}
+
+        <main className={`flex-1 ${mainSurfaceClass} ${desktopGutterClass}`}>
           <Suspense fallback={<PageFallback />}>{renderPageContent()}</Suspense>
+
+          {/* Mobile (<md) Non-Overlapping In-Flow Interactive Tools (Weight Meter & Space Cinema) */}
+          {showFloatingRightDock && (
+            <Suspense fallback={null}>
+              <section
+                aria-label="Interactive space utilities"
+                className="md:hidden border-t border-white/10 bg-[#070B16]/90 px-4 py-6"
+              >
+                <div className="max-w-xl mx-auto space-y-3">
+                  <p className="text-[11px] font-display font-medium uppercase tracking-[0.16em] text-slate-400">
+                    Quick Interactive Tools
+                  </p>
+                  <div className="flex flex-col gap-3">
+                    <CelestialWeightMeter variant="inline" />
+                    <SpaceVideoTheater variant="inline" />
+                  </div>
+                </div>
+              </section>
+            </Suspense>
+          )}
         </main>
 
         {!isStandaloneViewport && (
           <Suspense fallback={null}>
-            <Footer />
+            <div className={desktopGutterClass}>
+              <Footer />
+            </div>
           </Suspense>
         )}
       </div>
 
-      {/* Responsive Observatory Navigation (Desktop floating left rail + Mobile bottom dock) */}
-      {isObservatoryRouteKind(route.kind) && (
+      {/* Desktop (md+) Right-Side Floating Dock: sits strictly inside reserved 96px right gutter */}
+      {showFloatingRightDock && (
         <Suspense fallback={null}>
-          <ObservatoryQuickRail
-            currentRouteKind={route.kind}
-            activeLabTab={activeLabTab}
-            onSelectLabTab={setActiveLabTab}
-          />
-        </Suspense>
-      )}
-
-      {/* Compact Fixed Floating Right-Side Dock: Cosmic Weight Meter & Space Cinema */}
-      {!isStandaloneViewport && !isDedicatedDashboard && (
-        <Suspense fallback={null}>
-          <div
-            className={`fixed right-2 md:right-3 z-30 flex flex-col items-end gap-2 md:gap-2.5 pointer-events-none ${
-              showFloatingLeftRail
-                ? 'bottom-[74px] md:bottom-auto md:top-1/2 md:-translate-y-1/2'
-                : 'bottom-3 md:bottom-auto md:top-1/2 md:-translate-y-1/2'
-            }`}
-          >
-            <CelestialWeightMeter />
-            <SpaceVideoTheater />
+          <div className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5 pointer-events-none">
+            <CelestialWeightMeter variant="floating" />
+            <SpaceVideoTheater variant="floating" />
           </div>
         </Suspense>
       )}
