@@ -32,9 +32,9 @@ export function LaunchScheduleModal({ open, onClose }: LaunchScheduleModalProps)
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="cosmic-card-glow w-full max-w-4xl max-h-[88vh] overflow-y-auto text-[#141A3B]"
+        className="cosmic-card-glow w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain text-[#141A3B]"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white/95 backdrop-blur-md">
           <div className="min-w-0">
             <h2
               id="schedule-modal-title"
@@ -50,20 +50,20 @@ export function LaunchScheduleModal({ open, onClose }: LaunchScheduleModalProps)
             type="button"
             onClick={onClose}
             aria-label="Close launch schedule"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-[3px] border border-slate-200 text-slate-500 hover:text-[#141A3B] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-[3px] border border-slate-200 text-slate-500 hover:text-[#141A3B] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 bg-white">
-          <div className="flex items-center gap-2 mb-5 overflow-x-auto pb-1">
+        <div className="p-4 sm:p-6 bg-white">
+          <div className="flex items-center gap-2 mb-5 overflow-x-auto no-scrollbar pb-1">
             {(['All', 'Launch', 'Celestial', 'Milestone'] as FilterCategory[]).map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[40px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === cat
                     ? 'bg-[#D91B8C] text-white'
                     : 'bg-slate-100 text-[#4B556B] hover:text-[#141A3B] hover:bg-slate-200'

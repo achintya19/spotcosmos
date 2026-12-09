@@ -147,6 +147,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
+    min-height: 40px;
     padding: 0.6rem 1.35rem;
     border-radius: 9999px;
     background-color: var(--accent-magenta);
@@ -165,6 +166,15 @@
   .cosmic-cta-magenta:hover {
     background-color: var(--accent-magenta-hover);
     box-shadow: 0 8px 20px -6px rgba(217, 27, 140, 0.55);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .cosmic-tag-rose {

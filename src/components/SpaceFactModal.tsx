@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRight, Check, Copy, X } from 'lucide-react';
 import { getFactOfTheDay, type SpaceFact } from '../data/spaceFacts';
 import { useDismissibleLayer } from '../hooks/useDismissibleLayer';
@@ -98,12 +98,19 @@ export function SpaceFactModal({
     }, 2200);
   };
 
-  const handleDiveDeeperClick = () => {
+  const handleDiveDeeperClick = (e: MouseEvent<HTMLAnchorElement>) => {
     trackEvent('fact_dive_deeper', {
       fact_id: fact.id,
       fact_category: fact.category,
       target_route: fact.route,
     });
+    if (
+      typeof window !== 'undefined' &&
+      window.location.pathname.replace(/\/+$/, '') === fact.route.replace(/\/+$/, '')
+    ) {
+      e.preventDefault();
+      onClose();
+    }
   };
 
   return (
@@ -111,11 +118,16 @@ export function SpaceFactModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="space-fact-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/78 backdrop-blur-sm overflow-y-auto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 p-4 sm:p-6 bg-black/78 backdrop-blur-sm overflow-y-auto cursor-pointer"
     >
       <div
         ref={cardRef}
-        className="fact-modal-enter cosmic-card-glow relative w-full max-w-xl overflow-hidden text-[#141A3B]"
+        className="fact-modal-enter cosmic-card-glow relative w-full max-w-xl overflow-hidden text-[#141A3B] cursor-default"
       >
         {/* Header Row */}
         <div className="relative flex items-start justify-between gap-4 px-5 sm:px-6 pt-5 pb-4 border-b border-slate-200 bg-white">
@@ -190,6 +202,10 @@ export function SpaceFactModal({
           </a>
         </div>
       </div>
+
+      <p className="text-xs text-slate-300/85 tracking-wide select-none pointer-events-none">
+        Click anywhere outside to continue exploring
+      </p>
     </div>
   );
 }

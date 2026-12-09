@@ -360,8 +360,8 @@ export function Header({
           </a>
         </nav>
 
-        {/* Zone 3: Space Fact of the Day + Origin of Universe Icon + Primary Action + Mobile Toggle */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Space Fact of the Day + Primary Action + Mobile Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -374,7 +374,7 @@ export function Header({
                 : 'Space Science Fact of the Day'
             }
             title="Space Fact of the Day"
-            className="group relative inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#6E92CC]/40 bg-[#324D7C]/20 text-sky-200 hover:border-[#7AA2E3] hover:bg-[#324D7C]/40 hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
+            className="group relative inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#6E92CC]/40 bg-[#324D7C]/20 text-sky-200 hover:border-[#7AA2E3] hover:bg-[#324D7C]/40 hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
           >
             <SpaceFactIcon className="w-4 h-4 sm:w-5 sm:h-5 fact-icon-float" />
             {hasUnseenFact && (
@@ -400,7 +400,7 @@ export function Header({
               dismissMenus();
               onOpenSchedule();
             }}
-            className="inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-0 px-3 sm:px-4 py-2 font-display text-[11px] font-medium uppercase tracking-[0.14em] text-white bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/45 rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070A12]"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-3 sm:px-4 py-2 font-display text-[11px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/45 rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070A12]"
           >
             <span className="sm:hidden">Launches</span>
             <span className="hidden sm:inline">Launch Schedule</span>
@@ -414,7 +414,7 @@ export function Header({
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-[2px] border border-white/15 text-white hover:bg-white/5 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[2px] border border-white/15 text-white hover:bg-white/5 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

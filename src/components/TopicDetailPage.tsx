@@ -197,7 +197,7 @@ export function TopicDetailPage({
             <div
               role="tablist"
               aria-label="Article sections"
-              className="inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/95"
+              className="flex sm:inline-flex w-full sm:w-auto items-stretch overflow-x-auto no-scrollbar border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/95"
             >
               {(
                 [
@@ -219,13 +219,13 @@ export function TopicDetailPage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative inline-flex items-center gap-2 px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`relative inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-[#324D7C] text-white font-semibold'
                         : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{tab.label}</span>
                     {active && (
                       <span
@@ -417,7 +417,7 @@ export function TopicDetailPage({
                       <a
                         href={ROUTES.topic(sibling.id)}
                         aria-current={isCurrent ? 'page' : undefined}
-                        className={`w-full py-2.5 flex items-center justify-between gap-2 text-left text-xs transition-colors ${
+                        className={`w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-xs transition-colors ${
                           isCurrent
                             ? 'text-[#D91B8C] font-bold'
                             : 'text-[#4B556B] hover:text-[#141A3B] font-medium'
@@ -442,7 +442,7 @@ export function TopicDetailPage({
               </a>
               <a
                 href={ROUTES.spaceClub}
-                className="w-full inline-flex items-center justify-between px-4 py-2.5 text-xs font-bold text-[#141A3B] hover:text-[#D91B8C] border border-slate-300 hover:border-[#D91B8C] rounded-full transition-colors"
+                className="w-full min-h-[44px] inline-flex items-center justify-between px-4 py-2.5 text-xs font-bold text-[#141A3B] hover:text-[#D91B8C] border border-slate-300 hover:border-[#D91B8C] rounded-full transition-colors"
               >
                 <span>Junior Space Club (Kids)</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#D91B8C]" />

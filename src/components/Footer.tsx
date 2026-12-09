@@ -27,13 +27,13 @@ const FOOTER_LEGAL_LINKS: { label: string; href: string }[] = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.12] bg-[#070A12]/96 py-8 sm:py-10">
+    <footer className="border-t border-white/[0.12] bg-[#070A12]/96 pt-8 sm:pt-10 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
           <a
             href={ROUTES.home}
             aria-label="SpotCosmos Home"
-            className="group inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-[3px]"
+            className="group inline-flex items-center min-h-[42px] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded-[3px]"
           >
             <BrandLogo size="sm" />
           </a>
@@ -46,7 +46,7 @@ export function Footer() {
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex items-center min-h-[38px] text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[42px] text-slate-300 hover:text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -60,7 +60,7 @@ export function Footer() {
               <a
                 key={category.id}
                 href={ROUTES.category(category.id)}
-                className="inline-flex items-center min-h-[36px] text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[42px] text-slate-300 hover:text-white transition-colors"
               >
                 {category.label}
               </a>
@@ -80,7 +80,7 @@ export function Footer() {
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex items-center min-h-[40px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/10 sm:border-0 rounded-[2px] sm:rounded-none text-slate-300 hover:text-white hover:bg-white/[0.04] transition-colors whitespace-nowrap"
+                className="inline-flex items-center min-h-[42px] sm:min-h-0 px-3 py-2 sm:py-1.5 border border-white/10 sm:border-0 rounded-[2px] sm:rounded-none text-slate-300 hover:text-white hover:bg-white/[0.04] transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>

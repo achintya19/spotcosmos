@@ -273,7 +273,7 @@ export function SpaceHomeHero() {
     <div className="relative flex flex-col">
       <section
         aria-labelledby="home-hero-space-title"
-        className="relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-between overflow-hidden"
+        className="relative min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex flex-col items-center justify-between overflow-hidden"
       >
         {/* Subtle deep-indigo top vignette so live colliding galaxies shimmer softly behind */}
         <div
@@ -323,7 +323,14 @@ export function SpaceHomeHero() {
 
           <div className="mt-8 sm:mt-10 flex flex-col items-center gap-4 w-full sm:w-auto">
             <a
-              href={ROUTES.explore}
+              href={`${ROUTES.explore}?fact=1`}
+              onClick={() => {
+                try {
+                  window.sessionStorage.setItem('spotcosmos-show-fact-on-explore', '1');
+                } catch {
+                  // Ignore storage errors in sandboxed contexts
+                }
+              }}
               className="group inline-flex items-center justify-center gap-3 w-full sm:w-auto max-w-xs min-h-[46px] px-8 py-3.5 rounded-[2px] bg-[#324D7C] hover:bg-[#3E5F96] border border-[#6E92CC]/55 text-white font-display text-xs font-semibold uppercase tracking-[0.2em] shadow-[0_12px_36px_rgba(5,10,24,0.65)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3]"
             >
               <span>Explore</span>
@@ -374,7 +381,7 @@ export function SpaceHomeHero() {
       </section>
 
       {/* Bottom Full-Width Architectural Bar with Hairline-Divided Info Tabs */}
-      <div className="relative z-10 w-full border-t border-white/[0.11] bg-[#070A12]/90 backdrop-blur-md">
+      <div className="relative z-10 w-full border-t border-white/[0.11] bg-[#070A12]/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 min-h-14 py-3 sm:py-0">
           <a
             href={ROUTES.home}

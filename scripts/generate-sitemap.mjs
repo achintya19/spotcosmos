@@ -21,6 +21,10 @@ const LIVE_DAILY_ROUTES = new Set([
   '/iss-live/',
   '/moon-phase/',
   '/missions/',
+  '/space-weather/',
+  '/solar-flares/',
+  '/geomagnetic-storms/',
+  '/aurora-map/',
 ]);
 
 const HIGH_PRIORITY_ROUTES = new Set([
@@ -31,6 +35,17 @@ const HIGH_PRIORITY_ROUTES = new Set([
   '/iss-live/',
   '/moon-phase/',
   '/solar-system-3d/',
+  '/space-weather/',
+  '/aurora-map/',
+  '/space-quiz/',
+  '/space-myths/',
+  '/universe-origin/',
+  '/celestial-bodies/',
+]);
+
+const EXCLUDED_ALIAS_ROUTES = new Set([
+  '/topics/apollo-crewed-moonwalks/',
+  '/topics/artemis-crewed-landers/',
 ]);
 
 function escapeXml(value) {
@@ -53,8 +68,8 @@ function normalizeSiteUrl(siteUrl) {
 }
 
 /**
- * Recursively discovers all HTML page routes (index.html files) across the site.
- * Automatically picks up any newly added top-level or nested pages.
+ * Recursively discovers all canonical HTML page routes (index.html files) across the site.
+ * Automatically picks up any newly added top-level or nested pages while skipping canonicalized aliases.
  */
 export function discoverPageEntries(rootDir = defaultRootDir) {
   const entries = [];
@@ -62,15 +77,17 @@ export function discoverPageEntries(rootDir = defaultRootDir) {
   function walk(currentDir, relSegments) {
     const indexFile = path.join(currentDir, 'index.html');
     if (fs.existsSync(indexFile)) {
-      const stat = fs.statSync(indexFile);
       const routePath =
         relSegments.length === 0 ? '/' : `/${relSegments.join('/')}/`;
-      entries.push({
-        routePath,
-        filePath: indexFile,
-        lastmod: stat.mtime.toISOString().slice(0, 10),
-        depth: relSegments.length,
-      });
+      if (!EXCLUDED_ALIAS_ROUTES.has(routePath)) {
+        const stat = fs.statSync(indexFile);
+        entries.push({
+          routePath,
+          filePath: indexFile,
+          lastmod: stat.mtime.toISOString().slice(0, 10),
+          depth: relSegments.length,
+        });
+      }
     }
 
     const dirEntries = fs.readdirSync(currentDir, { withFileTypes: true });

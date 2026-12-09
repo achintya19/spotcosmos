@@ -112,37 +112,38 @@ const GalleryLightboxModal = lazy(() =>
 
 const SPEED_STORAGE_KEY = 'meridian-galaxy-speed';
 const FACT_VIEWED_DATE_STORAGE_KEY = 'spotcosmos-fact-last-viewed';
+const EXPLORE_FACT_TRIGGER_KEY = 'spotcosmos-show-fact-on-explore';
 
 const STATIC_ROUTE_TITLES: Partial<Record<ResolvedRoute['kind'], string>> = {
-  timeline: 'Human Advancements in Space (1957–2030s) — SpotCosmos',
-  'sky-tonight': 'Stargazing & Sky Tonight — SpotCosmos',
+  timeline: 'Human Spaceflight Timeline (1957–2030s) — SpotCosmos',
+  'sky-tonight': 'Sky Tonight & Local Stargazing Guide — SpotCosmos',
   'star-map': 'Interactive Night Sky Star Map — SpotCosmos',
   'iss-live': 'ISS Live Tracking & Orbital Telemetry — SpotCosmos',
   'moon-phase': 'Moon Phase Live & Lunar Cycle — SpotCosmos',
-  'space-weather': 'Space Weather & Aurora Tracker — Live NOAA Alerts — SpotCosmos',
-  'solar-flares': 'Solar Flare Alerts & X-Ray Flux Monitor — SpotCosmos',
+  'space-weather': 'Space Weather & Aurora Tracker — SpotCosmos',
+  'solar-flares': 'Solar Flare Alerts & X-Ray Monitor — SpotCosmos',
   'geomagnetic-storms': 'Geomagnetic Storm Forecast (Kp-Index) — SpotCosmos',
-  'aurora-map': 'Aurora Visibility Map — Northern & Southern Lights — SpotCosmos',
-  'solar-system-3d': '3D Interactive Solar System — SpotCosmos',
-  'space-club': 'Junior Space Club — Cartoon Solar System & Space Comics — SpotCosmos',
+  'aurora-map': 'Live Aurora Visibility Map & Forecast — SpotCosmos',
+  'solar-system-3d': '3D Interactive Solar System Model — SpotCosmos',
+  'space-club': 'Junior Space Club — Kids Solar System — SpotCosmos',
   'universe-origin': 'Origin of the Universe & Cosmic Theories — SpotCosmos',
-  'celestial-bodies': 'Types of Celestial Bodies in the Universe — SpotCosmos',
-  'space-myths': 'Space Myth Buster — Engaging Quick Reads — SpotCosmos',
-  'space-quiz': 'Space Knowledge Quiz — 10-Star Astronomy Challenge — SpotCosmos',
-  explore: 'Explore Space Atlas — SpotCosmos',
+  'celestial-bodies': 'Types of Celestial Bodies in Space — SpotCosmos',
+  'space-myths': 'Space Myth Buster — Quick Astronomy Fact Checks',
+  'space-quiz': 'Space Knowledge Quiz — 10-Star Test — SpotCosmos',
+  explore: 'Explore SpotCosmos — Space Atlas & Live Tools',
   home: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
-  about: 'About Us — SpotCosmos',
-  contact: 'Contact Us — SpotCosmos',
-  privacy: 'Privacy Policy — SpotCosmos',
+  about: 'About SpotCosmos — Space & Astronomy Mission Guide',
+  contact: 'Contact SpotCosmos — Editorial & Feedback Desk',
+  privacy: 'Privacy Policy & Data Practices — SpotCosmos',
   terms: 'Terms and Conditions — SpotCosmos',
 };
 
 const CATEGORY_TITLES: Record<CategoryId, string> = {
-  missions: 'Space Missions — SpotCosmos',
-  'solar-system': 'Solar System — SpotCosmos',
-  'deep-universe': 'Deep Universe — SpotCosmos',
-  observatories: 'Space Observatories — SpotCosmos',
-  'human-spaceflight': 'Human Spaceflight — SpotCosmos',
+  missions: 'Space Missions & ISRO Flight Archive — SpotCosmos',
+  'solar-system': 'Solar System Planets, Moons & Rings — SpotCosmos',
+  'deep-universe': 'Deep Universe, Black Holes & Galaxies — SpotCosmos',
+  observatories: 'Space Observatories & Telescopes — SpotCosmos',
+  'human-spaceflight': 'Human Spaceflight, ISS & Lunar Bases — SpotCosmos',
 };
 
 const FLOATING_LEFT_RAIL_ROUTES = new Set<ObservatoryRouteKind>([
@@ -312,6 +313,48 @@ export default function App() {
     trackPageView(`${window.location.pathname}${window.location.search}`, title);
   }, [route]);
 
+  // Open "Space Fact of the Day" popup when arriving on Explore from the homepage Explore button
+  useEffect(() => {
+    if (route.kind !== 'explore' || typeof window === 'undefined') return;
+
+    const params = new URLSearchParams(window.location.search);
+    const hasQueryTrigger = params.get('fact') === '1';
+    let hasSessionTrigger = false;
+    try {
+      hasSessionTrigger = window.sessionStorage.getItem(EXPLORE_FACT_TRIGGER_KEY) === '1';
+      if (hasSessionTrigger) {
+        window.sessionStorage.removeItem(EXPLORE_FACT_TRIGGER_KEY);
+      }
+    } catch {
+      // Ignore storage errors in sandboxed contexts
+    }
+
+    if (!hasQueryTrigger && !hasSessionTrigger) return;
+
+    if (hasQueryTrigger) {
+      params.delete('fact');
+      const nextSearch = params.toString();
+      const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`;
+      try {
+        window.history.replaceState(null, '', cleanUrl);
+      } catch {
+        // Ignore history errors
+      }
+    }
+
+    setFactOpen(true);
+    setHasUnseenFact(false);
+    try {
+      window.localStorage.setItem(FACT_VIEWED_DATE_STORAGE_KEY, todayDateKey);
+    } catch {
+      // Ignore storage errors in sandboxed contexts
+    }
+    trackEvent('open_fact_of_the_day', {
+      date_key: todayDateKey,
+      source_page: 'explore-entry',
+    });
+  }, [route.kind, todayDateKey]);
+
   const renderPageContent = () => {
     switch (route.kind) {
       case 'home':
@@ -382,7 +425,14 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen text-slate-100 bg-[#05070D]">
+    <div className="relative min-h-[100dvh] text-slate-100 bg-[#05070D] overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-[#324D7C] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#7AA2E3]"
+      >
+        Skip to main content
+      </a>
+
       {/* Subtle Top Reading Progress Bar */}
       {!isStandaloneViewport && <ScrollProgressBar />}
 
@@ -400,7 +450,7 @@ export default function App() {
       )}
 
       {/* Main Page Layer */}
-      <div className="relative z-10 flex flex-col min-h-screen">
+      <div className="relative z-10 flex flex-col min-h-[100dvh]">
         <Header
           activePage={activePage}
           activeCategory={activeCategory}
@@ -420,7 +470,7 @@ export default function App() {
           </Suspense>
         )}
 
-        <main className={`flex-1 ${mainSurfaceClass} ${desktopGutterClass}`}>
+        <main id="main-content" className={`flex-1 min-w-0 ${mainSurfaceClass} ${desktopGutterClass}`}>
           <Suspense fallback={<PageFallback />}>{renderPageContent()}</Suspense>
 
           {/* Mobile (<md) Non-Overlapping In-Flow Interactive Tools (Weight Meter & Space Quiz) */}

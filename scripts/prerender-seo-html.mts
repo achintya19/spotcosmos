@@ -153,51 +153,6 @@ function buildPageSeoBody(routePath: string): {
             </article>
           </div>
         </section>
-
-        <section class="space-y-4">
-          <h2 class="text-xl font-semibold text-white">Frequently Asked Questions About SpotCosmos &amp; Stargazing</h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Quick practical answers to help you use this interactive astronomy, planetary atlas, and spaceflight guide on any phone, tablet, or computer.
-          </p>
-          <div class="space-y-4">
-            <article class="space-y-1.5">
-              <h3 class="text-base font-semibold text-white">Can I plan tonight’s stargazing without owning a telescope?</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Yes. Open our Sky Tonight guide and Interactive Star Map to see bright planets like Venus, Jupiter, Mars, and Saturn, major seasonal constellations, lunar phases, and active meteor showers that are clearly visible to the unaided eye or standard binoculars from your city.
-              </p>
-            </article>
-            <article class="space-y-1.5">
-              <h3 class="text-base font-semibold text-white">How can I spot the International Space Station passing overhead?</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Visit our live ISS orbital tracker to check the station’s current ground track, altitude near 408 kilometers, and sunlight status. Look up during the two hours after sunset or before sunrise when the ISS appears as a bright, steady white star gliding smoothly across the sky without blinking.
-              </p>
-            </article>
-            <article class="space-y-1.5">
-              <h3 class="text-base font-semibold text-white">Which Indian (ISRO) and global spaceflight missions are covered?</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Our Space Missions catalog tracks Chandrayaan-1 through Chandrayaan-4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR alongside NASA, ESA, and JAXA flagship missions including Apollo, Artemis, Voyager, Cassini, Parker Solar Probe, Europa Clipper, Hubble, and the James Webb Space Telescope.
-              </p>
-            </article>
-            <article class="space-y-1.5">
-              <h3 class="text-base font-semibold text-white">Does the interactive 3D Solar System work on mobile phones?</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Yes. Every page on SpotCosmos—including the 3D Solar System explorer, Interactive Star Map, Moon Phase calendar, and Planetary Weight Meter—is engineered for mobile touchscreens with pinch-to-zoom, swipe rotation, and responsive readable cards without requiring app downloads or user accounts.
-              </p>
-            </article>
-            <article class="space-y-1.5">
-              <h3 class="text-base font-semibold text-white">Where do the astronomy figures and mission timelines come from?</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Orbital parameters, planetary specifications, and mission milestones across SpotCosmos are compiled from primary public documentation published by ISRO, NASA, ESA, JAXA, CSA, and peer-reviewed astronomy archives so students and educators can rely on accurate reference data.
-              </p>
-            </article>
-            <article class="space-y-1.5">
-              <h3 class="text-base font-semibold text-white">Is my GPS location stored when I use the Sky Tonight planner?</h3>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Never. Sharing GPS coordinates on the Sky Tonight page is completely optional, and all twilight, planet altitude, and horizon calculations happen locally inside your browser without sending your location to external servers.
-              </p>
-            </article>
-          </div>
-        </section>
       `,
     };
   }
@@ -948,32 +903,653 @@ function countWords(html: string): number {
   return plain.split(/\s+/).length;
 }
 
-const HOME_FAQ_LD = [
-  {
-    q: 'Can I plan tonight’s stargazing without owning a telescope?',
-    a: 'Yes. Open our Sky Tonight guide and Interactive Star Map to see bright planets like Venus, Jupiter, Mars, and Saturn, major seasonal constellations, lunar phases, and active meteor showers visible to the unaided eye or standard binoculars.',
+const OG_IMAGE_URL = `${SITE_ORIGIN}/og-spotcosmos.jpg`;
+const OG_IMAGE_WIDTH = 1280;
+const OG_IMAGE_HEIGHT = 714;
+const OG_IMAGE_DEFAULT_ALT = 'Deep-space nebula and starfield backdrop representing SpotCosmos interactive astronomy atlas';
+
+const CANONICAL_ALIAS_MAP: Record<string, string> = {
+  '/topics/apollo-crewed-moonwalks/': '/topics/apollo-lunar-program/',
+  '/topics/artemis-crewed-landers/': '/topics/artemis-lunar-program/',
+};
+
+interface BreadcrumbStep {
+  name: string;
+  path: string;
+}
+
+interface HeadSeoConfig {
+  metaTitle: string;
+  metaDescription: string;
+  ogType: 'website' | 'article';
+  ogImageAlt: string;
+  robots: string;
+  canonicalPath: string;
+  breadcrumbs: BreadcrumbStep[];
+  schemaKind: 'Home' | 'WebApplication' | 'Article' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'WebPage';
+  appFeatures?: string[];
+}
+
+function fitDescription(primary: string, fallbackExtra = ''): string {
+  const combined = `${primary.trim()} ${fallbackExtra.trim()}`.replace(/\s+/g, ' ').trim();
+  if (combined.length >= 120 && combined.length <= 160) return combined;
+  if (combined.length > 160) {
+    const slice = combined.slice(0, 157);
+    const lastSpace = slice.lastIndexOf(' ');
+    const trimmed = (lastSpace > 115 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–—\s]+$/, '');
+    return trimmed.endsWith('.') ? trimmed : `${trimmed}.`;
+  }
+  const padded = `${combined} Explore verified science, key measurements, and spaceflight context on SpotCosmos.`.replace(/\s+/g, ' ').trim();
+  if (padded.length <= 160) return padded;
+  const slice = padded.slice(0, 157);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = (lastSpace > 115 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–—\s]+$/, '');
+  return trimmed.endsWith('.') ? trimmed : `${trimmed}.`;
+}
+
+function fitTitle(rawTitle: string): string {
+  const clean = rawTitle.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 60) return clean;
+  const suffix = ' — SpotCosmos';
+  const base = clean.endsWith(suffix) ? clean.slice(0, -suffix.length) : clean;
+  const maxBase = 60 - suffix.length;
+  const slice = base.slice(0, maxBase);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = (lastSpace > 18 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–—&\s]+$/, '');
+  return `${trimmed}${suffix}`;
+}
+
+const STATIC_HEAD_SEO: Record<string, Omit<HeadSeoConfig, 'robots' | 'canonicalPath'>> = {
+  '/': {
+    metaTitle: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
+    metaDescription:
+      'Explore interactive star maps, live ISS tracking, Sky Tonight planner, 3D Solar System, space weather alerts, and ISRO & global space missions.',
+    ogType: 'website',
+    ogImageAlt: OG_IMAGE_DEFAULT_ALT,
+    breadcrumbs: [],
+    schemaKind: 'Home',
   },
-  {
-    q: 'How can I spot the International Space Station passing overhead?',
-    a: 'Visit our live ISS orbital tracker to check the station’s current ground track, altitude near 408 kilometers, and sunlight status. Look up during the two hours after sunset or before sunrise when the ISS glides smoothly across the sky as a bright steady white star.',
+  '/explore/': {
+    metaTitle: 'Explore SpotCosmos — Space Atlas & Live Tools',
+    metaDescription:
+      'Browse SpotCosmos interactive astronomy tools, live sky trackers, planetary science guides, spaceflight mission archives, and deep-space photography.',
+    ogType: 'website',
+    ogImageAlt: 'SpotCosmos Explore Atlas hub featuring interactive sky tools and space missions',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Explore Atlas', path: '/explore/' },
+    ],
+    schemaKind: 'CollectionPage',
   },
-  {
-    q: 'Which Indian (ISRO) and global spaceflight missions are covered?',
-    a: 'Our Space Missions catalog tracks Chandrayaan-1 through Chandrayaan-4, Mangalyaan, Aditya-L1, Gaganyaan, and NISAR alongside NASA, ESA, and JAXA missions including Apollo, Artemis, Voyager, Cassini, Parker Solar Probe, Europa Clipper, Hubble, and the James Webb Space Telescope.',
+  '/missions/': {
+    metaTitle: 'Space Missions & ISRO Flight Archive — SpotCosmos',
+    metaDescription:
+      'Explore Indian ISRO missions—Chandrayaan, Mangalyaan, Aditya-L1, Gaganyaan—alongside NASA, ESA, and JAXA voyages across the Moon, Mars, and deep space.',
+    ogType: 'website',
+    ogImageAlt: 'Indian ISRO and international spaceflight missions catalog on SpotCosmos',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Missions', path: '/missions/' },
+    ],
+    schemaKind: 'CollectionPage',
   },
-  {
-    q: 'Does the interactive 3D Solar System work on mobile phones?',
-    a: 'Yes. Every page on SpotCosmos—including the 3D Solar System explorer, Interactive Star Map, Moon Phase calendar, and Planetary Weight Meter—is built for mobile touchscreens with pinch-to-zoom, swipe rotation, and responsive cards without downloads or logins.',
+  '/sky-tonight/': {
+    metaTitle: 'Sky Tonight & Local Stargazing Guide — SpotCosmos',
+    metaDescription:
+      'Plan tonight’s stargazing for any city or GPS coordinates with twilight windows, visible planets, Moon phase illumination, constellations, and meteors.',
+    ogType: 'website',
+    ogImageAlt: 'Sky Tonight interactive stargazing planner and twilight darkness tracker',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Sky Tonight', path: '/sky-tonight/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Local astronomical twilight and darkness schedule',
+      'Visible planets and seasonal constellation planner',
+      '24-hour date and time sky scrubber',
+    ],
   },
-  {
-    q: 'Where do the astronomy figures and mission timelines come from?',
-    a: 'Orbital parameters, planetary specifications, and mission milestones across SpotCosmos are compiled from primary public documentation published by ISRO, NASA, ESA, JAXA, CSA, and peer-reviewed astronomy archives.',
+  '/star-map/': {
+    metaTitle: 'Interactive Night Sky Star Map — SpotCosmos',
+    metaDescription:
+      'Interactive planetarium star map with 1,750 stars, 24 constellations, the Milky Way, Messier deep-sky objects, ecliptic path, and live visible planets.',
+    ogType: 'website',
+    ogImageAlt: 'Interactive real-time planetarium star map sky dome on SpotCosmos',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Interactive Star Map', path: '/star-map/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Real-time local horizon planetarium dome',
+      'Constellation stick figures, named stars, and Milky Way band',
+      'Live visible planets and Messier deep-sky targets',
+    ],
   },
-  {
-    q: 'Is my GPS location stored when I use the Sky Tonight planner?',
-    a: 'Never. Sharing GPS coordinates on the Sky Tonight page is optional, and all twilight, planet altitude, and horizon calculations happen locally inside your browser without sending your location to external servers.',
+  '/iss-live/': {
+    metaTitle: 'ISS Live Tracking & Orbital Telemetry — SpotCosmos',
+    metaDescription:
+      'Track the International Space Station live with real-time coordinates, 408 km orbital altitude, 27,600 km/h speed, daylight terminator, and ground path.',
+    ogType: 'website',
+    ogImageAlt: 'Live International Space Station orbital ground track and telemetry map',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'ISS Live Tracking', path: '/iss-live/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Live ISS latitude, longitude, altitude, and velocity',
+      'Interactive world ground track and day-night terminator',
+      'Orbital pass and sunlight visibility status',
+    ],
   },
-];
+  '/moon-phase/': {
+    metaTitle: 'Moon Phase Live & Lunar Cycle — SpotCosmos',
+    metaDescription:
+      'Check tonight’s live Moon phase, illumination percentage, lunar age, Earth–Moon distance, and upcoming New Moon and Full Moon dates on SpotCosmos.',
+    ogType: 'website',
+    ogImageAlt: 'Live shaded lunar phase disc and 29.5-day Moon cycle tracker',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Moon Phase Live', path: '/moon-phase/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Shaded live lunar disc with illumination percentage',
+      'Lunar cycle age and Earth–Moon orbital distance',
+      'Interactive 29.5-day Moon phase scrubber',
+    ],
+  },
+  '/space-weather/': {
+    metaTitle: 'Space Weather & Aurora Tracker — SpotCosmos',
+    metaDescription:
+      'Monitor live NOAA solar flares, GOES X-ray flux, planetary Kp-index geomagnetic storms, DSCOVR solar wind, and real-time aurora oval visibility.',
+    ogType: 'website',
+    ogImageAlt: 'Live NOAA space weather command center for solar flares, Kp storms, and aurora',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Weather', path: '/space-weather/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Live NOAA GOES X-ray solar flare alerts',
+      'Planetary Kp-index geomagnetic storm forecast',
+      'Real-time OVATION aurora visibility oval map',
+    ],
+  },
+  '/solar-flares/': {
+    metaTitle: 'Solar Flare Alerts & X-Ray Monitor — SpotCosmos',
+    metaDescription:
+      'Track live solar flare alerts, GOES 0.1–0.8 nm X-ray flux charts, NOAA R-scale radio blackouts, and active sunspot regions updated continuously.',
+    ogType: 'website',
+    ogImageAlt: 'Live GOES X-ray solar flare alerts and NOAA R-scale monitor',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Weather', path: '/space-weather/' },
+      { name: 'Solar Flares', path: '/solar-flares/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Real-time GOES X-ray flux chart (24h, 3-day, 7-day)',
+      'NOAA R1–R5 radio blackout status alerts',
+      'Active solar sunspot flare risk summary',
+    ],
+  },
+  '/geomagnetic-storms/': {
+    metaTitle: 'Geomagnetic Storm Forecast (Kp-Index) — SpotCosmos',
+    metaDescription:
+      'Live planetary Kp-index gauge, NOAA G1–G5 geomagnetic storm forecast, DSCOVR L1 solar wind speed, and IMF Bz magnetic coupling telemetry.',
+    ogType: 'website',
+    ogImageAlt: 'Planetary Kp-index geomagnetic storm gauge and DSCOVR solar wind dashboard',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Weather', path: '/space-weather/' },
+      { name: 'Geomagnetic Storms', path: '/geomagnetic-storms/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Live planetary Kp-index radial storm gauge',
+      '3-day NOAA G1–G5 geomagnetic forecast bars',
+      'DSCOVR L1 solar wind speed and IMF Bz readouts',
+    ],
+  },
+  '/aurora-map/': {
+    metaTitle: 'Live Aurora Visibility Map & Forecast — SpotCosmos',
+    metaDescription:
+      'Check live Northern and Southern Lights visibility with NOAA OVATION aurora oval maps, 90-minute forecasts, solar terminator, and city viewing checks.',
+    ogType: 'website',
+    ogImageAlt: 'Live Northern and Southern Lights NOAA OVATION aurora visibility map',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Weather', path: '/space-weather/' },
+      { name: 'Aurora Map', path: '/aurora-map/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Live NOAA OVATION auroral oval map',
+      'Northern and Southern Hemisphere viewing checker',
+      '90-minute geomagnetic aurora forecast',
+    ],
+  },
+  '/solar-system-3d/': {
+    metaTitle: '3D Interactive Solar System Model — SpotCosmos',
+    metaDescription:
+      'Explore an interactive 3D WebGL Solar System with all eight planets, Saturn’s rings, major moons, asteroid belts, orbital controls, and planetary stats.',
+    ogType: 'website',
+    ogImageAlt: 'Interactive 3D WebGL Solar System with orbiting planets, moons, and rings',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: '3D Solar System', path: '/solar-system-3d/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Interactive 3D WebGL orbital mechanics simulation',
+      'Click-to-focus camera fly-tos for Sun, planets, and belts',
+      'Orbital speed controls, ring shadows, and planetary metrics',
+    ],
+  },
+  '/space-club/': {
+    metaTitle: 'Junior Space Club — Kids Solar System — SpotCosmos',
+    metaDescription:
+      'Kid-friendly cartoon Solar System guide featuring illustrated planet characters, fun space comics, and bite-sized astronomy trivia for young explorers.',
+    ogType: 'website',
+    ogImageAlt: 'Junior Space Club cartoon planets and space comics for young learners',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Junior Space Club', path: '/space-club/' },
+    ],
+    schemaKind: 'CollectionPage',
+  },
+  '/universe-origin/': {
+    metaTitle: 'Origin of the Universe & Cosmic Theories — SpotCosmos',
+    metaDescription:
+      'Trace 13.8 billion years from the Big Bang and cosmic inflation to galaxy formation, dark energy, and six leading scientific cosmology theories.',
+    ogType: 'article',
+    ogImageAlt: 'Origin of the Universe Big Bang timeline and cosmic evolution guide',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Origin of the Universe', path: '/universe-origin/' },
+    ],
+    schemaKind: 'Article',
+  },
+  '/celestial-bodies/': {
+    metaTitle: 'Types of Celestial Bodies in Space — SpotCosmos',
+    metaDescription:
+      'Complete illustrated guide to 12 celestial body families—from stars, planets, moons, and asteroids to nebulae, pulsars, quasars, and black holes.',
+    ogType: 'website',
+    ogImageAlt: 'Illustrated field guide to 12 types of celestial bodies across the universe',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Celestial Bodies', path: '/celestial-bodies/' },
+    ],
+    schemaKind: 'CollectionPage',
+  },
+  '/space-myths/': {
+    metaTitle: 'Space Myth Buster — Quick Astronomy Fact Checks',
+    metaDescription:
+      'Debunk 18 famous space myths in 40-second quick reads backed by real orbital physics, spacecraft telemetry, and an interactive Test Yourself mode.',
+    ogType: 'article',
+    ogImageAlt: 'Space Myth Buster astronomy fact-checks backed by real physics and telemetry',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Myth Buster', path: '/space-myths/' },
+    ],
+    schemaKind: 'Article',
+  },
+  '/space-quiz/': {
+    metaTitle: 'Space Knowledge Quiz — 10-Star Test — SpotCosmos',
+    metaDescription:
+      'Test your astronomy and spaceflight knowledge with instant feedback, verified science explanations, difficulty levels, and a 10-star cosmic rating.',
+    ogType: 'website',
+    ogImageAlt: 'Interactive 10-star Space Knowledge Quiz covering planets, rockets, and cosmology',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Knowledge Quiz', path: '/space-quiz/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      '4 space quiz categories with Cadet and Specialist tiers',
+      'Instant astronomy explanations after every answer',
+      '10-star cosmic rating and personal best tracking',
+    ],
+  },
+  '/timeline/': {
+    metaTitle: 'Human Spaceflight Timeline (1957–2030s) — SpotCosmos',
+    metaDescription:
+      'Follow 14 milestones of human spaceflight from Sputnik, Vostok, and Apollo moonwalks to the ISS, ISRO Gaganyaan, and Artemis lunar exploration.',
+    ogType: 'article',
+    ogImageAlt: '14-chapter Human Spaceflight Chronicle from 1957 to modern lunar missions',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Human Spaceflight Timeline', path: '/timeline/' },
+    ],
+    schemaKind: 'Article',
+  },
+  '/solar-system/': {
+    metaTitle: 'Solar System Planets, Moons & Rings — SpotCosmos',
+    metaDescription:
+      'Study rocky terrestrial planets, gas and ice giants, ocean worlds like Europa and Enceladus, planetary rings, comets, and asteroids in our Solar System.',
+    ogType: 'website',
+    ogImageAlt: 'Solar System planets, moons, rings, and small bodies archive on SpotCosmos',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Solar System', path: '/solar-system/' },
+    ],
+    schemaKind: 'CollectionPage',
+  },
+  '/deep-universe/': {
+    metaTitle: 'Deep Universe, Black Holes & Galaxies — SpotCosmos',
+    metaDescription:
+      'Explore black holes, general relativity, exoplanet atmospheres, colliding galaxies, dark matter, dark energy, and stellar nurseries across deep space.',
+    ogType: 'website',
+    ogImageAlt: 'Deep Universe astronomy guides on black holes, galaxies, and exoplanets',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Deep Universe', path: '/deep-universe/' },
+    ],
+    schemaKind: 'CollectionPage',
+  },
+  '/observatories/': {
+    metaTitle: 'Space Observatories & Telescopes — SpotCosmos',
+    metaDescription:
+      'Discover how Webb, Hubble, Chandra X-ray, Gaia, and Earth-spanning radio telescope arrays map exoplanets, black holes, and the early universe.',
+    ogType: 'website',
+    ogImageAlt: 'Space observatories and telescopes guide featuring Webb, Hubble, and radio arrays',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Space Observatories', path: '/observatories/' },
+    ],
+    schemaKind: 'CollectionPage',
+  },
+  '/human-spaceflight/': {
+    metaTitle: 'Human Spaceflight, ISS & Lunar Bases — SpotCosmos',
+    metaDescription:
+      'Explore crewed spaceflight from the International Space Station and reusable heavy rockets to Lunar Gateway habitats and future Mars missions.',
+    ogType: 'website',
+    ogImageAlt: 'Human spaceflight archive covering space stations, launch vehicles, and lunar habitats',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Human Spaceflight', path: '/human-spaceflight/' },
+    ],
+    schemaKind: 'CollectionPage',
+  },
+  '/about/': {
+    metaTitle: 'About SpotCosmos — Space & Astronomy Mission Guide',
+    metaDescription:
+      'Learn about SpotCosmos, an independent astronomy, planetary science, and spaceflight educational atlas built for students, teachers, and skywatchers.',
+    ogType: 'website',
+    ogImageAlt: 'About SpotCosmos independent educational space and astronomy publication',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'About Us', path: '/about/' },
+    ],
+    schemaKind: 'AboutPage',
+  },
+  '/contact/': {
+    metaTitle: 'Contact SpotCosmos — Editorial & Feedback Desk',
+    metaDescription:
+      'Reach the SpotCosmos editorial team for astronomy questions, scientific or mission data corrections, classroom requests, and site feedback.',
+    ogType: 'website',
+    ogImageAlt: 'Contact the SpotCosmos editorial and scientific corrections desk',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Contact Us', path: '/contact/' },
+    ],
+    schemaKind: 'ContactPage',
+  },
+  '/privacy/': {
+    metaTitle: 'Privacy Policy & Data Practices — SpotCosmos',
+    metaDescription:
+      'Read the SpotCosmos Privacy Policy covering minimal analytics, local browser storage, optional client-side GPS for stargazing, and user privacy rights.',
+    ogType: 'website',
+    ogImageAlt: 'SpotCosmos Privacy Policy and client-side data handling practices',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Privacy Policy', path: '/privacy/' },
+    ],
+    schemaKind: 'WebPage',
+  },
+  '/terms/': {
+    metaTitle: 'Terms and Conditions — SpotCosmos',
+    metaDescription:
+      'Review the SpotCosmos Terms and Conditions covering educational astronomy use, live NOAA and ISS data disclaimers, and fair-use attribution rules.',
+    ogType: 'website',
+    ogImageAlt: 'SpotCosmos educational publication Terms and Conditions',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Terms & Conditions', path: '/terms/' },
+    ],
+    schemaKind: 'WebPage',
+  },
+};
+
+const TOPIC_TITLE_OVERRIDES: Record<string, string> = {
+  'apollo-lunar-program': 'Apollo Lunar Program & Moon Landings — SpotCosmos',
+  'europa-clipper': 'Europa Clipper Ocean Moon Mission — SpotCosmos',
+  'artemis-lunar-program': 'Artemis Lunar Program & Moon Return — SpotCosmos',
+  'apollo-crewed-moonwalks': 'Apollo Lunar Program & Moon Landings — SpotCosmos',
+  'artemis-crewed-landers': 'Artemis Lunar Program & Moon Return — SpotCosmos',
+  'saturn-ring-dynamics': 'Gas & Ice Giants: Saturn Rings & Storms — SpotCosmos',
+};
+
+function buildHeadSeoConfig(routePath: string): HeadSeoConfig {
+  const canonicalPath = CANONICAL_ALIAS_MAP[routePath] ?? routePath;
+  const isAlias = canonicalPath !== routePath;
+  const robots = isAlias
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  const staticMeta = STATIC_HEAD_SEO[routePath];
+  if (staticMeta) {
+    return {
+      ...staticMeta,
+      metaTitle: fitTitle(staticMeta.metaTitle),
+      metaDescription: fitDescription(staticMeta.metaDescription),
+      robots,
+      canonicalPath,
+    };
+  }
+
+  const topicMatch = routePath.match(/^\/topics\/([^/]+)\/$/);
+  if (topicMatch) {
+    const topic = SPACE_TOPICS.find((t) => t.id === topicMatch[1]);
+    if (topic) {
+      const override = TOPIC_TITLE_OVERRIDES[topic.id];
+      const baseTitle = override
+        ? override
+        : topic.subTopicLabel.length < 16
+          ? `${topic.subTopicLabel} (${topic.categoryLabel}) — SpotCosmos`
+          : `${topic.subTopicLabel} — SpotCosmos`;
+      return {
+        metaTitle: fitTitle(baseTitle),
+        metaDescription: fitDescription(topic.subtitle, topic.leadParagraph),
+        ogType: 'article',
+        ogImageAlt: `${topic.title} — ${topic.categoryLabel} guide on SpotCosmos`,
+        robots,
+        canonicalPath,
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: topic.categoryLabel, path: `/${topic.categoryId}/` },
+          { name: topic.subTopicLabel, path: canonicalPath },
+        ],
+        schemaKind: 'Article',
+      };
+    }
+  }
+
+  return {
+    metaTitle: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
+    metaDescription:
+      'Explore interactive star maps, live ISS tracking, Sky Tonight planner, 3D Solar System, space weather alerts, and ISRO & global space missions.',
+    ogType: 'website',
+    ogImageAlt: OG_IMAGE_DEFAULT_ALT,
+    robots,
+    canonicalPath,
+    breadcrumbs: [{ name: 'Home', path: '/' }],
+    schemaKind: 'WebPage',
+  };
+}
+
+function buildHeadMetaBlock(cfg: HeadSeoConfig): string {
+  const canonicalUrl = `${SITE_ORIGIN}${cfg.canonicalPath}`;
+  return [
+    `    <title>${esc(cfg.metaTitle)}</title>`,
+    `    <meta name="description" content="${esc(cfg.metaDescription)}" />`,
+    `    <meta name="robots" content="${esc(cfg.robots)}" />`,
+    `    <link rel="canonical" href="${esc(canonicalUrl)}" />`,
+    `    <meta property="og:site_name" content="SpotCosmos" />`,
+    `    <meta property="og:locale" content="en_US" />`,
+    `    <meta property="og:type" content="${cfg.ogType}" />`,
+    `    <meta property="og:title" content="${esc(cfg.metaTitle)}" />`,
+    `    <meta property="og:description" content="${esc(cfg.metaDescription)}" />`,
+    `    <meta property="og:url" content="${esc(canonicalUrl)}" />`,
+    `    <meta property="og:image" content="${OG_IMAGE_URL}" />`,
+    `    <meta property="og:image:alt" content="${esc(cfg.ogImageAlt)}" />`,
+    `    <meta property="og:image:width" content="${OG_IMAGE_WIDTH}" />`,
+    `    <meta property="og:image:height" content="${OG_IMAGE_HEIGHT}" />`,
+    `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:title" content="${esc(cfg.metaTitle)}" />`,
+    `    <meta name="twitter:description" content="${esc(cfg.metaDescription)}" />`,
+    `    <meta name="twitter:image" content="${OG_IMAGE_URL}" />`,
+    `    <meta name="twitter:image:alt" content="${esc(cfg.ogImageAlt)}" />`,
+  ].join('\n');
+}
+
+function buildJsonLd(cfg: HeadSeoConfig, seoBody: { title: string; lead: string }): Record<string, unknown> {
+  const canonicalUrl = `${SITE_ORIGIN}${cfg.canonicalPath}`;
+  const publisherObj = {
+    '@type': 'Organization',
+    '@id': `${SITE_ORIGIN}/#organization`,
+    name: 'SpotCosmos',
+    url: SITE_ORIGIN,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_ORIGIN}/favicon.svg`,
+    },
+  };
+
+  if (cfg.schemaKind === 'Home') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        publisherObj,
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE_ORIGIN}/#website`,
+          name: 'SpotCosmos',
+          url: SITE_ORIGIN,
+          description: cfg.metaDescription,
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: `${SITE_ORIGIN}/explore/?q={search_term_string}`,
+            },
+            'query-input': 'required name=search_term_string',
+          },
+        },
+        {
+          '@type': 'WebApplication',
+          name: 'SpotCosmos Interactive Astronomy & Spaceflight Atlas',
+          url: SITE_ORIGIN,
+          applicationCategory: 'EducationalApplication',
+          operatingSystem: 'Any',
+          browserRequirements: 'Requires JavaScript and WebGL for 3D Solar System',
+          description: cfg.metaDescription,
+          image: OG_IMAGE_URL,
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+        },
+      ],
+    };
+  }
+
+  const graph: Record<string, unknown>[] = [];
+
+  if (cfg.schemaKind === 'WebApplication') {
+    graph.push({
+      '@type': 'WebApplication',
+      name: seoBody.title,
+      url: canonicalUrl,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any',
+      description: cfg.metaDescription,
+      image: OG_IMAGE_URL,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      ...(cfg.appFeatures ? { featureList: cfg.appFeatures } : {}),
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'SpotCosmos',
+        url: SITE_ORIGIN,
+      },
+      publisher: publisherObj,
+    });
+  } else if (cfg.schemaKind === 'Article') {
+    graph.push({
+      '@type': 'Article',
+      headline: seoBody.title,
+      name: seoBody.title,
+      description: cfg.metaDescription,
+      url: canonicalUrl,
+      image: OG_IMAGE_URL,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      author: {
+        '@type': 'Organization',
+        name: 'SpotCosmos Editorial',
+        url: SITE_ORIGIN,
+      },
+      publisher: publisherObj,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'SpotCosmos',
+        url: SITE_ORIGIN,
+      },
+    });
+  } else {
+    graph.push({
+      '@type': cfg.schemaKind,
+      name: seoBody.title,
+      url: canonicalUrl,
+      description: cfg.metaDescription,
+      image: OG_IMAGE_URL,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'SpotCosmos',
+        url: SITE_ORIGIN,
+      },
+    });
+  }
+
+  if (cfg.breadcrumbs.length > 0) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: cfg.breadcrumbs.map((step, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: step.name,
+        item: `${SITE_ORIGIN}${step.path}`,
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
 
 const files = walkHtmlFiles(ROOT_DIR);
 let minWords = Infinity;
@@ -981,61 +1557,27 @@ let maxWords = 0;
 let homeWords = 0;
 let updatedCount = 0;
 let h1Issues = 0;
+let metaIssues = 0;
 
 for (const filePath of files) {
   const rel = path.relative(ROOT_DIR, filePath).replace(/\\/g, '/');
   const routePath = rel === 'index.html' ? '/' : '/' + rel.replace(/index\.html$/, '');
-  const canonicalUrl = `${SITE_ORIGIN}${routePath}`;
   let html = fs.readFileSync(filePath, 'utf8');
 
   const seo = buildPageSeoBody(routePath);
+  const headCfg = buildHeadSeoConfig(routePath);
   const innerHtml = wrapSemanticPage(seo);
 
-  // Build Schema.org JSON-LD (always refresh cleanly)
-  const ldJson =
-    seo.schemaType === 'WebSite'
-      ? {
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'WebSite',
-              name: 'SpotCosmos',
-              url: SITE_ORIGIN,
-              description: seo.lead,
-              publisher: {
-                '@type': 'Organization',
-                name: 'SpotCosmos',
-                url: SITE_ORIGIN,
-                logo: `${SITE_ORIGIN}/favicon.svg`,
-              },
-            },
-            {
-              '@type': 'FAQPage',
-              mainEntity: HOME_FAQ_LD.map((item) => ({
-                '@type': 'Question',
-                name: item.q,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: item.a,
-                },
-              })),
-            },
-          ],
-        }
-      : {
-          '@context': 'https://schema.org',
-          '@type': seo.schemaType,
-          name: seo.title,
-          headline: seo.title,
-          url: canonicalUrl,
-          description: seo.lead,
-          isPartOf: {
-            '@type': 'WebSite',
-            name: 'SpotCosmos',
-            url: SITE_ORIGIN,
-          },
-        };
+  // 1. Update SEO head block (<title>, description, robots, canonical, OG + Twitter cards)
+  const headMetaBlock = buildHeadMetaBlock(headCfg);
+  const headBlockPattern = /[ \t]*<title>[\s\S]*?(?=[ \t]*<link rel="preconnect")/;
+  if (!headBlockPattern.test(html)) {
+    throw new Error(`Could not find SEO <head> metadata block in ${rel}`);
+  }
+  html = html.replace(headBlockPattern, () => `${headMetaBlock}\n`);
 
+  // 2. Refresh Schema.org JSON-LD (@graph)
+  const ldJson = buildJsonLd(headCfg, seo);
   const ldBlock = `    <script type="application/ld+json">\n      ${JSON.stringify(ldJson)}\n    </script>`;
   const existingLdPattern = /[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>/;
   if (existingLdPattern.test(html)) {
@@ -1044,7 +1586,7 @@ for (const filePath of files) {
     html = html.replace('  </head>', () => `${ldBlock}\n  </head>`);
   }
 
-  // Populate <div id="root" ...>...</div> (preserving any data-* attributes on #root!)
+  // 3. Populate <div id="root" ...>...</div> (preserving any data-* attributes on #root!)
   const rootPattern = /(<div id="root"[^>]*>)[\s\S]*?(<\/div>\s*<script type="module")/;
   if (!rootPattern.test(html)) {
     throw new Error(`Could not find #root mount point in ${rel}`);
@@ -1053,6 +1595,15 @@ for (const filePath of files) {
 
   fs.writeFileSync(filePath, html, 'utf8');
   updatedCount++;
+
+  if (headCfg.metaTitle.length < 30 || headCfg.metaTitle.length > 60) {
+    metaIssues++;
+    console.warn(`TITLE LENGTH (${headCfg.metaTitle.length}) in ${rel}: ${headCfg.metaTitle}`);
+  }
+  if (headCfg.metaDescription.length < 120 || headCfg.metaDescription.length > 160) {
+    metaIssues++;
+    console.warn(`DESC LENGTH (${headCfg.metaDescription.length}) in ${rel}: ${headCfg.metaDescription}`);
+  }
 
   const words = countWords(innerHtml);
   if (routePath === '/') homeWords = words;
@@ -1079,5 +1630,5 @@ for (const filePath of files) {
 }
 
 console.log(
-  `Pre-rendered semantic SEO HTML + JSON-LD across ${updatedCount} pages (home: ${homeWords} words, all pages: ${minWords}–${maxWords} words, H1 mismatches: ${h1Issues}).`
+  `Pre-rendered semantic SEO HTML + Head Meta + JSON-LD across ${updatedCount} pages (home: ${homeWords} words, all pages: ${minWords}–${maxWords} words, H1 mismatches: ${h1Issues}, Meta issues: ${metaIssues}).`
 );

@@ -74,8 +74,8 @@ export function HeaderMobileDrawer({
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(null);
 
   return (
-    <div className="md:hidden border-t border-white/[0.12] bg-[#070A12]/98 max-h-[82vh] overflow-y-auto">
-      <div className="px-4 py-4 space-y-2.5">
+    <div className="md:hidden border-t border-white/[0.12] bg-[#070A12]/98 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain">
+      <div className="px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-2.5">
         <button
           type="button"
           onClick={onOpenFact}

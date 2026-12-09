@@ -429,8 +429,8 @@ export function SpaceQuizPage() {
           aria-label="Space Quiz highlights"
           className="rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/80 shadow-[0_-6px_28px_rgba(34,211,238,0.34),0_12px_36px_rgba(217,26,140,0.24),0_20px_44px_rgba(7,6,36,0.52)] overflow-hidden"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-            <div className="p-5 sm:p-6 text-center flex flex-col items-center">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200">
+            <div className="bg-white p-4 sm:p-6 text-center flex flex-col items-center">
               <span className="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-3">
                 <Orbit className="w-5 h-5" />
               </span>
@@ -442,7 +442,7 @@ export function SpaceQuizPage() {
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 text-center flex flex-col items-center">
+            <div className="bg-white p-4 sm:p-6 text-center flex flex-col items-center">
               <span className="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-3">
                 <Rocket className="w-5 h-5" />
               </span>
@@ -454,7 +454,7 @@ export function SpaceQuizPage() {
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 text-center flex flex-col items-center">
+            <div className="bg-white p-4 sm:p-6 text-center flex flex-col items-center">
               <span className="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-3">
                 <Star className="w-5 h-5" />
               </span>
@@ -466,7 +466,7 @@ export function SpaceQuizPage() {
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 text-center flex flex-col items-center">
+            <div className="bg-white p-4 sm:p-6 text-center flex flex-col items-center">
               <span className="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-3">
                 <Trophy className="w-5 h-5" />
               </span>
@@ -740,7 +740,7 @@ export function SpaceQuizPage() {
                     <button
                       type="button"
                       onClick={() => setPhase('setup')}
-                      className="inline-flex items-center gap-1 font-sans font-medium text-slate-500 hover:text-[#1B1954] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 min-h-[38px] px-2 rounded-md font-sans font-medium text-slate-500 hover:text-[#1B1954] hover:bg-slate-200/60 transition-colors cursor-pointer"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                       <span>Setup</span>
@@ -883,7 +883,7 @@ export function SpaceQuizPage() {
                       <button
                         type="button"
                         onClick={handleAdvance}
-                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#D91A8C] hover:bg-[#B81474] text-white font-display text-sm font-bold shadow-[0_6px_18px_rgba(217,26,140,0.32)] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91A8C] focus-visible:ring-offset-2"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-[#D91A8C] hover:bg-[#B81474] text-white font-display text-sm font-bold shadow-[0_6px_18px_rgba(217,26,140,0.32)] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91A8C] focus-visible:ring-offset-2"
                       >
                         <span>
                           {currentIdx + 1 < questions.length

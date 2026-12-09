@@ -1327,7 +1327,7 @@ export function SolarSystem3DPage() {
   return (
     <section
       aria-label="Interactive 3D Solar System Model"
-      className="flex flex-col lg:flex-row w-full h-[calc(100dvh-4rem)] overflow-hidden bg-[#03050C] select-none"
+      className="flex flex-col lg:flex-row w-full h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-4rem)] overflow-hidden bg-[#03050C] select-none"
     >
       {/* DEDICATED 3D WEBGL VIEWPORT (100% Unobstructed — Descriptions Render Outside This Box) */}
       <div className="relative flex-1 min-h-0 min-w-0 overflow-hidden bg-[#03050C]">
@@ -1477,7 +1477,7 @@ export function SolarSystem3DPage() {
         </div>
 
         {/* Ergonomic Bottom Thumb-Zone Controls Dock + Always-Accessible Hide/Show Controls Button */}
-        <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 z-20 w-[min(940px,calc(100%-1rem))] -translate-x-1/2 flex flex-col items-center pointer-events-none">
+        <div className="absolute bottom-[calc(0.625rem+env(safe-area-inset-bottom))] sm:bottom-4 left-1/2 z-20 w-[min(940px,calc(100%-1rem))] -translate-x-1/2 flex flex-col items-center pointer-events-none">
           {/* Always-Accessible 44px Hide / Show Controls Bar */}
           <div className="pointer-events-auto flex items-center gap-1.5">
             <button

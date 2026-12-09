@@ -425,20 +425,20 @@ export function ExplorePage({
             <div
               role="tablist"
               aria-label="In-page interactive workspace"
-              className="inline-flex items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90"
+              className="flex sm:inline-flex w-full sm:w-auto items-stretch overflow-x-auto no-scrollbar border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeLabTab === 'planets'}
                 onClick={() => onSelectLabTab('planets')}
-                className={`relative inline-flex items-center gap-2 px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   activeLabTab === 'planets'
                     ? 'bg-[#324D7C] text-white font-semibold'
                     : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
-                <Orbit className="w-3.5 h-3.5" />
+                <Orbit className="w-3.5 h-3.5 shrink-0" />
                 <span>Planet Guide</span>
                 {activeLabTab === 'planets' && (
                   <span
@@ -452,13 +452,13 @@ export function ExplorePage({
                 role="tab"
                 aria-selected={activeLabTab === 'kids'}
                 onClick={() => onSelectLabTab('kids')}
-                className={`relative inline-flex items-center gap-2 px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   activeLabTab === 'kids'
                     ? 'bg-[#324D7C] text-white font-semibold'
                     : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>Kids Space Club</span>
                 {activeLabTab === 'kids' && (
                   <span
@@ -516,14 +516,14 @@ export function ExplorePage({
           <div
             role="tablist"
             aria-label="Filter articles by category"
-            className="inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90 mb-8"
+            className="flex sm:inline-flex w-full sm:w-auto items-stretch overflow-x-auto no-scrollbar border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90 mb-8"
           >
             <button
               type="button"
               role="tab"
               aria-selected={articleFilter === 'highlights'}
               onClick={() => setArticleFilter('highlights')}
-              className={`relative px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`relative min-h-[44px] px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 articleFilter === 'highlights'
                   ? 'bg-[#324D7C] text-white font-semibold'
                   : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
@@ -545,7 +545,7 @@ export function ExplorePage({
                 role="tab"
                 aria-selected={articleFilter === cat.id}
                 onClick={() => setArticleFilter(cat.id)}
-                className={`relative px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative min-h-[44px] px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   articleFilter === cat.id
                     ? 'bg-[#324D7C] text-white font-semibold'
                     : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
@@ -565,7 +565,7 @@ export function ExplorePage({
               <button
                 type="button"
                 onClick={() => setArticleFilter('highlights')}
-                className="px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7AA2E3] hover:text-white hover:bg-white/[0.05] cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[44px] px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7AA2E3] hover:text-white hover:bg-white/[0.05] cursor-pointer whitespace-nowrap shrink-0"
               >
                 Show fewer
               </button>
