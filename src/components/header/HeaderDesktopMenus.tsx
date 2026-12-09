@@ -195,6 +195,8 @@ const LIVE_SKY_LINKS: {
   },
 ];
 
+const TOPIC_NAV_CATEGORIES = NAV_CATEGORIES.filter((c) => c.id !== 'missions');
+
 export function TopicsDropdownMenu({
   activePage,
   hoveredCatId,
@@ -202,7 +204,7 @@ export function TopicsDropdownMenu({
   onClearPendingClose,
 }: TopicsDropdownMenuProps) {
   const activeCategoryData =
-    NAV_CATEGORIES.find((c) => c.id === hoveredCatId) ?? NAV_CATEGORIES[0];
+    TOPIC_NAV_CATEGORIES.find((c) => c.id === hoveredCatId) ?? TOPIC_NAV_CATEGORIES[0];
 
   return (
     <div
@@ -214,7 +216,7 @@ export function TopicsDropdownMenu({
       <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 grid grid-cols-12 gap-8">
         <div className="col-span-4 border-r border-white/10 pr-6 space-y-1">
           <p className="text-xs font-medium text-slate-400 px-3 pb-2">Choose a subject</p>
-          {NAV_CATEGORIES.map((category) => {
+          {TOPIC_NAV_CATEGORIES.map((category) => {
             const isSelected = category.id === activeCategoryData.id;
             return (
               <a
@@ -455,28 +457,13 @@ export function DiscoverDropdownMenu({
       onMouseEnter={onClearPendingClose}
       className="hidden md:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#080C16]/98 shadow-2xl"
     >
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 py-5 grid grid-cols-12 gap-8 items-center">
-        <div className="col-span-4 border-r border-white/10 pr-6 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-sky-300">
-            <Compass className="w-3.5 h-3.5" />
-            <span>Discover</span>
-          </div>
-
-          <a
-            href={ROUTES.spaceQuiz}
-            role="menuitem"
-            className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-sm font-medium transition-colors ${
-              activePage === 'space-quiz'
-                ? 'border-[#D91A8C]/75 bg-[#D91A8C]/25 text-white'
-                : 'border-[#D91A8C]/45 bg-[#D91A8C]/12 text-pink-200 hover:bg-[#D91A8C]/22 hover:text-white'
-            }`}
-          >
-            <span>Space Knowledge Quiz</span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-          </a>
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 py-5 space-y-3">
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-sky-300">
+          <Compass className="w-3.5 h-3.5" />
+          <span>Discover</span>
         </div>
 
-        <div className="col-span-8 grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           {DISCOVER_MENU_ITEMS.map((item) => {
             const isActive = activePage === item.page;
             return (

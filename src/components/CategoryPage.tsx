@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import {
+  DUPLICATE_TOPIC_IDS,
   GALLERY_PLATES,
   NAV_CATEGORIES,
   SPACE_TOPICS,
@@ -32,6 +33,7 @@ export function CategoryPage({ categoryId, onInspectPlate }: CategoryPageProps) 
     const query = searchQuery.trim().toLowerCase();
     return SPACE_TOPICS.filter((topic) => {
       if (topic.categoryId !== categoryId) return false;
+      if (DUPLICATE_TOPIC_IDS.has(topic.id)) return false;
       if (!query) return true;
       return (
         topic.title.toLowerCase().includes(query) ||
@@ -55,11 +57,11 @@ export function CategoryPage({ categoryId, onInspectPlate }: CategoryPageProps) 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2 text-slate-400">
             <a
-              href={ROUTES.explore}
+              href={ROUTES.home}
               className="inline-flex items-center gap-1.5 text-slate-200 hover:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Explore</span>
+              <span>Home</span>
             </a>
             <span aria-hidden="true" className="text-slate-600">
               /

@@ -1,12 +1,10 @@
-import { NAV_CATEGORIES } from '../../data/spaceData';
 import { ROUTES } from '../../lib/routes';
 
 export type MissionDropdownGroupId =
   | 'indian-isro'
   | 'international'
   | 'by-destination'
-  | 'by-status'
-  | 'dossiers';
+  | 'by-status';
 
 export interface MissionDropdownSubTopic {
   id: string;
@@ -24,15 +22,6 @@ export interface MissionDropdownGroup {
   accent?: 'amber' | 'emerald';
   items: MissionDropdownSubTopic[];
 }
-
-const MISSION_DOSSIER_SUBTOPICS: MissionDropdownSubTopic[] = (
-  NAV_CATEGORIES.find((c) => c.id === 'missions')?.subTopics ?? []
-).map((sub) => ({
-  id: sub.id,
-  label: sub.label,
-  summary: sub.summary,
-  href: ROUTES.topic(sub.id),
-}));
 
 export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
   {
@@ -188,15 +177,6 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
         href: `${ROUTES.missions}?status=completed`,
       },
     ],
-  },
-  {
-    id: 'dossiers',
-    label: 'Mission Dossiers',
-    description:
-      'In-depth scientific briefings on iconic spaceflight programs and deep-space probes.',
-    viewAllLabel: 'Missions directory',
-    viewAllHref: ROUTES.missions,
-    items: MISSION_DOSSIER_SUBTOPICS,
   },
 ];
 

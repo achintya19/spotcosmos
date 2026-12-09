@@ -3,7 +3,6 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import type { CategoryId } from '../data/spaceData';
 import { ROUTES } from '../lib/routes';
 import { useDismissibleLayer } from '../hooks/useDismissibleLayer';
-import { UniverseOriginIcon } from './UniverseOriginIcon';
 import { SpaceFactIcon } from './SpaceFactIcon';
 import { BrandLogo } from './BrandLogo';
 import type { MissionDropdownGroupId } from './header/missionDropdownData';
@@ -73,7 +72,7 @@ export function Header({
 }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<DesktopMenu>(null);
   const [hoveredCatId, setHoveredCatId] = useState<CategoryId>(
-    activeCategory !== 'all' ? activeCategory : 'solar-system'
+    activeCategory !== 'all' && activeCategory !== 'missions' ? activeCategory : 'solar-system'
   );
   const [hoveredMissionGroupId, setHoveredMissionGroupId] =
     useState<MissionDropdownGroupId>('indian-isro');
@@ -163,25 +162,6 @@ export function Header({
           aria-label="Primary navigation"
           className="hidden md:flex items-stretch h-full border-x border-white/[0.11] divide-x divide-white/[0.11]"
         >
-          <a
-            href={ROUTES.explore}
-            onMouseEnter={closeDesktopMenus}
-            aria-current={activePage === 'explore' ? 'page' : undefined}
-            className={`relative h-full px-2.5 lg:px-3.5 xl:px-4 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'explore'
-                ? 'bg-[#324D7C]/35 text-white'
-                : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
-            }`}
-          >
-            <span>Explore</span>
-            <span
-              aria-hidden="true"
-              className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'explore' ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
-              }`}
-            />
-          </a>
-
           <div
             className="relative h-full flex items-stretch"
             onMouseEnter={() => handleOpenMenu('missions')}
@@ -413,26 +393,6 @@ export function Header({
               Space Fact of the Day
             </span>
           </button>
-
-          <a
-            href={ROUTES.universeOrigin}
-            aria-label="Origin of the Universe"
-            aria-current={activePage === 'universe-origin' ? 'page' : undefined}
-            title="Origin of the Universe"
-            className={`hidden sm:inline-flex group relative items-center justify-center w-9 h-9 rounded-full border transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7AA2E3] ${
-              activePage === 'universe-origin'
-                ? 'border-[#7AA2E3] bg-[#324D7C]/45 text-white'
-                : 'border-white/20 bg-white/[0.04] text-slate-200 hover:border-[#7AA2E3]/80 hover:bg-[#324D7C]/30 hover:text-white'
-            }`}
-          >
-            <UniverseOriginIcon className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
-            <span
-              role="tooltip"
-              className="pointer-events-none hidden sm:block absolute top-full right-0 mt-2 px-2.5 py-1 rounded-[2px] border border-white/15 bg-[#080C16]/96 font-display text-[10px] uppercase tracking-[0.14em] font-medium text-white whitespace-nowrap opacity-0 translate-y-0.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all shadow-lg"
-            >
-              Origin of the Universe
-            </span>
-          </a>
 
           <button
             type="button"

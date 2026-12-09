@@ -5,6 +5,7 @@ import { SPACE_MISSIONS } from '../data/missionsData';
 import { SOLAR_BODIES_3D } from '../data/solarSystem3DData';
 import {
   CELESTIAL_BODIES,
+  DUPLICATE_TOPIC_IDS,
   GALLERY_PLATES,
   NAV_CATEGORIES,
   SPACE_TOPICS,
@@ -281,8 +282,9 @@ function buildGlobalSearchIndex(): GlobalSearchItem[] {
     )
   );
 
-  // 2. Discipline Category Pages (5)
+  // 2. Discipline Category Pages (excluding Missions, which has its own dedicated catalog)
   for (const cat of NAV_CATEGORIES) {
+    if (cat.id === 'missions') continue;
     items.push(
       makeItem(
         {
@@ -350,8 +352,9 @@ function buildGlobalSearchIndex(): GlobalSearchItem[] {
     );
   }
 
-  // 3. All 28 Space Topics + Enriched Study Concepts
+  // 3. Space Topics + Enriched Study Concepts (excluding duplicate sub-topic aliases)
   for (const topic of SPACE_TOPICS) {
+    if (DUPLICATE_TOPIC_IDS.has(topic.id)) continue;
     const enrichment = TOPIC_ENRICHMENTS[topic.id];
     const specKeywords = topic.specs.map((s) => `${s.label} ${s.value} ${s.unit ?? ''}`);
     const enrichmentKeywords = enrichment

@@ -3,7 +3,6 @@ import { ROUTES } from '../lib/routes';
 import { BrandLogo } from './BrandLogo';
 
 const FOOTER_PRIMARY_LINKS: { label: string; href: string; className?: string }[] = [
-  { label: 'Explore', href: ROUTES.explore },
   { label: 'Missions', href: ROUTES.missions },
   { label: 'Sky Tonight', href: ROUTES.skyTonight, className: 'text-emerald-300 hover:text-emerald-200' },
   { label: 'Star Map', href: ROUTES.starMap, className: 'text-sky-300 hover:text-sky-200' },
@@ -57,7 +56,7 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10 text-[11px]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-display uppercase tracking-[0.12em]">
-            {NAV_CATEGORIES.map((category) => (
+            {NAV_CATEGORIES.filter((c) => c.id !== 'missions').map((category) => (
               <a
                 key={category.id}
                 href={ROUTES.category(category.id)}

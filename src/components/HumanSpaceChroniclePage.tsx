@@ -45,11 +45,11 @@ export function HumanSpaceChroniclePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <a
-              href={ROUTES.explore}
+              href={ROUTES.home}
               className="inline-flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return to Explore Atlas</span>
+              <span>Return Home</span>
             </a>
             <div className="text-xs font-mono text-emerald-400/90">
               Chronological Exhibition · 1957 – 2030s · {HUMAN_SPACE_MILESTONES.length} Chapters

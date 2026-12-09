@@ -102,18 +102,6 @@ export function HeaderMobileDrawer({
           </span>
         </button>
 
-        <a
-          href={ROUTES.explore}
-          className={`w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 rounded-[2px] font-display text-xs font-medium uppercase tracking-[0.14em] border transition-colors ${
-            activePage === 'explore'
-              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
-              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
-          }`}
-        >
-          <span>Explore Hub</span>
-          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-        </a>
-
         <div
           className={`rounded-[2px] border transition-colors ${
             activePage === 'missions'
@@ -387,7 +375,7 @@ export function HeaderMobileDrawer({
 
         <div className="pt-3 border-t border-white/10">
           <p className="text-xs font-medium text-slate-400 px-1 pb-2">Browse Topics</p>
-          {NAV_CATEGORIES.map((category) => {
+          {NAV_CATEGORIES.filter((c) => c.id !== 'missions').map((category) => {
             const expanded = expandedCat === category.id;
             return (
               <div key={category.id} className="border-b border-white/10 last:border-b-0">

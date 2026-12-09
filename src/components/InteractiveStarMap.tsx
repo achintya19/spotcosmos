@@ -1797,8 +1797,8 @@ export function InteractiveStarMap({
         {standalonePage && (
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400">
-              <a href={ROUTES.explore} className="hover:text-white transition-colors">
-                Explore
+              <a href={ROUTES.home} className="hover:text-white transition-colors">
+                Home
               </a>
               <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
               <span className="text-slate-200 font-medium">Interactive Star Map</span>

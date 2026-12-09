@@ -633,11 +633,11 @@ export function UniverseOriginPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2 text-slate-400">
             <a
-              href={ROUTES.explore}
+              href={ROUTES.home}
               className="inline-flex items-center gap-1.5 text-slate-200 hover:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Explore</span>
+              <span>Home</span>
             </a>
             <span aria-hidden="true" className="text-slate-600">
               /

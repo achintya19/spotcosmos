@@ -8,6 +8,7 @@ import {
   Layers,
 } from 'lucide-react';
 import {
+  DUPLICATE_TOPIC_IDS,
   NAV_CATEGORIES,
   SPACE_TOPICS,
   type GalleryPlate,
@@ -46,9 +47,27 @@ export function TopicDetailPage({
     .map((sub) => SPACE_TOPICS.find((item) => item.id === sub.id))
     .filter((item): item is SpaceTopic => Boolean(item));
 
-  const relatedTopics = topic.relatedIds
+  const excludedRelatedIds = new Set<string>([
+    topic.id,
+    ...siblingTopics.map((s) => s.id),
+    ...DUPLICATE_TOPIC_IDS,
+  ]);
+
+  const primaryRelated = topic.relatedIds
+    .filter((id) => !excludedRelatedIds.has(id))
     .map((id) => SPACE_TOPICS.find((item) => item.id === id))
     .filter((item): item is SpaceTopic => Boolean(item));
+
+  const relatedTopics: SpaceTopic[] = [...primaryRelated];
+  if (relatedTopics.length < 3) {
+    const usedIds = new Set<string>([...excludedRelatedIds, ...relatedTopics.map((r) => r.id)]);
+    for (const candidate of SPACE_TOPICS) {
+      if (relatedTopics.length >= 3) break;
+      if (candidate.categoryId === topic.categoryId || usedIds.has(candidate.id)) continue;
+      relatedTopics.push(candidate);
+      usedIds.add(candidate.id);
+    }
+  }
 
   const openHeroLightbox = () => {
     if (!topic.image) return;
@@ -72,11 +91,11 @@ export function TopicDetailPage({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-2 text-slate-400">
             <a
-              href={ROUTES.explore}
+              href={ROUTES.home}
               className="inline-flex items-center gap-1.5 text-slate-200 hover:text-emerald-300 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Explore</span>
+              <span>Home</span>
             </a>
             <span aria-hidden="true" className="text-slate-600">
               /

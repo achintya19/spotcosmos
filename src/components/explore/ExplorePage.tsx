@@ -2,15 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  Calendar,
   Compass,
   Globe,
   Moon,
   Orbit,
+  ShieldCheck,
   Sparkles,
+  Star,
   Telescope,
 } from 'lucide-react';
 import {
+  DUPLICATE_TOPIC_IDS,
   GALLERY_PLATES,
   NAV_CATEGORIES,
   SPACE_IMAGES,
@@ -62,11 +64,11 @@ const SHOWCASE_PORTALS: {
     href: ROUTES.solarSystem3D,
   },
   {
-    id: 'portal-missions',
-    title: 'Planetary Missions',
-    subtitle: 'Apollo, Artemis, Voyager, Parker & Mars probes',
-    image: SPACE_IMAGES.marsRover,
-    href: ROUTES.category('missions'),
+    id: 'portal-space-weather',
+    title: 'Space Weather & Aurora',
+    subtitle: 'Live solar flares, geomagnetic Kp storms & aurora oval',
+    image: SPACE_IMAGES.parkerSolarProbe,
+    href: ROUTES.spaceWeather,
   },
   {
     id: 'portal-observatories',
@@ -84,14 +86,19 @@ const SHOWCASE_PORTALS: {
   },
 ];
 
-// Curated starter set (one standout article from each major discipline) so users never face a 28-card wall
+const ARTICLE_CATEGORIES = NAV_CATEGORIES.filter((c) => c.id !== 'missions');
+const UNIQUE_ARTICLES = SPACE_TOPICS.filter(
+  (t) => t.categoryId !== 'missions' && !DUPLICATE_TOPIC_IDS.has(t.id)
+);
+
+// Curated starter set (standout articles across core disciplines) so users never face a 28-card wall
 const HIGHLIGHT_TOPIC_IDS = new Set([
   'saturn-ring-dynamics',
   'black-holes-relativity',
-  'apollo-lunar-program',
   'webb-infrared-observatory',
   'international-space-station',
   'exoplanets-habitability',
+  'ocean-worlds',
 ]);
 
 interface ExplorePageProps {
@@ -153,12 +160,12 @@ export function ExplorePage({
 
   const visibleArticles = useMemo(() => {
     if (articleFilter === 'highlights') {
-      return SPACE_TOPICS.filter((t) => HIGHLIGHT_TOPIC_IDS.has(t.id));
+      return UNIQUE_ARTICLES.filter((t) => HIGHLIGHT_TOPIC_IDS.has(t.id));
     }
     if (articleFilter === 'all') {
-      return SPACE_TOPICS;
+      return UNIQUE_ARTICLES;
     }
-    return SPACE_TOPICS.filter((t) => t.categoryId === articleFilter);
+    return UNIQUE_ARTICLES.filter((t) => t.categoryId === articleFilter);
   }, [articleFilter]);
 
   const visiblePlates = showAllPlates ? GALLERY_PLATES : GALLERY_PLATES.slice(0, 4);
@@ -215,9 +222,39 @@ export function ExplorePage({
             ))}
           </div>
 
-          {/* Signature Glowing White 4-Column Feature Strip (Special Interactive Guides) */}
+          {/* Signature Glowing White 4-Column Feature Strip (Discover Interactive Guides) */}
           <RevealOnScroll delayMs={120} distancePx={16}>
             <div className="mt-7 cosmic-card-glow overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-slate-200 lg:bg-white lg:gap-0 lg:divide-x divide-slate-200">
+              <a
+                href={ROUTES.spaceQuiz}
+                className="group bg-white p-5 sm:p-6 flex flex-col items-center text-center hover:bg-slate-50/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D91B8C]"
+              >
+                <div className="w-11 h-11 rounded-full cosmic-icon-gradient flex items-center justify-center shrink-0 shadow-md transition-transform duration-200 group-hover:scale-105">
+                  <Star className="w-5 h-5 text-white" />
+                </div>
+                <div className="mt-3.5 font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
+                  Space Knowledge Quiz
+                </div>
+                <p className="text-xs text-[#4B556B] mt-1.5 leading-relaxed max-w-[22ch]">
+                  10-star cosmic quiz with instant science facts
+                </p>
+              </a>
+
+              <a
+                href={ROUTES.spaceMyths}
+                className="group bg-white p-5 sm:p-6 flex flex-col items-center text-center hover:bg-slate-50/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D91B8C]"
+              >
+                <div className="w-11 h-11 rounded-full cosmic-icon-gradient flex items-center justify-center shrink-0 shadow-md transition-transform duration-200 group-hover:scale-105">
+                  <ShieldCheck className="w-5 h-5 text-white" />
+                </div>
+                <div className="mt-3.5 font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
+                  Space Myth Buster
+                </div>
+                <p className="text-xs text-[#4B556B] mt-1.5 leading-relaxed max-w-[22ch]">
+                  18 famous space myths debunked with telemetry
+                </p>
+              </a>
+
               <a
                 href={ROUTES.universeOrigin}
                 className="group bg-white p-5 sm:p-6 flex flex-col items-center text-center hover:bg-slate-50/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D91B8C]"
@@ -245,36 +282,6 @@ export function ExplorePage({
                 </div>
                 <p className="text-xs text-[#4B556B] mt-1.5 leading-relaxed max-w-[22ch]">
                   12 cosmic object families with imagery
-                </p>
-              </a>
-
-              <a
-                href={ROUTES.spaceClub}
-                className="group bg-white p-5 sm:p-6 flex flex-col items-center text-center hover:bg-slate-50/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D91B8C]"
-              >
-                <div className="w-11 h-11 rounded-full cosmic-icon-gradient flex items-center justify-center shrink-0 shadow-md transition-transform duration-200 group-hover:scale-105">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
-                <div className="mt-3.5 font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
-                  Junior Space Club
-                </div>
-                <p className="text-xs text-[#4B556B] mt-1.5 leading-relaxed max-w-[22ch]">
-                  Cartoon planets, story comics &amp; quiz
-                </p>
-              </a>
-
-              <a
-                href={ROUTES.timeline}
-                className="group bg-white p-5 sm:p-6 flex flex-col items-center text-center hover:bg-slate-50/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D91B8C]"
-              >
-                <div className="w-11 h-11 rounded-full cosmic-icon-gradient flex items-center justify-center shrink-0 shadow-md transition-transform duration-200 group-hover:scale-105">
-                  <Calendar className="w-5 h-5 text-white" />
-                </div>
-                <div className="mt-3.5 font-display text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] transition-colors">
-                  Spaceflight Timeline
-                </div>
-                <p className="text-xs text-[#4B556B] mt-1.5 leading-relaxed max-w-[22ch]">
-                  1957–2030s human spaceflight archive
                 </p>
               </a>
             </div>
@@ -500,7 +507,7 @@ export function ExplorePage({
                 onClick={() => setArticleFilter('all')}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <span>Show all {SPACE_TOPICS.length} articles</span>
+                <span>Show all {UNIQUE_ARTICLES.length} articles</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -531,7 +538,7 @@ export function ExplorePage({
               )}
             </button>
 
-            {NAV_CATEGORIES.map((cat) => (
+            {ARTICLE_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"

@@ -230,9 +230,9 @@ export default function App() {
     route.kind === 'space-quiz';
   const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
   const showFloatingRightDock = !isStandaloneViewport && !isDedicatedDashboard;
-  const showFloatingQuizIcon = route.kind !== 'space-quiz' && route.kind !== 'solar-system-3d';
-  const hasDesktopRightRail =
-    showFloatingRightDock || (showFloatingQuizIcon && route.kind !== 'home');
+  const showFloatingQuizIcon =
+    route.kind !== 'home' && route.kind !== 'space-quiz' && route.kind !== 'solar-system-3d';
+  const hasDesktopRightRail = showFloatingRightDock || showFloatingQuizIcon;
   const desktopGutterClass = showFloatingLeftRail
     ? 'md:pl-[96px] md:pr-[96px] 2xl:px-0'
     : hasDesktopRightRail
@@ -459,15 +459,6 @@ export default function App() {
           <div className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5 pointer-events-none">
             {showFloatingRightDock && <CelestialWeightMeter variant="floating" />}
             {showFloatingQuizIcon && <SpaceQuizFloatingButton variant="floating" />}
-          </div>
-        </Suspense>
-      )}
-
-      {/* Compact Mobile Floating Space Quiz Launcher on Full-Screen Home Hero */}
-      {route.kind === 'home' && (
-        <Suspense fallback={null}>
-          <div className="md:hidden fixed right-3 bottom-4 z-30 pointer-events-none">
-            <SpaceQuizFloatingButton variant="floating" />
           </div>
         </Suspense>
       )}

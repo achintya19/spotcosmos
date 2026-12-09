@@ -120,6 +120,11 @@ export const SPACE_IMAGES = {
   gravitationalLensing: '/src/assets/images/subtopic_gravitational_lensing_1796464245364.jpg',
 } as const;
 
+export const DUPLICATE_TOPIC_IDS = new Set<string>([
+  'apollo-crewed-moonwalks',
+  'artemis-crewed-landers',
+]);
+
 export const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'missions',
@@ -270,20 +275,10 @@ export const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'human-spaceflight',
     label: 'Human Spaceflight',
-    shortDescription: 'Apollo & Artemis crewed expeditions, orbital stations, EVA suits, and heavy lift.',
+    shortDescription: 'Orbital stations, lunar habitats, EVA spacesuits, and heavy-lift launch vehicles.',
     featuredImage: SPACE_IMAGES.orbitalStation,
     coordinateTag: 'LEO · 408 km · 51.6° Incl.',
     subTopics: [
-      {
-        id: 'apollo-crewed-moonwalks',
-        label: 'Apollo Moonwalks & Saturn V',
-        summary: 'Twelve astronauts traversing lunar highlands in three-stage heavy rockets.',
-      },
-      {
-        id: 'artemis-crewed-landers',
-        label: 'Artemis Crewed Landings',
-        summary: 'Orion deep-space capsules and human landing systems for the lunar south pole.',
-      },
       {
         id: 'international-space-station',
         label: 'Orbital Laboratories',

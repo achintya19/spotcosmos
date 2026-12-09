@@ -147,10 +147,10 @@ export function InfoPageLayout({
                 </a>
               )}
               <a
-                href={ROUTES.explore}
+                href={ROUTES.home}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
               >
-                <span>Back to Space Atlas</span>
+                <span>Back to Home</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
