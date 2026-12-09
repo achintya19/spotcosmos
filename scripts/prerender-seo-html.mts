@@ -12,6 +12,7 @@ import {
 import { CARTOON_PLANETS, COMIC_EPISODES } from '../src/data/kidsSpaceData';
 import { CONSTELLATIONS, NAMED_STARS } from '../src/data/starCatalog';
 import { SPACE_MYTHS } from '../src/data/spaceMythsData';
+import { QUIZ_CATEGORIES, SPACE_QUIZ_QUESTIONS } from '../src/data/spaceQuizData';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const SITE_ORIGIN = 'https://spotcosmos.com';
@@ -60,6 +61,7 @@ function wrapSemanticPage(opts: {
             <a href="/solar-system-3d/" class="py-1">3D Solar System</a>
             <a href="/celestial-bodies/" class="py-1">Celestial Bodies</a>
             <a href="/space-myths/" class="py-1">Space Myth Buster</a>
+            <a href="/space-quiz/" class="py-1">Space Quiz</a>
             <a href="/universe-origin/" class="py-1">Origin of the Universe</a>
             <a href="/space-club/" class="py-1">Junior Space Club</a>
             <a href="/timeline/" class="py-1">Human Spaceflight Timeline</a>
@@ -731,6 +733,58 @@ function buildPageSeoBody(routePath: string): {
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${mythItemsHtml}
+          </div>
+        </section>
+      `,
+    };
+  }
+
+  // 14f. Space Knowledge Quiz
+  if (routePath === '/space-quiz/') {
+    const categoriesHtml = QUIZ_CATEGORIES.map(
+      (cat) => `
+        <article class="p-4 rounded border border-white/10 space-y-1">
+          <h3 class="text-base font-semibold text-white">${esc(cat.label)}</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${esc(cat.description)}</p>
+        </article>`
+    ).join('');
+
+    const sampleQuestionsHtml = SPACE_QUIZ_QUESTIONS.slice(0, 9)
+      .map(
+        (q) => `
+        <article class="p-4 rounded border border-white/10 space-y-1.5">
+          <p class="text-xs text-slate-400">${esc(q.categoryLabel)} · ${esc(q.difficulty === 'cadet' ? 'Cadet' : 'Specialist')}</p>
+          <h3 class="text-sm font-semibold text-white">${esc(q.question)}</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${esc(q.explanation)}</p>
+        </article>`
+      )
+      .join('');
+
+    return {
+      schemaType: 'WebPage',
+      title: 'Space Knowledge Quiz — 10-Star Interactive Astronomy Challenge',
+      lead:
+        'Test your space knowledge in this 10-star interactive astronomy challenge featuring Solar System physics, ISRO and global spaceflight milestones, and black holes and cosmology with instant scientific explanations.',
+      bodyHtml: `
+        <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Choose Your Mission Category, Difficulty &amp; Quiz Length</h2>
+          <p>
+            Launch a 5-question quick mission or a 10-question full astronomy challenge across Cadet, Specialist, or All Levels difficulty. Every multiple-choice question delivers instant feedback and a concise scientific explanation so students, educators, and night-sky enthusiasts learn real astrophysics with every turn.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${categoriesHtml}
+          </div>
+        </section>
+        <section class="space-y-3 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">10-Star Rating System &amp; Cosmic Ranks</h2>
+          <p>
+            Complete your run to earn an exact score, percentage, and a 10-star rating paired with an encouraging cosmic rank: Commander / Astrophysicist (9–10 stars), Mission Specialist (7–8 stars), Orbital Cadet (4–6 stars), or Starlight Explorer (0–3 stars). Copy and share your 10-star rating card, review every answer, or explore the <a href="/explore/">SpotCosmos Atlas</a> and <a href="/space-myths/">Space Myth Buster</a> before replaying.
+          </p>
+        </section>
+        <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
+          <h2 class="text-xl font-semibold text-white">Sample Astronomy &amp; Spaceflight Questions</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${sampleQuestionsHtml}
           </div>
         </section>
       `,

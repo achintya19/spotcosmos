@@ -41,6 +41,14 @@ export default defineConfig(({command, mode}) => {
     appType: 'mpa' as const,
     optimizeDeps: {
       entries: ['index.html'],
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'lucide-react',
+        'three',
+        'topojson-client',
+      ],
     },
     plugins: [
       react(),
@@ -147,6 +155,7 @@ export default defineConfig(({command, mode}) => {
       },
     },
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },

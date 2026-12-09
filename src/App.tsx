@@ -65,6 +65,9 @@ const CelestialBodiesPage = lazy(() =>
 const SpaceMythsPage = lazy(() =>
   import('./components/SpaceMythsPage').then((m) => ({ default: m.SpaceMythsPage }))
 );
+const SpaceQuizPage = lazy(() =>
+  import('./components/SpaceQuizPage').then((m) => ({ default: m.SpaceQuizPage }))
+);
 const MissionsCatalog = lazy(() =>
   import('./components/MissionsCatalog').then((m) => ({ default: m.MissionsCatalog }))
 );
@@ -92,8 +95,10 @@ const CelestialWeightMeter = lazy(() =>
     default: m.CelestialWeightMeter,
   }))
 );
-const SpaceVideoTheater = lazy(() =>
-  import('./components/SpaceVideoTheater').then((m) => ({ default: m.SpaceVideoTheater }))
+const SpaceQuizFloatingButton = lazy(() =>
+  import('./components/SpaceQuizFloatingButton').then((m) => ({
+    default: m.SpaceQuizFloatingButton,
+  }))
 );
 const LaunchScheduleModal = lazy(() =>
   import('./components/LaunchScheduleModal').then((m) => ({ default: m.LaunchScheduleModal }))
@@ -123,6 +128,7 @@ const STATIC_ROUTE_TITLES: Partial<Record<ResolvedRoute['kind'], string>> = {
   'universe-origin': 'Origin of the Universe & Cosmic Theories — SpotCosmos',
   'celestial-bodies': 'Types of Celestial Bodies in the Universe — SpotCosmos',
   'space-myths': 'Space Myth Buster — Engaging Quick Reads — SpotCosmos',
+  'space-quiz': 'Space Knowledge Quiz — 10-Star Astronomy Challenge — SpotCosmos',
   explore: 'Explore Space Atlas — SpotCosmos',
   home: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
   about: 'About Us — SpotCosmos',
@@ -220,12 +226,16 @@ export default function App() {
     route.kind === 'solar-flares' ||
     route.kind === 'geomagnetic-storms' ||
     route.kind === 'aurora-map' ||
-    route.kind === 'space-myths';
+    route.kind === 'space-myths' ||
+    route.kind === 'space-quiz';
   const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
   const showFloatingRightDock = !isStandaloneViewport && !isDedicatedDashboard;
+  const showFloatingQuizIcon = route.kind !== 'space-quiz' && route.kind !== 'solar-system-3d';
+  const hasDesktopRightRail =
+    showFloatingRightDock || (showFloatingQuizIcon && route.kind !== 'home');
   const desktopGutterClass = showFloatingLeftRail
     ? 'md:pl-[96px] md:pr-[96px] 2xl:px-0'
-    : showFloatingRightDock
+    : hasDesktopRightRail
       ? 'md:pr-[96px] 2xl:pr-0'
       : '';
   const mainSurfaceClass =
@@ -340,6 +350,8 @@ export default function App() {
         return <CelestialBodiesPage onInspectPlate={handleInspectPlate} />;
       case 'space-myths':
         return <SpaceMythsPage />;
+      case 'space-quiz':
+        return <SpaceQuizPage />;
       case 'about':
         return <AboutPage />;
       case 'contact':
@@ -411,8 +423,8 @@ export default function App() {
         <main className={`flex-1 ${mainSurfaceClass} ${desktopGutterClass}`}>
           <Suspense fallback={<PageFallback />}>{renderPageContent()}</Suspense>
 
-          {/* Mobile (<md) Non-Overlapping In-Flow Interactive Tools (Weight Meter & Space Cinema) */}
-          {showFloatingRightDock && (
+          {/* Mobile (<md) Non-Overlapping In-Flow Interactive Tools (Weight Meter & Space Quiz) */}
+          {(showFloatingRightDock || (showFloatingQuizIcon && !isStandaloneViewport)) && (
             <Suspense fallback={null}>
               <section
                 aria-label="Interactive space utilities"
@@ -423,8 +435,8 @@ export default function App() {
                     Quick Interactive Tools
                   </p>
                   <div className="flex flex-col gap-3">
-                    <CelestialWeightMeter variant="inline" />
-                    <SpaceVideoTheater variant="inline" />
+                    {showFloatingRightDock && <CelestialWeightMeter variant="inline" />}
+                    {showFloatingQuizIcon && <SpaceQuizFloatingButton variant="inline" />}
                   </div>
                 </div>
               </section>
@@ -442,11 +454,20 @@ export default function App() {
       </div>
 
       {/* Desktop (md+) Right-Side Floating Dock: sits strictly inside reserved 96px right gutter */}
-      {showFloatingRightDock && (
+      {(showFloatingRightDock || showFloatingQuizIcon) && (
         <Suspense fallback={null}>
           <div className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5 pointer-events-none">
-            <CelestialWeightMeter variant="floating" />
-            <SpaceVideoTheater variant="floating" />
+            {showFloatingRightDock && <CelestialWeightMeter variant="floating" />}
+            {showFloatingQuizIcon && <SpaceQuizFloatingButton variant="floating" />}
+          </div>
+        </Suspense>
+      )}
+
+      {/* Compact Mobile Floating Space Quiz Launcher on Full-Screen Home Hero */}
+      {route.kind === 'home' && (
+        <Suspense fallback={null}>
+          <div className="md:hidden fixed right-3 bottom-4 z-30 pointer-events-none">
+            <SpaceQuizFloatingButton variant="floating" />
           </div>
         </Suspense>
       )}

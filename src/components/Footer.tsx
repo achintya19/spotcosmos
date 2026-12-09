@@ -13,6 +13,7 @@ const FOOTER_PRIMARY_LINKS: { label: string; href: string; className?: string }[
   { label: 'Origin of the Universe', href: ROUTES.universeOrigin },
   { label: 'Celestial Bodies', href: ROUTES.celestialBodies },
   { label: 'Space Myth Buster', href: ROUTES.spaceMyths, className: 'text-pink-300 hover:text-pink-200' },
+  { label: 'Space Quiz', href: ROUTES.spaceQuiz, className: 'text-amber-300 hover:text-amber-200' },
   { label: '3D Solar System', href: ROUTES.solarSystem3D },
   { label: 'Junior Space Club', href: ROUTES.spaceClub },
   { label: 'Timeline', href: ROUTES.timeline },

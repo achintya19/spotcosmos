@@ -64,7 +64,13 @@ export function HeaderMobileDrawer({
     activePage === 'solar-flares' ||
     activePage === 'geomagnetic-storms' ||
     activePage === 'aurora-map';
+  const isDiscoverActive =
+    activePage === 'space-quiz' ||
+    activePage === 'space-myths' ||
+    activePage === 'universe-origin' ||
+    activePage === 'celestial-bodies';
   const [spaceWeatherExpanded, setSpaceWeatherExpanded] = useState(isSpaceWeatherActive);
+  const [discoverExpanded, setDiscoverExpanded] = useState(isDiscoverActive);
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(null);
 
   return (
@@ -281,44 +287,79 @@ export function HeaderMobileDrawer({
           <ArrowRight className="w-3.5 h-3.5 shrink-0" />
         </a>
 
-        <a
-          href={ROUTES.universeOrigin}
-          className={`w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 rounded-[2px] font-display text-xs font-medium uppercase tracking-[0.14em] border transition-colors ${
-            activePage === 'universe-origin'
-              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
-              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
+        <div
+          className={`rounded-[2px] border transition-colors ${
+            isDiscoverActive
+              ? 'border-sky-400/70 bg-sky-500/15'
+              : 'border-sky-400/35 bg-sky-500/[0.06]'
           }`}
         >
-          <span className="inline-flex items-center gap-2">
-            <UniverseOriginIcon className="w-4 h-4 text-white shrink-0" />
-            <span>Origin of the Universe</span>
-          </span>
-          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-        </a>
+          <button
+            type="button"
+            aria-expanded={discoverExpanded}
+            onClick={() => setDiscoverExpanded((prev) => !prev)}
+            className="w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 font-display text-xs font-medium uppercase tracking-[0.14em] text-sky-200 hover:text-white cursor-pointer"
+          >
+            <span>Discover</span>
+            <ChevronDown
+              className={`w-4 h-4 text-sky-300/80 transition-transform ${
+                discoverExpanded ? 'rotate-180 text-sky-200' : ''
+              }`}
+            />
+          </button>
 
-        <a
-          href={ROUTES.celestialBodies}
-          className={`w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 rounded-[2px] font-display text-xs font-medium uppercase tracking-[0.14em] border transition-colors ${
-            activePage === 'celestial-bodies'
-              ? 'border-[#7AA2E3]/70 bg-[#324D7C]/35 text-white'
-              : 'border-white/10 bg-white/[0.025] text-white/85 hover:text-white'
-          }`}
-        >
-          <span>Celestial Bodies Guide</span>
-          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-        </a>
-
-        <a
-          href={ROUTES.spaceMyths}
-          className={`w-full min-h-[44px] flex items-center justify-between py-2.5 px-3.5 rounded-[2px] font-display text-xs font-medium uppercase tracking-[0.14em] border transition-colors ${
-            activePage === 'space-myths'
-              ? 'border-pink-400/70 bg-pink-500/20 text-white'
-              : 'border-pink-400/30 bg-pink-500/[0.08] text-pink-200 hover:text-white'
-          }`}
-        >
-          <span>Space Myth Buster</span>
-          <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-        </a>
+          {discoverExpanded && (
+            <div className="px-2.5 pb-3 pt-1.5 border-t border-sky-400/20 space-y-1.5">
+              <a
+                href={ROUTES.spaceQuiz}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'space-quiz'
+                    ? 'bg-[#D91A8C]/25 text-white font-semibold'
+                    : 'text-pink-200 hover:text-white hover:bg-[#D91A8C]/15'
+                }`}
+              >
+                <span>Space Knowledge Quiz</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={ROUTES.spaceMyths}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'space-myths'
+                    ? 'bg-amber-500/20 text-amber-200 font-semibold'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Space Myth Buster</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={ROUTES.universeOrigin}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'universe-origin'
+                    ? 'bg-emerald-500/20 text-emerald-200 font-semibold'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <UniverseOriginIcon className="w-4 h-4 shrink-0" />
+                  <span>Origin of the Universe</span>
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={ROUTES.celestialBodies}
+                className={`flex items-center justify-between min-h-[42px] py-2 px-3 rounded-md text-xs font-medium transition-colors ${
+                  activePage === 'celestial-bodies'
+                    ? 'bg-sky-500/20 text-sky-200 font-semibold'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Celestial Bodies Guide</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
+          )}
+        </div>
 
         <a
           href={ROUTES.spaceClub}

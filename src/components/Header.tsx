@@ -19,6 +19,11 @@ const SpaceWeatherDropdownMenu = lazy(() =>
     default: m.SpaceWeatherDropdownMenu,
   }))
 );
+const DiscoverDropdownMenu = lazy(() =>
+  import('./header/HeaderDesktopMenus').then((m) => ({
+    default: m.DiscoverDropdownMenu,
+  }))
+);
 const HeaderMobileDrawer = lazy(() =>
   import('./header/HeaderMobileDrawer').then((m) => ({ default: m.HeaderMobileDrawer }))
 );
@@ -39,6 +44,7 @@ export type ActivePage =
   | 'universe-origin'
   | 'celestial-bodies'
   | 'space-myths'
+  | 'space-quiz'
   | 'missions'
   | 'category'
   | 'chronicle'
@@ -56,7 +62,7 @@ interface HeaderProps {
   hasUnseenFact: boolean;
 }
 
-type DesktopMenu = 'missions' | 'topics' | 'space-weather' | null;
+type DesktopMenu = 'missions' | 'topics' | 'discover' | 'space-weather' | null;
 
 export function Header({
   activePage,
@@ -117,9 +123,13 @@ export function Header({
 
   const isTopicsActive =
     (activePage === 'category' && activeCategory !== 'missions') ||
-    activePage === 'topic' ||
-    activePage === 'celestial-bodies' ||
-    activePage === 'space-myths';
+    activePage === 'topic';
+
+  const isDiscoverActive =
+    activePage === 'space-quiz' ||
+    activePage === 'space-myths' ||
+    activePage === 'universe-origin' ||
+    activePage === 'celestial-bodies';
 
   const isSpaceWeatherActive =
     activePage === 'space-weather' ||
@@ -129,6 +139,7 @@ export function Header({
 
   const missionsMenuOpen = openMenu === 'missions';
   const topicsMenuOpen = openMenu === 'topics';
+  const discoverMenuOpen = openMenu === 'discover';
   const spaceWeatherMenuOpen = openMenu === 'space-weather';
 
   return (
@@ -156,7 +167,7 @@ export function Header({
             href={ROUTES.explore}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'explore' ? 'page' : undefined}
-            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+            className={`relative h-full px-2.5 lg:px-3.5 xl:px-4 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 ${
               activePage === 'explore'
                 ? 'bg-[#324D7C]/35 text-white'
                 : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
@@ -180,7 +191,7 @@ export function Header({
               aria-expanded={missionsMenuOpen}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === 'missions' ? null : 'missions'))}
-              className={`relative h-full px-3 lg:px-4.5 inline-flex items-center gap-1.5 font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
+              className={`relative h-full px-2.5 lg:px-3.5 xl:px-4 inline-flex items-center gap-1 font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
                 activePage === 'missions' || missionsMenuOpen
                   ? 'bg-[#324D7C]/35 text-white'
                   : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
@@ -214,7 +225,7 @@ export function Header({
               aria-expanded={topicsMenuOpen}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === 'topics' ? null : 'topics'))}
-              className={`relative h-full px-3 lg:px-4.5 inline-flex items-center gap-1.5 font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
+              className={`relative h-full px-2.5 lg:px-3.5 xl:px-4 inline-flex items-center gap-1 font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
                 isTopicsActive || topicsMenuOpen
                   ? 'bg-[#324D7C]/35 text-white'
                   : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
@@ -239,11 +250,45 @@ export function Header({
             </button>
           </div>
 
+          <div
+            className="relative h-full flex items-stretch"
+            onMouseEnter={() => handleOpenMenu('discover')}
+          >
+            <button
+              type="button"
+              aria-expanded={discoverMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setOpenMenu((prev) => (prev === 'discover' ? null : 'discover'))}
+              className={`relative h-full px-2.5 lg:px-3.5 xl:px-4 inline-flex items-center gap-1 font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
+                isDiscoverActive || discoverMenuOpen
+                  ? 'bg-[#324D7C]/35 text-white'
+                  : 'text-sky-200/95 hover:text-white hover:bg-white/[0.045]'
+              }`}
+            >
+              <span>Discover</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-sky-300/80 transition-transform duration-150 ${
+                  discoverMenuOpen ? 'rotate-180 text-white' : ''
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
+                  isDiscoverActive
+                    ? 'bg-sky-400 opacity-100'
+                    : discoverMenuOpen
+                      ? 'bg-sky-400/70 opacity-100'
+                      : 'opacity-0'
+                }`}
+              />
+            </button>
+          </div>
+
           <a
             href={ROUTES.solarSystem3D}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'solar-system-3d' ? 'page' : undefined}
-            className={`relative h-full px-2.5 lg:px-3.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 ${
+            className={`relative h-full px-2 lg:px-3 xl:px-3.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.13em] transition-colors whitespace-nowrap shrink-0 ${
               activePage === 'solar-system-3d'
                 ? 'bg-[#324D7C]/35 text-white'
                 : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
@@ -269,7 +314,7 @@ export function Header({
               onClick={() =>
                 setOpenMenu((prev) => (prev === 'space-weather' ? null : 'space-weather'))
               }
-              className={`relative h-full px-2.5 lg:px-3.5 inline-flex items-center gap-1.5 font-display text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
+              className={`relative h-full px-2 lg:px-3 xl:px-3.5 inline-flex items-center gap-1 font-display text-[11px] font-medium uppercase tracking-[0.13em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:bg-white/[0.06] ${
                 isSpaceWeatherActive || spaceWeatherMenuOpen
                   ? 'bg-emerald-500/20 text-emerald-200'
                   : 'text-emerald-300/90 hover:text-white hover:bg-white/[0.045]'
@@ -299,13 +344,14 @@ export function Header({
             href={ROUTES.spaceClub}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'space-club' ? 'page' : undefined}
-            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+            className={`relative h-full px-2 lg:px-3 xl:px-3.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.13em] transition-colors whitespace-nowrap shrink-0 ${
               activePage === 'space-club'
                 ? 'bg-[#324D7C]/35 text-white'
                 : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
             }`}
           >
-            <span>Space Club</span>
+            <span className="xl:hidden">Club</span>
+            <span className="hidden xl:inline">Space Club</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
@@ -318,7 +364,7 @@ export function Header({
             href={ROUTES.timeline}
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'chronicle' ? 'page' : undefined}
-            className={`relative h-full px-3 lg:px-4.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 ${
+            className={`relative h-full px-2 lg:px-3 xl:px-3.5 inline-flex items-center font-display text-[11px] font-medium uppercase tracking-[0.13em] transition-colors whitespace-nowrap shrink-0 ${
               activePage === 'chronicle'
                 ? 'bg-[#324D7C]/35 text-white'
                 : 'text-white/85 hover:text-white hover:bg-white/[0.045]'
@@ -435,6 +481,15 @@ export function Header({
             activePage={activePage}
             hoveredCatId={hoveredCatId}
             onHoverCategory={setHoveredCatId}
+            onClearPendingClose={clearPendingClose}
+          />
+        </Suspense>
+      )}
+
+      {discoverMenuOpen && (
+        <Suspense fallback={null}>
+          <DiscoverDropdownMenu
+            activePage={activePage}
             onClearPendingClose={clearPendingClose}
           />
         </Suspense>

@@ -195,6 +195,14 @@ writePage('space-myths', {
   rootAttrs: { 'data-page-kind': 'space-myths' },
 });
 
+// 2d-3. Dedicated Interactive Space Knowledge Quiz page
+writePage('space-quiz', {
+  title: 'Space Knowledge Quiz — 10-Star Astronomy Challenge — SpotCosmos',
+  description:
+    'Test your space knowledge across the Solar System, ISRO & global spaceflight, and black holes with instant explanations and a 10-star rating.',
+  rootAttrs: { 'data-page-kind': 'space-quiz' },
+});
+
 // 2e. Dedicated Interactive Star Map page
 writePage('star-map', {
   title: 'Interactive Night Sky Star Map — SpotCosmos',
@@ -317,5 +325,5 @@ writePage('terms', {
 
 const { count: sitemapCount } = writeSitemap({ rootDir });
 console.log(
-  `Generated ${14 + CATEGORIES.length + 1 + TOPICS.length + 4} dedicated MPA HTML pages and updated public/sitemap.xml (${sitemapCount} URLs).`
+  `Generated ${15 + CATEGORIES.length + 1 + TOPICS.length + 4} dedicated MPA HTML pages and updated public/sitemap.xml (${sitemapCount} URLs).`
 );
