@@ -7,7 +7,7 @@ const TERMS_SECTIONS = [
   { id: 'affiliation', label: '3. No Official Agency Affiliation' },
   { id: 'intellectual-property', label: '4. Intellectual Property & Fair Use' },
   { id: 'acceptable-use', label: '5. Acceptable Use' },
-  { id: 'third-party', label: '6. Third-Party Links & Resources' },
+  { id: 'third-party', label: '6. Third-Party Links & Advertising' },
   { id: 'liability', label: '7. Disclaimers & Limitation of Liability' },
   { id: 'changes', label: '8. Updates & Contact' },
 ];
@@ -19,7 +19,7 @@ export function TermsPage() {
       eyebrow="Terms & Conditions"
       title="Terms and Conditions"
       subtitle="Clear, fair terms governing your use of SpotCosmos (spotcosmos.com), our interactive astronomy and space weather tools, and our educational spaceflight archives."
-      lastUpdated="December 8, 2026"
+      lastUpdated="December 10, 2026"
       sections={TERMS_SECTIONS}
     >
       <section
@@ -166,14 +166,16 @@ export function TermsPage() {
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          6. Third-Party Links, Live Telemetry APIs &amp; External Resources
+          6. Third-Party Links, Live Telemetry APIs &amp; Advertising
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
-          SpotCosmos links to external educational websites and fetches live public telemetry feeds
-          from third-party services including NOAA SWPC and WhereTheISS.at. We do not control and
-          cannot guarantee the uptime, latency, completeness, accuracy, or policies of third-party
-          websites or external APIs. Accessing external links and relying on third-party feeds is at
-          your own discretion.
+          SpotCosmos links to external educational websites, displays third-party advertisements via
+          Google AdSense, and fetches live public telemetry feeds from third-party services
+          including NOAA SWPC and WhereTheISS.at. Advertisements displayed on SpotCosmos are served
+          by Google and its advertising partners and do not represent an endorsement by SpotCosmos.
+          We do not control and cannot guarantee the uptime, latency, completeness, accuracy, or
+          policies of third-party websites, advertisers, or external APIs. Accessing external links
+          and relying on third-party feeds is at your own discretion.
         </p>
       </section>
 

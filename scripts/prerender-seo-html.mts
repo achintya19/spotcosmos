@@ -810,12 +810,16 @@ function buildPageSeoBody(routePath: string): {
       schemaType: 'WebPage',
       title: 'Privacy Policy — SpotCosmos',
       lead:
-        'This Privacy Policy explains how SpotCosmos (spotcosmos.com) handles Google Analytics 4 insights, browser local storage, optional GPS location access, live NOAA and ISS data feeds, and your privacy rights.',
+        'This Privacy Policy explains how SpotCosmos (spotcosmos.com) handles Google Analytics 4 insights, Google AdSense advertising cookies, browser local storage, optional GPS location access, live NOAA and ISS data feeds, and your privacy rights.',
       bodyHtml: `
         <section class="space-y-4 text-sm text-slate-300 leading-relaxed">
-          <h2 class="text-xl font-semibold text-white">Overview &amp; Minimal Data Collection</h2>
+          <h2 class="text-xl font-semibold text-white">Overview &amp; Minimal First-Party Data Collection</h2>
           <p>
-            SpotCosmos is operated as a static educational website designed to minimize personal data collection by default. We do not require user accounts, logins, passwords, or payment details, and we never sell personal information or build behavioral advertising profiles. If you choose to email us directly, we use your email address and message strictly to respond to your inquiry.
+            SpotCosmos is operated as a free, ad-supported static educational website designed to minimize first-party data collection by default. We do not require user accounts, logins, passwords, or payment details, and we never sell personal information or maintain a server-side database of visitor profiles. If you choose to email us directly, we use your email address and message strictly to respond to your inquiry.
+          </p>
+          <h2 class="text-xl font-semibold text-white">Advertising &amp; Google AdSense Cookies</h2>
+          <p>
+            To keep our interactive astronomy tools, star maps, and spaceflight guides free, SpotCosmos uses Google AdSense, an advertising service provided by Google LLC. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to SpotCosmos or other websites on the Internet. Google’s use of advertising cookies enables it and its partners to serve ads to visitors based on their visits to SpotCosmos and/or other sites across the web. You may opt out of personalized advertising via <a href="https://adssettings.google.com/">Google Ads Settings</a> or opt out of third-party vendor cookies at <a href="https://optout.aboutads.info/">www.aboutads.info</a>. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s Partner Sites Privacy Disclosures</a>.
           </p>
           <h2 class="text-xl font-semibold text-white">Google Analytics, Browser Storage &amp; Optional Location</h2>
           <p>
@@ -823,7 +827,7 @@ function buildPageSeoBody(routePath: string): {
           </p>
           <h2 class="text-xl font-semibold text-white">Hosting, Live Data APIs, Children’s Privacy &amp; Rights</h2>
           <p>
-            SpotCosmos is hosted on Cloudflare Pages, loads web typography from Google Fonts, and fetches live public telemetry feeds directly in your browser from the NOAA Space Weather Prediction Center (services.swpc.noaa.gov) and WhereTheISS.at (api.wheretheiss.at). Sections such as Junior Space Club are built safely for school students and families without public comment threads, user accounts, or profile forms. Depending on your jurisdiction—including GDPR, CCPA/CPRA, or India’s Digital Personal Data Protection Act—you may request access to or deletion of any email correspondence by contacting <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a>.
+            SpotCosmos is hosted on Cloudflare Pages, loads web typography from Google Fonts, displays advertising via Google AdSense, and fetches live public telemetry feeds directly in your browser from the NOAA Space Weather Prediction Center (services.swpc.noaa.gov) and WhereTheISS.at (api.wheretheiss.at). Sections such as Junior Space Club are built safely for school students and families without public comment threads, user accounts, or profile forms. Depending on your jurisdiction—including GDPR, CCPA/CPRA, or India’s Digital Personal Data Protection Act—you may manage cookie preferences or request deletion of any email correspondence by contacting <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a>.
           </p>
         </section>
       `,
@@ -846,9 +850,9 @@ function buildPageSeoBody(routePath: string): {
         <p>
           SpotCosmos is an independent educational web publication and is not affiliated with, sponsored by, or endorsed by NOAA, NWS SWPC, ISRO, NASA, ESA, JAXA, CSA, SpaceX, or any other government or commercial aerospace organization. Students, teachers, and individual learners are welcome to share links and cite brief excerpts for non-commercial educational use with attribution to spotcosmos.com. Automated scraping that degrades site availability or commercial redistribution without prior written consent is prohibited.
         </p>
-        <h2 class="text-xl font-semibold text-white">Disclaimers, Limitation of Liability &amp; Contact</h2>
+        <h2 class="text-xl font-semibold text-white">Third-Party Advertising, Disclaimers &amp; Contact</h2>
         <p>
-          SpotCosmos is provided on an as-is and as-available basis without express or implied warranties of uninterrupted availability, third-party API uptime, or completeness. For any questions regarding these Terms and Conditions, email <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a> or visit our <a href="/contact/">Contact page</a>.
+          SpotCosmos displays third-party advertisements served via Google AdSense and links to external astronomy agencies and public telemetry feeds. Advertisements do not represent an endorsement by SpotCosmos, and the site is provided on an as-is and as-available basis without express or implied warranties of uninterrupted availability, third-party API uptime, or completeness. For any questions regarding these Terms and Conditions, email <a href="mailto:achintya0019@gmail.com">achintya0019@gmail.com</a> or visit our <a href="/contact/">Contact page</a>.
         </p>
       </section>
     `,
@@ -1301,9 +1305,9 @@ const STATIC_HEAD_SEO: Record<string, Omit<HeadSeoConfig, 'robots' | 'canonicalP
   '/privacy/': {
     metaTitle: 'Privacy Policy & Data Practices — SpotCosmos',
     metaDescription:
-      'Read the SpotCosmos Privacy Policy covering minimal analytics, local browser storage, optional client-side GPS for stargazing, and user privacy rights.',
+      'Read the SpotCosmos Privacy Policy covering Google Analytics, Google AdSense cookies, local browser storage, optional stargazing GPS, and privacy rights.',
     ogType: 'website',
-    ogImageAlt: 'SpotCosmos Privacy Policy and client-side data handling practices',
+    ogImageAlt: 'SpotCosmos Privacy Policy, AdSense cookie disclosures, and data handling practices',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Privacy Policy', path: '/privacy/' },
@@ -1391,12 +1395,15 @@ function buildHeadSeoConfig(routePath: string): HeadSeoConfig {
   };
 }
 
+const ADSENSE_CLIENT_ID = 'ca-pub-2104330939859817';
+
 function buildHeadMetaBlock(cfg: HeadSeoConfig): string {
   const canonicalUrl = `${SITE_ORIGIN}${cfg.canonicalPath}`;
   return [
     `    <title>${esc(cfg.metaTitle)}</title>`,
     `    <meta name="description" content="${esc(cfg.metaDescription)}" />`,
     `    <meta name="robots" content="${esc(cfg.robots)}" />`,
+    `    <meta name="google-adsense-account" content="${ADSENSE_CLIENT_ID}" />`,
     `    <link rel="canonical" href="${esc(canonicalUrl)}" />`,
     `    <meta property="og:site_name" content="SpotCosmos" />`,
     `    <meta property="og:locale" content="en_US" />`,
@@ -1576,7 +1583,23 @@ for (const filePath of files) {
   }
   html = html.replace(headBlockPattern, () => `${headMetaBlock}\n`);
 
-  // 2. Refresh Schema.org JSON-LD (@graph)
+  // 2. Ensure official Google AdSense Auto Ads script is present in <head> (idempotent)
+  const adsenseBlock = [
+    `    <!-- Google AdSense -->`,
+    `    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}" crossorigin="anonymous"></script>`,
+  ].join('\n');
+  const existingAdsensePattern =
+    /[ \t]*(?:<!-- Google AdSense -->\r?\n)?[ \t]*<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>/;
+  if (existingAdsensePattern.test(html)) {
+    html = html.replace(existingAdsensePattern, () => adsenseBlock);
+  } else {
+    html = html.replace(
+      /([ \t]*<script type="application\/ld\+json">)/,
+      () => `${adsenseBlock}\n    <script type="application/ld+json">`
+    );
+  }
+
+  // 3. Refresh Schema.org JSON-LD (@graph)
   const ldJson = buildJsonLd(headCfg, seo);
   const ldBlock = `    <script type="application/ld+json">\n      ${JSON.stringify(ldJson)}\n    </script>`;
   const existingLdPattern = /[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>/;

@@ -5,11 +5,12 @@ const PRIVACY_SECTIONS = [
   { id: 'overview', label: '1. Overview' },
   { id: 'no-accounts', label: '2. Information We Do Not Collect' },
   { id: 'analytics', label: '3. Google Analytics & Cookies' },
-  { id: 'local-storage', label: '4. Browser Local Storage' },
-  { id: 'location', label: '5. Optional Location Access' },
-  { id: 'infrastructure', label: '6. Hosting & Third-Party Services' },
-  { id: 'children', label: '7. Children’s Privacy' },
-  { id: 'rights', label: '8. Your Privacy Rights & Contact' },
+  { id: 'advertising', label: '4. Advertising & Google AdSense' },
+  { id: 'local-storage', label: '5. Browser Local Storage' },
+  { id: 'location', label: '6. Optional Location Access' },
+  { id: 'infrastructure', label: '7. Hosting & Third-Party Services' },
+  { id: 'children', label: '8. Children’s Privacy' },
+  { id: 'rights', label: '9. Your Privacy Rights & Contact' },
 ];
 
 export function PrivacyPolicyPage() {
@@ -18,8 +19,8 @@ export function PrivacyPolicyPage() {
       currentPage="privacy"
       eyebrow="Privacy Policy"
       title="Privacy Policy"
-      subtitle="How SpotCosmos (spotcosmos.com) handles analytics, browser storage, optional location access, live third-party telemetry feeds, and your privacy rights."
-      lastUpdated="December 8, 2026"
+      subtitle="How SpotCosmos (spotcosmos.com) handles Google Analytics, Google AdSense advertising cookies, browser storage, optional location access, live telemetry feeds, and your privacy rights."
+      lastUpdated="December 10, 2026"
       sections={PRIVACY_SECTIONS}
     >
       <section
@@ -31,8 +32,8 @@ export function PrivacyPolicyPage() {
           Your privacy matters to us. This Privacy Policy explains what information is—and is
           not—collected when you visit{' '}
           <span className="font-semibold text-[#D91B8C]">https://spotcosmos.com</span> (“SpotCosmos”,
-          “we”, or “our”). SpotCosmos is operated as an educational static website designed to
-          minimize data collection by default.
+          “we”, or “our”). SpotCosmos is operated as a free, ad-supported educational static website
+          designed to minimize first-party data collection by default.
         </p>
       </section>
 
@@ -45,8 +46,8 @@ export function PrivacyPolicyPage() {
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           SpotCosmos does not require user registration, accounts, passwords, or payment details. We
-          do not sell personal information, run behavioral ad profiles, or maintain a server-side
-          database of visitor profiles. If you choose to email us directly via{' '}
+          do not sell personal information or maintain a server-side database of visitor profiles. If
+          you choose to email us directly via{' '}
           <a
             href={ROUTES.contact}
             className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
@@ -100,11 +101,89 @@ export function PrivacyPolicyPage() {
       </section>
 
       <section
+        id="advertising"
+        className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3.5"
+      >
+        <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
+          4. Advertising &amp; Google AdSense
+        </h2>
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
+          To keep our interactive astronomy tools, star maps, live telemetry trackers, and educational
+          spaceflight guides free to access, SpotCosmos uses{' '}
+          <strong className="text-[#141A3B]">Google AdSense</strong>, an advertising service
+          provided by Google LLC.
+        </p>
+        <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
+          Third-party vendors, including Google, use cookies to serve ads based on a user’s prior
+          visits to SpotCosmos or other websites on the Internet. Google’s use of advertising
+          cookies enables it and its partners to serve ads to our visitors based on their visits to
+          SpotCosmos and/or other sites across the web.
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#4B556B] leading-relaxed">
+          <li>
+            You may opt out of personalized advertising at any time by visiting{' '}
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+            >
+              Google Ads Settings
+            </a>
+            .
+          </li>
+          <li>
+            Alternatively, you can opt out of a third-party vendor’s use of cookies for personalized
+            advertising by visiting{' '}
+            <a
+              href="https://optout.aboutads.info/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+            >
+              www.aboutads.info
+            </a>{' '}
+            (or{' '}
+            <a
+              href="https://www.youronlinechoices.eu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+            >
+              Your Online Choices
+            </a>{' '}
+            for visitors in the EU/UK).
+          </li>
+          <li>
+            Learn more about how Google uses data when you visit partner websites in{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+            >
+              Google’s Partner Sites Privacy Disclosures
+            </a>{' '}
+            and{' '}
+            <a
+              href="https://policies.google.com/technologies/ads"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#D91B8C] hover:text-[#B81475] underline"
+            >
+              Google Advertising Policies
+            </a>
+            .
+          </li>
+        </ul>
+      </section>
+
+      <section
         id="local-storage"
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3.5"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          4. Browser Local Storage
+          5. Browser Local Storage
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           To remember basic interface preferences on your own device without sending data to a
@@ -146,7 +225,7 @@ export function PrivacyPolicyPage() {
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          5. Optional Location Access (Sky Tonight, Star Map &amp; Aurora Map)
+          6. Optional Location Access (Sky Tonight, Star Map &amp; Aurora Map)
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           On our{' '}
@@ -184,11 +263,12 @@ export function PrivacyPolicyPage() {
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3.5"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          6. Hosting, Live Data APIs &amp; Third-Party Services
+          7. Hosting, Live Data APIs &amp; Third-Party Services
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
-          SpotCosmos is hosted on <strong className="text-[#141A3B]">Cloudflare Pages</strong> and
-          loads web typography from <strong className="text-[#141A3B]">Google Fonts</strong>. When
+          SpotCosmos is hosted on <strong className="text-[#141A3B]">Cloudflare Pages</strong>,
+          loads web typography from <strong className="text-[#141A3B]">Google Fonts</strong>, and
+          displays advertising via <strong className="text-[#141A3B]">Google AdSense</strong>. When
           you visit our live tracking and space weather tools, your browser also fetches public
           scientific telemetry feeds directly from:
         </p>
@@ -209,10 +289,10 @@ export function PrivacyPolicyPage() {
           </li>
         </ul>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
-          When your browser connects to these hosting, font, or public telemetry providers, standard
-          technical request details (such as IP address, browser user-agent, and request timestamp)
-          are received by those providers to deliver data reliably and prevent abuse, subject to
-          their respective privacy policies (including{' '}
+          When your browser connects to these hosting, font, advertising, or public telemetry
+          providers, standard technical request details (such as IP address, browser user-agent, and
+          request timestamp) are received by those providers to deliver content reliably and prevent
+          abuse, subject to their respective privacy policies (including{' '}
           <a
             href="https://www.weather.gov/privacy"
             target="_blank"
@@ -234,7 +314,7 @@ export function PrivacyPolicyPage() {
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          7. Children’s Privacy
+          8. Children’s Privacy
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           Sections such as{' '}
@@ -247,7 +327,8 @@ export function PrivacyPolicyPage() {
           are designed to be safe and educational for school students and families. SpotCosmos does
           not offer accounts, public comments, or profile forms, and we do not knowingly collect
           personally identifiable information from children under 13 (or the applicable age of
-          digital consent in your region). If a parent or guardian believes a child has emailed us
+          digital consent in your region). We respect applicable children’s privacy regulations
+          regarding online advertising. If a parent or guardian believes a child has emailed us
           personal information, please contact us and we will delete the correspondence promptly.
         </p>
       </section>
@@ -257,13 +338,14 @@ export function PrivacyPolicyPage() {
         className="scroll-mt-24 cosmic-card p-5 sm:p-7 space-y-3"
       >
         <h2 className="font-display text-lg sm:text-xl font-bold text-[#141A3B]">
-          8. Your Privacy Rights, Updates &amp; Contact
+          9. Your Privacy Rights, Updates &amp; Contact
         </h2>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           Depending on your jurisdiction (including the EU/UK GDPR, California CCPA/CPRA, or India’s
           Digital Personal Data Protection Act), you may have rights to request access to,
           correction of, or deletion of any personal correspondence you have sent us, as well as the
-          right to restrict analytics cookies via browser controls or opt-out tools.
+          right to manage or opt out of analytics and advertising cookies via browser controls,
+          Google Ads Settings, or regional consent prompts.
         </p>
         <p className="text-sm sm:text-[15px] text-[#4B556B] leading-relaxed">
           We may update this Privacy Policy periodically as SpotCosmos evolves; changes take effect
