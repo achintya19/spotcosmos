@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronRight, Compass, Globe, Moon, RefreshCw, RotateCcw, Telescope } from 'lucide-react';
+import { ArrowUpRight, Compass, Globe, Moon, RefreshCw, RotateCcw, Telescope } from 'lucide-react';
 import { feature, mesh } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import worldAtlas from 'world-atlas/countries-110m.json';
 import { ROUTES } from '../lib/routes';
+import { OuterSpacePageBanner } from './OuterSpacePageBanner';
 import {
   buildIssGroundTrackSegments,
   buildNightTerminatorPath,
@@ -421,28 +422,26 @@ export function LiveOrbitalMonitor({
     <div
       className={`${
         mode === 'combined' ? 'lg:col-span-7' : 'w-full'
-      } rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/60 shadow-[0_14px_36px_rgba(7,6,36,0.5),0_0_24px_rgba(56,189,248,0.14)] overflow-hidden flex flex-col justify-between`}
+      } cosmic-card overflow-hidden flex flex-col justify-between text-white`}
     >
-      <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
-        <div className="flex items-center gap-2.5 text-xs font-mono">
-          <span className="font-bold text-[#1B1954] text-sm font-sans">ISS (NORAD 25544)</span>
+      <div className="px-4 sm:px-6 py-3.5 border-b border-white/20 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3 text-xs font-mono">
+          <span className="font-display font-bold text-white text-base">ISS (NORAD 25544)</span>
           <span
-            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-              iss.source === 'live'
-                ? 'bg-[#F8D0EA] text-[#9E1265]'
-                : 'bg-amber-100 text-amber-800'
+            className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${
+              iss.source === 'live' ? 'text-[#38BDF8]' : 'text-amber-300'
             }`}
           >
-            {iss.source === 'live' ? '● Live Feed' : '▲ Orbital Model'}
+            {iss.source === 'live' ? 'Live Feed' : 'Orbital Model'}
           </span>
           {mode === 'iss' && (
-            <span className="hidden md:inline text-slate-500 font-sans font-medium">
+            <span className="hidden md:inline text-slate-400 font-sans">
               {overflightRegion}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500">
+        <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
           <span className="hidden sm:inline tabular-nums">
             {mapHover
               ? `${formatCoord(mapHover.lat, 'N', 'S')} · ${formatCoord(mapHover.lon, 'E', 'W')}`
@@ -451,7 +450,7 @@ export function LiveOrbitalMonitor({
           {mode === 'combined' && (
             <a
               href={ROUTES.issLive}
-              className="inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold text-white rounded-full bg-[#D91A8C] hover:bg-[#BE1479] transition-colors whitespace-nowrap shadow-sm"
+              className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-black bg-[#38BDF8] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap"
             >
               <span>Full Page</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -462,7 +461,7 @@ export function LiveOrbitalMonitor({
             onClick={fetchLiveIss}
             disabled={fetchingIss}
             aria-label="Refresh live ISS telemetry"
-            className="inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold text-white rounded-full bg-[#D91A8C] hover:bg-[#BE1479] transition-colors cursor-pointer disabled:opacity-50 shadow-sm"
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#38BDF8] border border-white/35 hover:border-[#38BDF8] hover:text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3 h-3 ${fetchingIss ? 'animate-spin' : ''}`} />
             <span>Sync</span>
@@ -472,7 +471,7 @@ export function LiveOrbitalMonitor({
 
       {/* Geographical Natural Earth Equirectangular Map */}
       <div
-        className={`relative bg-[#0B1230] border-b border-slate-200 ${
+        className={`relative bg-[#070B16]/90 border-b border-white/20 ${
           mode === 'iss' ? 'px-3 sm:px-5 py-4' : 'px-3 py-2.5'
         } flex items-center justify-center`}
       >
@@ -482,7 +481,7 @@ export function LiveOrbitalMonitor({
           onMouseLeave={() => setMapHover(null)}
           className={`w-full ${
             mode === 'iss' ? 'max-h-[450px]' : 'max-h-[225px]'
-          } h-auto rounded-[3px] border border-cyan-400/25 cursor-crosshair select-none`}
+          } h-auto border border-white/25 cursor-crosshair select-none`}
           role="img"
           aria-label="Live International Space Station geographical world map"
         >
@@ -672,38 +671,38 @@ export function LiveOrbitalMonitor({
         </svg>
       </div>
 
-      {/* Live ISS Telemetry Strip inside Crisp White Card */}
+      {/* Live ISS Telemetry Strip */}
       <div
-        className={`px-4 sm:px-6 py-4 grid gap-3 text-xs bg-white ${
+        className={`px-4 sm:px-6 py-4 grid gap-4 text-xs ${
           mode === 'iss' ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6' : 'grid-cols-2 sm:grid-cols-4'
         }`}
       >
         <div>
-          <div className="text-[11px] font-medium text-slate-500">Latitude</div>
-          <div className="font-mono tabular-nums text-sm font-bold text-[#1B1954] mt-0.5">
+          <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">Latitude</div>
+          <div className="font-mono tabular-nums text-sm font-bold text-white mt-1">
             {formatCoord(iss.latitude, 'N', 'S')}
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-medium text-slate-500">Longitude</div>
-          <div className="font-mono tabular-nums text-sm font-bold text-[#1B1954] mt-0.5">
+          <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">Longitude</div>
+          <div className="font-mono tabular-nums text-sm font-bold text-white mt-1">
             {formatCoord(iss.longitude, 'E', 'W')}
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-medium text-slate-500">Altitude</div>
-          <div className="font-mono tabular-nums text-sm font-bold text-[#1B1954] mt-0.5">
+          <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">Altitude</div>
+          <div className="font-mono tabular-nums text-sm font-bold text-white mt-1">
             {iss.altitudeKm.toFixed(1)}
-            <span className="text-[11px] text-slate-500 font-normal ml-1">km</span>
+            <span className="text-[11px] text-slate-400 font-normal ml-1">km</span>
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-medium text-slate-500">
-            {mode === 'iss' ? 'Orbital Velocity' : 'Velocity · Orbit'}
+          <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+            {mode === 'iss' ? 'Orbital Velocity' : 'Velocity'}
           </div>
-          <div className="font-mono tabular-nums text-sm font-bold text-[#1B1954] mt-0.5">
+          <div className="font-mono tabular-nums text-sm font-bold text-white mt-1">
             {Math.round(iss.velocityKmh).toLocaleString()}
-            <span className="text-[11px] text-slate-500 font-normal ml-1">
+            <span className="text-[11px] text-slate-400 font-normal ml-1">
               {mode === 'iss'
                 ? 'km/h'
                 : `km/h · ${iss.visibility === 'daylight' ? 'Sun' : 'Shadow'}`}
@@ -713,15 +712,19 @@ export function LiveOrbitalMonitor({
         {mode === 'iss' && (
           <>
             <div>
-              <div className="text-[11px] font-medium text-slate-500">Visibility Horizon</div>
-              <div className="font-mono tabular-nums text-sm font-bold text-[#1B1954] mt-0.5">
+              <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                Horizon
+              </div>
+              <div className="font-mono tabular-nums text-sm font-bold text-white mt-1">
                 {Math.round(iss.footprintKm).toLocaleString()}
-                <span className="text-[11px] text-slate-500 font-normal ml-1">km</span>
+                <span className="text-[11px] text-slate-400 font-normal ml-1">km</span>
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium text-slate-500">Solar Illumination</div>
-              <div className="font-mono tabular-nums text-sm font-bold mt-0.5 text-[#D91A8C]">
+              <div className="text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                Illumination
+              </div>
+              <div className="font-mono tabular-nums text-sm font-bold mt-1 text-[#38BDF8]">
                 {iss.visibility === 'daylight' ? 'In Sunlight' : 'Earth Shadow'}
               </div>
             </div>
@@ -729,35 +732,26 @@ export function LiveOrbitalMonitor({
         )}
       </div>
 
-      {/* Extra Orbital Briefing Strip on Dedicated ISS Page */}
+      {/* Orbital Briefing Strip on Dedicated ISS Page */}
       {mode === 'iss' && (
-        <div className="px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-              Overflight: {overflightRegion}
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-indigo-100 text-[#1B1954] font-mono font-semibold tabular-nums">
-              Inclination 51.6°
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-900 font-mono font-semibold tabular-nums">
-              Period 92.7 min
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-slate-200/80 text-[#1B1954] font-mono font-semibold tabular-nums">
-              15.5 Orbits/Day
-            </span>
+        <div className="px-4 sm:px-6 py-3.5 border-t border-white/20 bg-[#070B16]/50 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums">
+            <span className="text-[#38BDF8]">{overflightRegion}</span>
+            <span className="text-slate-600">·</span>
+            <span>Inclination 51.6°</span>
+            <span className="text-slate-600">·</span>
+            <span>Period 92.7 min</span>
+            <span className="text-slate-600">·</span>
+            <span>15.5 Orbits/Day</span>
           </div>
-          <div className="flex items-center gap-4 text-[11px] text-slate-500 font-mono">
+          <div className="flex items-center gap-4 text-[11px] text-slate-400 font-mono">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-0.5 bg-slate-400 inline-block" />
               Past 42m
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-0.5 border-t-2 border-dashed border-emerald-500 inline-block" />
+              <span className="w-3 h-0.5 border-t-2 border-dashed border-emerald-400 inline-block" />
               Next 60m
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
-              Subsolar
             </span>
           </div>
         </div>
@@ -768,90 +762,81 @@ export function LiveOrbitalMonitor({
   const moonCard =
     mode === 'moon' ? (
       <div className="w-full space-y-6">
-        {/* Signature Luminous 4-Column Top White Strip (Reference Image Hero Card) */}
-        <div className="rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/75 shadow-[0_-4px_24px_rgba(34,211,238,0.3),0_12px_32px_rgba(217,26,140,0.22),0_18px_40px_rgba(7,6,36,0.5)] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        {/* 4-Column Lunar Metrics Strip */}
+        <div className="cosmic-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/20">
           <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2.5">
-              <Moon className="w-5 h-5" />
-            </span>
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Surface Illumination
+            <Moon className="w-4 h-4 text-[#38BDF8] mb-2" />
+            <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
+              Illumination
             </div>
-            <div className="font-mono tabular-nums text-2xl font-bold text-[#1B1954] mt-1">
+            <div className="font-mono tabular-nums text-2xl font-bold text-white mt-1">
               {lunarInfo.illuminationPercent.toFixed(1)}%
             </div>
-            <div className="mt-2 h-1.5 w-24 rounded-full bg-slate-200 overflow-hidden">
+            <div className="mt-2 h-1 w-24 bg-white/10 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-cyan-500 to-[#D91A8C] rounded-full transition-all duration-200"
+                className="h-full bg-[#38BDF8] transition-all duration-200"
                 style={{ width: `${Math.max(4, lunarInfo.illuminationPercent)}%` }}
               />
             </div>
           </div>
 
           <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2.5">
-              <Compass className="w-5 h-5" />
-            </span>
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <Compass className="w-4 h-4 text-[#38BDF8] mb-2" />
+            <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
               Lunar Age
             </div>
-            <div className="font-mono tabular-nums text-2xl font-bold text-[#1B1954] mt-1">
+            <div className="font-mono tabular-nums text-2xl font-bold text-white mt-1">
               {lunarInfo.ageDays.toFixed(1)}{' '}
-              <span className="text-sm font-normal text-slate-500">days</span>
+              <span className="text-sm font-normal text-slate-400">days</span>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">Synodic month: 29.53 d</p>
+            <p className="text-[11px] text-slate-400 mt-1">Synodic month: 29.53 d</p>
           </div>
 
           <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2.5">
-              <Globe className="w-5 h-5" />
-            </span>
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Earth–Moon Distance
+            <Globe className="w-4 h-4 text-[#38BDF8] mb-2" />
+            <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
+              Distance
             </div>
-            <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-[#1B1954] mt-1">
+            <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-white mt-1">
               {lunarInfo.distanceKm.toLocaleString()}{' '}
-              <span className="text-xs font-normal text-slate-500">km</span>
+              <span className="text-xs font-normal text-slate-400">km</span>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               Light time: {(lunarInfo.distanceKm / 299792.458).toFixed(2)} s
             </p>
           </div>
 
           <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2.5">
-              <Telescope className="w-5 h-5" />
-            </span>
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Next Full &amp; New Moon
+            <Telescope className="w-4 h-4 text-[#38BDF8] mb-2" />
+            <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
+              Next Phases
             </div>
             <div className="mt-1.5 space-y-0.5 font-mono text-xs tabular-nums">
-              <div className="text-[#1B1954] font-bold">
+              <div className="text-white font-semibold">
                 Full: {formatShortDate(lunarInfo.nextFullMoon)}
               </div>
-              <div className="text-[#D91A8C] font-bold">
+              <div className="text-[#38BDF8] font-semibold">
                 New: {formatShortDate(lunarInfo.nextNewMoon)}
               </div>
             </div>
           </div>
         </div>
 
-        {/* 2-Column Crisp White Cards */}
+        {/* 2-Column Lunar Stage & Cycle Scrubber */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left 5 Columns: Dark Shaded Moon Stage inside Crisp White Card */}
-          <div className="lg:col-span-5 rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] overflow-hidden flex flex-col justify-between text-center">
-            <div className="bg-[#0B0F29] px-5 pt-4 pb-6 flex flex-col items-center">
-              <div className="w-full flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-                <span className="text-xs font-mono text-cyan-300">
+          <div className="lg:col-span-5 cosmic-card overflow-hidden flex flex-col justify-between text-center">
+            <div className="bg-[#070B16]/90 px-5 pt-4 pb-6 flex flex-col items-center border-b border-white/20">
+              <div className="w-full flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/15">
+                <span className="text-xs font-mono text-[#38BDF8]">
                   {lunarDayOffset === 0
-                    ? '● Live Lunar Disc'
+                    ? 'Live Lunar Disc'
                     : `Preview · ${formatShortDate(inspectedMoonDate)}`}
                 </span>
                 {lunarDayOffset !== 0 && (
                   <button
                     type="button"
                     onClick={() => setLunarDayOffset(0)}
-                    className="inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold text-white rounded-full bg-[#D91A8C] hover:bg-[#BE1479] transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 min-h-[34px] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-black bg-[#38BDF8] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Today</span>
@@ -861,50 +846,48 @@ export function LiveOrbitalMonitor({
               <ShadedMoonCanvas phaseFraction={lunarInfo.phaseFraction} size={220} />
             </div>
 
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-white">
+            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1B1954]">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
                   {lunarInfo.phaseName}
                 </h2>
-                <p className="text-xs font-mono text-slate-500 mt-1.5 tabular-nums">
+                <p className="text-xs font-mono text-slate-400 mt-1.5 tabular-nums">
                   {formatFullDate(inspectedMoonDate)} ·{' '}
-                  {isWaxing ? 'Waxing (growing)' : 'Waning (shrinking)'}
+                  {isWaxing ? 'Waxing' : 'Waning'}
                 </p>
               </div>
 
-              <div className="mt-5 pt-3.5 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-500 tabular-nums">
+              <div className="mt-5 pt-3.5 border-t border-white/20 flex items-center justify-between text-xs font-mono text-slate-400 tabular-nums">
                 <span>Lunation Progress</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-bold">
+                <span className="text-[#38BDF8] font-semibold">
                   {lunarCyclePercent}% of 29.53d
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right 7 Columns: Crisp White Interactive Lunar Cycle Scrubber & 8-Phase Picker */}
-          <div className="lg:col-span-7 rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-7 cosmic-card p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
-              <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-200">
+              <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/20">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-[#1B1954]">
-                    Interactive Lunar Cycle Scrubber
+                  <h3 className="font-display text-xl font-bold text-white">
+                    Lunar Cycle Scrubber
                   </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    Slide forward or backward up to 30 days to preview illumination and phase
-                    geometry.
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Slide forward or backward up to 30 days to preview illumination and geometry.
                   </p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-[#1B1954] text-xs font-mono font-semibold tabular-nums shrink-0">
+                <span className="text-xs font-mono text-[#38BDF8] tabular-nums shrink-0">
                   {utcTimeStr}
                 </span>
               </div>
 
-              <div className="mt-5 p-4 rounded-[4px] bg-slate-50 border border-slate-200 space-y-3">
+              <div className="mt-5 p-4 bg-[#070B16]/90 border border-white/20 space-y-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#1B1954]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">
                     Day Offset
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] text-xs font-mono font-bold tabular-nums">
+                  <span className="text-xs font-mono font-semibold text-[#38BDF8] tabular-nums">
                     {lunarDayOffset === 0
                       ? 'Live Today'
                       : `${lunarDayOffset > 0 ? '+' : ''}${lunarDayOffset.toFixed(1)} days`}
@@ -919,13 +902,13 @@ export function LiveOrbitalMonitor({
                   value={lunarDayOffset}
                   onChange={(e) => setLunarDayOffset(Number(e.target.value))}
                   aria-label="Scrub days across the lunar phase cycle"
-                  className="w-full h-2 accent-[#D91A8C] bg-slate-200 rounded-full cursor-pointer"
+                  className="w-full h-2 accent-[#38BDF8] bg-white/15 cursor-pointer"
                 />
               </div>
 
               <div className="mt-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-                  Jump to Lunar Phase
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-2.5">
+                  Jump to Phase
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {LUNAR_CYCLE_STOPS.map((stop) => {
@@ -937,10 +920,10 @@ export function LiveOrbitalMonitor({
                         key={stop.label}
                         type="button"
                         onClick={() => handleJumpToLunarPhase(stop.fraction)}
-                        className={`flex items-center gap-2.5 py-2.5 px-3 rounded-[4px] border text-left transition-colors cursor-pointer ${
+                        className={`flex items-center gap-2.5 min-h-[42px] py-2 px-3 border text-left transition-colors cursor-pointer ${
                           isNear
-                            ? 'border-[#D91A8C] bg-[#D91A8C] text-white font-semibold shadow-sm'
-                            : 'border-slate-200 bg-slate-50 text-[#1B1954] hover:border-[#D91A8C]/60 hover:bg-[#FDF2F8]'
+                            ? 'border-[#38BDF8] bg-[#38BDF8] text-black font-semibold'
+                            : 'border-white/25 bg-[#070B16]/90 text-slate-200 hover:border-[#38BDF8]'
                         }`}
                       >
                         <MiniMoonIcon fraction={stop.fraction} />
@@ -952,23 +935,12 @@ export function LiveOrbitalMonitor({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                  Synodic Cycle
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-indigo-100 text-[#1B1954] font-semibold">
-                  Live Ephemeris
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-semibold">
-                  Lunar Libration
-                </span>
-              </div>
-              <a
-                href={ROUTES.skyTonight}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D91A8C] hover:bg-[#BE1479] text-white text-xs font-semibold transition-colors shadow-sm"
-              >
-                <span>Open Sky Tonight Planner</span>
+            <div className="pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-slate-400">
+                Plan tonight’s stargazing window around moonrise and darkness.
+              </span>
+              <a href={ROUTES.skyTonight} className="cosmic-cta-magenta">
+                <span>Open Sky Tonight</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -976,14 +948,14 @@ export function LiveOrbitalMonitor({
         </div>
       </div>
     ) : (
-      <div className="lg:col-span-5 rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/60 shadow-[0_14px_36px_rgba(7,6,36,0.5),0_0_24px_rgba(217,26,140,0.14)] overflow-hidden flex flex-col justify-between">
+      <div className="lg:col-span-5 cosmic-card overflow-hidden flex flex-col justify-between text-white">
         <div>
-          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-white">
-            <div className="flex items-center gap-2 min-w-0">
-              <h3 className="font-display text-base font-bold text-[#1B1954] truncate">
+          <div className="px-4 py-3 border-b border-white/20 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <h3 className="font-display text-base font-bold text-white truncate">
                 {lunarInfo.phaseName}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] text-[10.5px] font-mono font-bold shrink-0">
+              <span className="text-[11px] font-mono text-[#38BDF8] shrink-0">
                 {lunarDayOffset === 0 ? 'Live' : formatShortDate(inspectedMoonDate)}
               </span>
             </div>
@@ -992,7 +964,7 @@ export function LiveOrbitalMonitor({
                 <button
                   type="button"
                   onClick={() => setLunarDayOffset(0)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#1B1954] border border-slate-300 hover:border-[#D91A8C] rounded-full bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 text-[11px] font-semibold text-slate-200 border border-white/35 hover:border-[#38BDF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Today</span>
@@ -1000,7 +972,7 @@ export function LiveOrbitalMonitor({
               )}
               <a
                 href={ROUTES.moonPhase}
-                className="inline-flex items-center gap-1 px-3 py-1 text-[11px] font-semibold text-white rounded-full bg-[#D91A8C] hover:bg-[#BE1479] transition-colors whitespace-nowrap shadow-sm"
+                className="inline-flex items-center gap-1 min-h-[34px] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-black bg-[#38BDF8] hover:bg-[#7DD3FC] transition-colors whitespace-nowrap"
               >
                 <span>Full Page</span>
                 <ArrowUpRight className="w-3 h-3" />
@@ -1008,36 +980,43 @@ export function LiveOrbitalMonitor({
             </div>
           </div>
 
-          {/* Side-by-Side Dark Moon Disc & Crisp White Readouts */}
-          <div className="p-4 flex items-center gap-4 border-b border-slate-200">
-            <div className="rounded-[4px] bg-[#0B0F29] p-2 shrink-0">
+          <div className="p-4 flex items-center gap-4 border-b border-white/20">
+            <div className="bg-[#070B16]/90 border border-white/20 p-2 shrink-0">
               <ShadedMoonCanvas phaseFraction={lunarInfo.phaseFraction} size={112} />
             </div>
 
             <div className="flex-1 grid grid-cols-2 gap-x-3 gap-y-2.5">
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Illumination</div>
-                <div className="font-mono tabular-nums text-base font-bold text-[#1B1954]">
+                <div className="text-[11px] uppercase tracking-[0.1em] text-slate-400">
+                  Illumination
+                </div>
+                <div className="font-mono tabular-nums text-base font-bold text-white">
                   {lunarInfo.illuminationPercent.toFixed(1)}
-                  <span className="text-[11px] text-slate-500 font-normal ml-0.5">%</span>
+                  <span className="text-[11px] text-slate-400 font-normal ml-0.5">%</span>
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Lunar Age</div>
-                <div className="font-mono tabular-nums text-base font-bold text-[#1B1954]">
+                <div className="text-[11px] uppercase tracking-[0.1em] text-slate-400">
+                  Lunar Age
+                </div>
+                <div className="font-mono tabular-nums text-base font-bold text-white">
                   {lunarInfo.ageDays.toFixed(1)}
-                  <span className="text-[11px] text-slate-500 font-normal ml-0.5">d</span>
+                  <span className="text-[11px] text-slate-400 font-normal ml-0.5">d</span>
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Distance</div>
-                <div className="font-mono tabular-nums text-xs font-bold text-[#1B1954] mt-0.5">
+                <div className="text-[11px] uppercase tracking-[0.1em] text-slate-400">
+                  Distance
+                </div>
+                <div className="font-mono tabular-nums text-xs font-bold text-white mt-0.5">
                   {lunarInfo.distanceKm.toLocaleString()} km
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-medium text-slate-500">Next Full / New</div>
-                <div className="font-mono text-xs font-bold text-[#D91A8C] mt-0.5">
+                <div className="text-[11px] uppercase tracking-[0.1em] text-slate-400">
+                  Full / New
+                </div>
+                <div className="font-mono text-xs font-semibold text-[#38BDF8] mt-0.5">
                   {formatShortDate(lunarInfo.nextFullMoon)} · {formatShortDate(lunarInfo.nextNewMoon)}
                 </div>
               </div>
@@ -1045,12 +1024,9 @@ export function LiveOrbitalMonitor({
           </div>
         </div>
 
-        {/* Compact Lunar Cycle Scrubber & 8-Phase Quick Bar */}
-        <div className="p-4 bg-slate-50 space-y-2.5">
+        <div className="p-4 bg-[#070B16]/40 space-y-2.5">
           <div className="flex items-center gap-3">
-            <span className="text-[11px] font-mono font-semibold text-slate-500 shrink-0">
-              Cycle
-            </span>
+            <span className="text-[11px] font-mono text-slate-400 shrink-0">Cycle</span>
             <input
               type="range"
               min={-15}
@@ -1059,9 +1035,9 @@ export function LiveOrbitalMonitor({
               value={lunarDayOffset}
               onChange={(e) => setLunarDayOffset(Number(e.target.value))}
               aria-label="Scrub days across the lunar phase cycle"
-              className="flex-1 h-1.5 accent-[#D91A8C] bg-slate-200 rounded-full cursor-pointer"
+              className="flex-1 h-1.5 accent-[#38BDF8] bg-white/15 cursor-pointer"
             />
-            <span className="text-[11px] font-mono font-bold tabular-nums text-[#1B1954] w-14 text-right shrink-0">
+            <span className="text-[11px] font-mono font-semibold tabular-nums text-[#38BDF8] w-14 text-right shrink-0">
               {lunarDayOffset === 0
                 ? 'Today'
                 : `${lunarDayOffset > 0 ? '+' : ''}${lunarDayOffset.toFixed(1)}d`}
@@ -1078,10 +1054,10 @@ export function LiveOrbitalMonitor({
                   key={stop.label}
                   type="button"
                   onClick={() => handleJumpToLunarPhase(stop.fraction)}
-                  className={`flex flex-col items-center gap-1 py-1.5 px-0.5 rounded-[3px] border text-[9px] font-mono transition-colors cursor-pointer ${
+                  className={`flex flex-col items-center gap-1 py-1.5 px-0.5 border text-[9px] font-mono transition-colors cursor-pointer ${
                     isNear
-                      ? 'border-[#D91A8C] bg-[#D91A8C] text-white font-semibold'
-                      : 'border-slate-200 bg-white text-slate-600 hover:text-[#1B1954] hover:border-[#D91A8C]/60'
+                      ? 'border-[#38BDF8] bg-[#38BDF8] text-black font-semibold'
+                      : 'border-white/20 bg-[#070B16]/90 text-slate-400 hover:text-white hover:border-[#38BDF8]'
                   }`}
                 >
                   <MiniMoonIcon fraction={stop.fraction} />
@@ -1094,168 +1070,102 @@ export function LiveOrbitalMonitor({
       </div>
     );
 
+  const pageTitle =
+    mode === 'iss'
+      ? 'ISS Live Tracking'
+      : mode === 'moon'
+        ? 'Moon Phase Live'
+        : 'Live Orbital Monitor';
+
+  const pageSubtitle =
+    mode === 'iss'
+      ? 'Real-time International Space Station ground track, visibility footprint, and orbital telemetry.'
+      : mode === 'moon'
+        ? 'Live shaded lunar illumination, age, Earth–Moon distance, and interactive 30-day cycle scrubber.'
+        : 'Real-time orbital ground track and lunar illumination telemetry.';
+
   return (
     <section
       id={mode === 'iss' ? 'iss-live' : mode === 'moon' ? 'moon-phase' : 'live-tracker'}
       aria-labelledby="live-tracker-heading"
       className={
         standalonePage
-          ? 'relative min-h-screen py-8 sm:py-10 bg-[#141347] overflow-x-clip'
-          : 'py-8 sm:py-10 border-t border-white/10'
+          ? 'relative min-h-screen bg-[#070B16]/90 text-white pb-16 overflow-x-clip'
+          : 'py-8 sm:py-10 border-t border-white/20'
       }
     >
       {standalonePage && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -top-24 left-1/4 w-[38rem] h-[20rem] rounded-full bg-cyan-400/15 blur-3xl" />
-          <div className="absolute top-1/3 right-0 w-[30rem] h-[24rem] rounded-full bg-[#D91A8C]/18 blur-3xl" />
-        </div>
+        <OuterSpacePageBanner
+          title={pageTitle}
+          subtitle={pageSubtitle}
+          headingId="live-tracker-heading"
+        >
+          <p className="text-xs font-mono text-[#38BDF8] tabular-nums">{utcTimeStr}</p>
+        </OuterSpacePageBanner>
       )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {standalonePage && (
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/15">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-indigo-200/80">
-              <a href={ROUTES.home} className="hover:text-white transition-colors">
-                Home
-              </a>
-              <ChevronRight className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="text-white font-semibold">
-                {mode === 'iss' ? 'ISS Live Tracking' : 'Moon Phase Live'}
-              </span>
-            </nav>
-
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <a
-                href={ROUTES.skyTonight}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors whitespace-nowrap"
+        {!standalonePage && (
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+            <div>
+              <h2
+                id="live-tracker-heading"
+                className="font-display text-2xl font-bold text-white"
               >
-                <Telescope className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Sky Tonight</span>
-              </a>
-              <a
-                href={ROUTES.starMap}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors whitespace-nowrap"
-              >
-                <Compass className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Star Map</span>
-              </a>
-              {mode !== 'iss' && (
-                <a
-                  href={ROUTES.issLive}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D91A8C] hover:bg-[#BE1479] text-white font-semibold transition-colors whitespace-nowrap shadow-sm"
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>ISS Live Tracking</span>
-                </a>
-              )}
-              {mode !== 'moon' && (
-                <a
-                  href={ROUTES.moonPhase}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D91A8C] hover:bg-[#BE1479] text-white font-semibold transition-colors whitespace-nowrap shadow-sm"
-                >
-                  <Moon className="w-3.5 h-3.5" />
-                  <span>Moon Phase Live</span>
-                </a>
-              )}
+                {pageTitle}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">{pageSubtitle}</p>
             </div>
+            <span className="text-xs font-mono text-[#38BDF8] tabular-nums">{utcTimeStr}</span>
           </div>
         )}
 
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
-          <div>
-            <div className="flex flex-wrap items-baseline gap-3">
-              {standalonePage ? (
-                <h1
-                  id="live-tracker-heading"
-                  className="font-display font-bold tracking-tight text-[#C8ECFF] leading-[1.08]"
-                  style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
-                >
-                  {mode === 'iss'
-                    ? 'ISS Live Tracking'
-                    : mode === 'moon'
-                      ? 'Moon Phase Live'
-                      : 'Live ISS Tracker & Phases of the Moon'}
-                </h1>
-              ) : (
-                <h2
-                  id="live-tracker-heading"
-                  className="font-display text-xl sm:text-2xl font-bold text-[#C8ECFF]"
-                >
-                  {mode === 'iss'
-                    ? 'ISS Live Tracking'
-                    : mode === 'moon'
-                      ? 'Moon Phase Live'
-                      : 'Live ISS Tracker & Phases of the Moon'}
-                </h2>
-              )}
-              <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-cyan-300/35 text-xs font-mono text-cyan-200 tabular-nums">
-                {utcTimeStr}
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-indigo-100/80 mt-1.5">
-              {mode === 'iss'
-                ? 'Real-time International Space Station ground track, visibility footprint, solar terminator, and orbital telemetry.'
-                : mode === 'moon'
-                  ? 'Live shaded lunar illumination, age, Earth–Moon distance, upcoming Full and New Moons, and interactive cycle scrubbing.'
-                  : 'Real-time orbital ground track and lunar illumination telemetry'}
-            </p>
-          </div>
-        </div>
-
-        {/* Dedicated ISS Top 4-Column Luminous White Banner (matches reference image top card) */}
+        {/* Dedicated ISS Top 4-Column Telemetry Strip */}
         {mode === 'iss' && (
-          <div className="mb-6 rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/75 shadow-[0_-4px_24px_rgba(34,211,238,0.3),0_12px_32px_rgba(217,26,140,0.22),0_18px_40px_rgba(7,6,36,0.5)] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <div className="mb-6 cosmic-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/20">
             <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-              <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2">
-                <Globe className="w-5 h-5" />
-              </span>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <Globe className="w-4 h-4 text-[#38BDF8] mb-2" />
+              <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
                 Sub-Satellite Point
               </div>
-              <div className="font-mono tabular-nums text-sm sm:text-base font-bold text-[#1B1954] mt-1">
+              <div className="font-mono tabular-nums text-sm sm:text-base font-bold text-white mt-1">
                 {formatCoord(iss.latitude, 'N', 'S')} · {formatCoord(iss.longitude, 'E', 'W')}
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5 truncate max-w-full">
+              <p className="text-[11px] text-slate-400 mt-0.5 truncate max-w-full">
                 {overflightRegion}
               </p>
             </div>
             <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-              <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2">
-                <Telescope className="w-5 h-5" />
-              </span>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <Telescope className="w-4 h-4 text-[#38BDF8] mb-2" />
+              <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
                 Orbital Altitude
               </div>
-              <div className="font-mono tabular-nums text-xl font-bold text-[#1B1954] mt-1">
+              <div className="font-mono tabular-nums text-xl font-bold text-white mt-1">
                 {iss.altitudeKm.toFixed(1)}{' '}
-                <span className="text-xs font-normal text-slate-500">km</span>
+                <span className="text-xs font-normal text-slate-400">km</span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Low Earth Orbit</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">Low Earth Orbit</p>
             </div>
             <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-              <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2">
-                <Compass className="w-5 h-5" />
-              </span>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <Compass className="w-4 h-4 text-[#38BDF8] mb-2" />
+              <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
                 Ground Velocity
               </div>
-              <div className="font-mono tabular-nums text-xl font-bold text-[#1B1954] mt-1">
+              <div className="font-mono tabular-nums text-xl font-bold text-white mt-1">
                 {Math.round(iss.velocityKmh).toLocaleString()}{' '}
-                <span className="text-xs font-normal text-slate-500">km/h</span>
+                <span className="text-xs font-normal text-slate-400">km/h</span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">7.66 km/s orbital speed</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">7.66 km/s orbital speed</p>
             </div>
             <div className="p-4 sm:p-5 text-center flex flex-col items-center">
-              <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm mb-2">
-                <RefreshCw className="w-5 h-5" />
-              </span>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <RefreshCw className="w-4 h-4 text-[#38BDF8] mb-2" />
+              <div className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
                 Solar Illumination
               </div>
-              <div className="font-mono text-base sm:text-lg font-bold text-[#D91A8C] mt-1">
+              <div className="font-mono text-base sm:text-lg font-bold text-[#38BDF8] mt-1">
                 {iss.visibility === 'daylight' ? 'In Sunlight' : 'Earth Shadow'}
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-400 mt-0.5">
                 Horizon {Math.round(iss.footprintKm).toLocaleString()} km
               </p>
             </div>

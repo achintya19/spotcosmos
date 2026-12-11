@@ -16,6 +16,7 @@ type SimpleRouteKind =
   | 'celestial-bodies'
   | 'space-myths'
   | 'space-quiz'
+  | 'scale-of-space'
   | 'timeline'
   | 'about'
   | 'contact'
@@ -45,6 +46,7 @@ export const ROUTES = {
   celestialBodies: '/celestial-bodies/',
   spaceMyths: '/space-myths/',
   spaceQuiz: '/space-quiz/',
+  scaleOfSpace: '/scale-of-space/',
   missions: '/missions/',
   timeline: '/timeline/',
   about: '/about/',
@@ -71,6 +73,7 @@ const SIMPLE_ROUTE_KINDS = new Set<string>([
   'celestial-bodies',
   'space-myths',
   'space-quiz',
+  'scale-of-space',
   'timeline',
   'about',
   'contact',

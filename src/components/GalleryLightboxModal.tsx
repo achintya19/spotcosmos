@@ -19,27 +19,27 @@ export function GalleryLightboxModal({ plate, onClose }: GalleryLightboxModalPro
       aria-modal="true"
       aria-labelledby="lightbox-plate-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/88 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#040712]/88 backdrop-blur-md"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="cosmic-card-glow w-full max-w-2xl overflow-hidden text-[#141A3B]"
+        className="cosmic-card-glow w-full max-w-2xl overflow-hidden text-white"
       >
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-white">
-          <div className="text-xs font-mono text-slate-500 truncate">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-white/20">
+          <div className="text-xs font-mono text-[#DBE6F0] truncate">
             {plate.instrument} · {plate.wavelength} · {plate.coordinates}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close observation plate"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-[3px] border border-slate-200 text-slate-500 hover:text-[#141A3B] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-none border border-white/40 text-white/80 hover:text-white hover:border-white transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="bg-black max-h-[38vh] overflow-hidden flex items-center justify-center">
+        <div className="bg-[#05070F] max-h-[38vh] overflow-hidden flex items-center justify-center">
           <ResilientImage
             src={plate.image}
             alt={plate.title}
@@ -48,24 +48,24 @@ export function GalleryLightboxModal({ plate, onClose }: GalleryLightboxModalPro
           />
         </div>
 
-        <div className="p-5 sm:p-6 bg-white border-t border-slate-200">
+        <div className="p-5 sm:p-6 border-t border-white/10">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="cosmic-tag-rose">{plate.subject}</span>
-              <span className="text-xs font-mono text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em]">
+              <span className="text-sky-300 font-semibold">{plate.subject}</span>
+              <span aria-hidden="true" className="text-slate-600">
+                ·
+              </span>
+              <span className="font-mono text-slate-400 normal-case tracking-normal">
                 Captured {plate.dateCaptured}
               </span>
             </div>
             <h3
               id="lightbox-plate-title"
-              className="font-display text-xl font-bold text-[#141A3B] mt-2"
+              className="font-display text-xl font-bold text-white mt-2"
             >
               {plate.title}
-              <span aria-hidden="true" className="text-[#D91B8C] ml-1">
-                ▸
-              </span>
             </h3>
-            <p className="text-sm text-[#4B556B] mt-1.5 leading-relaxed">{plate.description}</p>
+            <p className="text-sm text-slate-300 mt-2 leading-relaxed">{plate.description}</p>
           </div>
         </div>
       </div>

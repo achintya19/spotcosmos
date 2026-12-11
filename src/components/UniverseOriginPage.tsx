@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Columns2,
@@ -9,7 +8,6 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Sparkles,
   Telescope,
   XCircle,
 } from 'lucide-react';
@@ -21,9 +19,8 @@ import {
   type CosmicEpoch,
   type OriginTheory,
 } from '../data/universeOriginData';
-import { ROUTES } from '../lib/routes';
-import { UniverseOriginIcon } from './UniverseOriginIcon';
-import { ParallaxLayer, RevealOnScroll } from './MotionPrimitives';
+import { OuterSpacePageBanner } from './OuterSpacePageBanner';
+import { RevealOnScroll } from './MotionPrimitives';
 
 type OriginTab = 'timeline' | 'theories' | 'evidence';
 
@@ -628,114 +625,63 @@ export function UniverseOriginPage() {
 
   return (
     <div className="pb-20">
-      {/* Clean Breadcrumb Bar */}
-      <div className="border-b border-white/10 bg-[#070B14]/90">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2 text-slate-400">
-            <a
-              href={ROUTES.home}
-              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-emerald-300 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </a>
-            <span aria-hidden="true" className="text-slate-600">
-              /
-            </span>
-            <span className="text-emerald-400 font-medium">Origin of the Universe</span>
-          </div>
-          <span className="text-slate-400">Interactive Cosmology Guide</span>
+      <OuterSpacePageBanner
+        title="Origin of the Universe"
+        subtitle="Step through 13.8 billion years of cosmic history, compare six scientific theories, and inspect astronomical proof."
+        headingId="universe-origin-heading"
+      />
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-4">
+        {/* Clean 3-Mode Tab Bar */}
+        <div
+          role="tablist"
+          aria-label="Origin of the Universe sections"
+          className="nav-tab-bar mb-8 max-w-full overflow-x-auto no-scrollbar"
+        >
+          {(
+            [
+              { id: 'timeline', label: 'Cosmic Timeline', icon: Compass },
+              { id: 'theories', label: 'Origin Theories', icon: Columns2 },
+              { id: 'evidence', label: 'Proof & Myths', icon: Telescope },
+            ] as const
+          ).map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className="nav-tab-item"
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#CCFF00]' : 'text-white/60'}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      {/* Focused, Breathable Header + 3-Tab Switcher */}
-      <header className="pt-10 pb-8 border-b border-white/10 bg-[#070A12]/75">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ParallaxLayer speed={-0.03} maxOffsetPx={12}>
-            <div className="max-w-2xl flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full border border-emerald-400/40 bg-emerald-500/15 flex items-center justify-center text-emerald-300 shrink-0 mt-1">
-                <UniverseOriginIcon className="w-7 h-7" />
-              </div>
-              <div>
-                <h1
-                  className="font-display font-semibold text-white leading-[1.12]"
-                  style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.85rem)', textWrap: 'balance' }}
-                >
-                  How Did the Universe Begin?
-                </h1>
-                <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
-                  Step through 13.8 billion years of cosmic history, compare six scientific theories
-                  of origin, and test common myths against real astronomical evidence.
-                </p>
-              </div>
-            </div>
-          </ParallaxLayer>
-
-          {/* 3 Architectural Segmented Mode Tabs */}
-          <div
-            role="tablist"
-            aria-label="Origin of the Universe sections"
-            className="mt-7 inline-flex flex-wrap items-stretch border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/95"
-          >
-            {(
-              [
-                { id: 'timeline', label: '1. Cosmic Timeline', icon: Compass },
-                { id: 'theories', label: '2. Origin Theories (6)', icon: Columns2 },
-                { id: 'evidence', label: '3. Proof & Myth-Buster', icon: Telescope },
-              ] as const
-            ).map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative inline-flex items-center gap-2 px-4 py-2.5 font-display text-[10.5px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-[#324D7C] text-white font-semibold'
-                      : 'text-white/80 hover:text-white hover:bg-white/[0.05]'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#7AA2E3]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </header>
-
-      {/* Main Focused Workspace (Only 1 Mode Active at a Time) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* MODE 1: INTERACTIVE COSMIC TIMELINE */}
         {activeTab === 'timeline' && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* Left 7 Columns: Live Interactive Canvas & Playback Controls */}
-              <div className="lg:col-span-7 rounded-xl border border-white/12 bg-[#0B101D]/94 p-4 sm:p-5 flex flex-col justify-between">
-                <div className="relative rounded-lg overflow-hidden border border-white/10 bg-[#050812]">
+              {/* Left: Live Interactive Canvas & Playback Controls */}
+              <div className="lg:col-span-7 cosmic-card p-4 sm:p-5 flex flex-col justify-between">
+                <div className="relative overflow-hidden border border-white/20 bg-[#050812]">
                   <CosmicEpochCanvas epoch={activeEpoch} />
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                    <span className="px-2.5 py-1 rounded bg-[#050812]/85 border border-white/15 font-mono tabular-nums text-[11px] text-white">
+                    <span className="px-2.5 py-1 bg-[#070B16]/85 border border-white/30 font-mono tabular-nums text-[11px] text-white">
                       Stage {activeEpoch.step} of {COSMIC_EPOCHS.length}
                     </span>
-                    <span className="px-2.5 py-1 rounded bg-[#050812]/85 border border-white/15 font-mono tabular-nums text-[11px] text-emerald-300">
+                    <span className="px-2.5 py-1 bg-[#070B16]/85 border border-white/30 font-mono tabular-nums text-[11px] text-[#38BDF8]">
                       {activeEpoch.ageLabel}
                     </span>
                   </div>
                 </div>
 
-                {/* Playback & Scrubber Bar */}
-                <div className="mt-4 pt-4 border-t border-white/10 space-y-3">
+                <div className="mt-4 pt-4 border-t border-white/15 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <button
@@ -746,10 +692,10 @@ export function UniverseOriginPage() {
                           }
                           setIsPlaying((prev) => !prev);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors cursor-pointer"
+                        className="cosmic-cta-magenta cursor-pointer"
                       >
                         {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                        <span>{isPlaying ? 'Pause' : 'Play Journey'}</span>
+                        <span>{isPlaying ? 'Pause' : 'Play'}</span>
                       </button>
 
                       <button
@@ -759,9 +705,9 @@ export function UniverseOriginPage() {
                           setEpochIdx((prev) => Math.max(0, prev - 1));
                         }}
                         disabled={epochIdx === 0}
-                        className="px-3 py-2 text-xs font-medium text-slate-200 hover:text-white disabled:opacity-40 border border-white/15 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+                        className="min-h-[40px] px-3 py-2 text-xs font-medium text-slate-200 hover:text-white disabled:opacity-40 border border-white/30 transition-colors cursor-pointer disabled:cursor-not-allowed"
                       >
-                        Previous
+                        Prev
                       </button>
 
                       <button
@@ -771,7 +717,7 @@ export function UniverseOriginPage() {
                           setEpochIdx((prev) => Math.min(COSMIC_EPOCHS.length - 1, prev + 1));
                         }}
                         disabled={epochIdx === COSMIC_EPOCHS.length - 1}
-                        className="px-3 py-2 text-xs font-medium text-slate-200 hover:text-white disabled:opacity-40 border border-white/15 rounded-lg transition-colors cursor-pointer disabled:cursor-not-allowed"
+                        className="min-h-[40px] px-3 py-2 text-xs font-medium text-slate-200 hover:text-white disabled:opacity-40 border border-white/30 transition-colors cursor-pointer disabled:cursor-not-allowed"
                       >
                         Next
                       </button>
@@ -790,11 +736,10 @@ export function UniverseOriginPage() {
                     </button>
                   </div>
 
-                  {/* Labeled Scrubber */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs text-slate-400">
                       <label htmlFor="epoch-scrubber">Cosmic Time Scrubber</label>
-                      <span className="font-mono tabular-nums text-slate-200">
+                      <span className="font-mono tabular-nums text-[#38BDF8]">
                         {activeEpoch.step}. {activeEpoch.title}
                       </span>
                     </div>
@@ -809,83 +754,78 @@ export function UniverseOriginPage() {
                         setIsPlaying(false);
                         setEpochIdx(Number(e.target.value));
                       }}
-                      className="w-full h-2 accent-emerald-400 bg-white/15 rounded-full cursor-pointer"
+                      className="w-full h-2 accent-[#38BDF8] bg-white/15 cursor-pointer"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Right 5 Columns: Plain-English Concept Deck */}
+              {/* Right: Concept Deck */}
               <div className="lg:col-span-5 cosmic-card-glow p-5 sm:p-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div>
                     <span className="cosmic-tag-rose font-mono tabular-nums">
                       Stage 0{activeEpoch.step} · {activeEpoch.ageLabel}
                     </span>
-                    <h2 className="font-display text-2xl font-bold text-[#141A3B] mt-2">
+                    <h2 className="font-display text-2xl font-bold uppercase tracking-[0.04em] text-[#38BDF8] mt-2">
                       {activeEpoch.title}
-                      <span aria-hidden="true" className="text-[#D91B8C] ml-1">
-                        ▸
-                      </span>
                     </h2>
                   </div>
 
-                  {/* Compact Live Cosmic Readings */}
-                  <div className="grid grid-cols-2 gap-3 p-3.5 rounded-[4px] border border-slate-200 bg-slate-50">
+                  <div className="grid grid-cols-2 gap-3 p-3.5 border border-white/20 bg-[#070B16]/60">
                     <div>
-                      <div className="text-[11px] font-medium text-slate-500">Temperature</div>
-                      <div className="font-mono tabular-nums text-sm font-bold text-[#141A3B] mt-0.5">
+                      <div className="text-[11px] text-slate-400">Temperature</div>
+                      <div className="font-mono tabular-nums text-sm font-bold text-white mt-0.5">
                         {activeEpoch.temperature}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11px] font-medium text-slate-500">Cosmic Scale</div>
-                      <div className="text-xs font-semibold text-[#141A3B] mt-0.5">
+                      <div className="text-[11px] text-slate-400">Cosmic Scale</div>
+                      <div className="text-xs font-medium text-white mt-0.5">
                         {activeEpoch.scaleNote}
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
                       What Happened
                     </h3>
-                    <p className="text-sm text-[#4B556B] leading-relaxed mt-1.5">
+                    <p className="text-sm text-slate-300 leading-relaxed mt-1.5">
                       {activeEpoch.summary}
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-[4px] border border-[#F3C6E2] bg-[#FDF2F8]">
-                    <div className="text-xs font-bold text-[#8C115B]">Think of it like...</div>
-                    <p className="text-xs sm:text-sm text-[#4B556B] leading-relaxed mt-1">
+                  <div className="p-3.5 border border-white/25 bg-sky-400/[0.06]">
+                    <div className="text-xs font-semibold text-[#38BDF8]">Think of it like...</div>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mt-1">
                       {activeEpoch.analogy}
                     </p>
                   </div>
 
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#D91B8C]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
                       How We Know
                     </div>
-                    <p className="text-xs sm:text-sm text-[#4B556B] leading-relaxed mt-1">
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-1">
                       {activeEpoch.evidence}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-white/15">
                   <button
                     type="button"
                     onClick={() => setActiveTab('theories')}
                     className="cosmic-cta-magenta cursor-pointer"
                   >
-                    <span>Explore 6 Origin Theories next</span>
+                    <span>Explore Origin Theories</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Clean Clickable 7-Stage Step Strip */}
             <RevealOnScroll distancePx={14}>
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                 {COSMIC_EPOCHS.map((ep, idx) => {
@@ -898,16 +838,16 @@ export function UniverseOriginPage() {
                         setIsPlaying(false);
                         setEpochIdx(idx);
                       }}
-                      className={`card-interactive p-3 rounded-lg border text-left cursor-pointer ${
+                      className={`p-3 border text-left transition-colors cursor-pointer ${
                         active
-                          ? 'border-emerald-400 bg-emerald-500/15 text-white'
-                          : 'border-white/10 bg-[#0B101D]/85 text-slate-400 hover:text-white hover:border-white/25'
+                          ? 'border-[#38BDF8] bg-[#38BDF8] text-black'
+                          : 'border-white/20 bg-[#080C17] text-slate-300 hover:text-white hover:border-white/50'
                       }`}
                     >
-                      <div className="font-mono tabular-nums text-[10px] text-emerald-400">
+                      <div className={`font-mono tabular-nums text-[10px] ${active ? 'text-black/75' : 'text-[#38BDF8]'}`}>
                         0{ep.step}
                       </div>
-                      <div className="text-xs font-medium mt-0.5 truncate">{ep.title}</div>
+                      <div className="text-xs font-semibold mt-0.5 truncate">{ep.title}</div>
                     </button>
                   );
                 })}
@@ -919,13 +859,12 @@ export function UniverseOriginPage() {
         {/* MODE 2: COMPARE 6 ORIGIN THEORIES */}
         {activeTab === 'theories' && (
           <div className="space-y-6">
-            {/* Selector & Compare Toggle Row */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               {!compareMode ? (
                 <div
                   role="tablist"
                   aria-label="Choose a cosmological theory"
-                  className="flex flex-wrap items-center gap-2"
+                  className="nav-tab-bar max-w-full overflow-x-auto no-scrollbar"
                 >
                   {ORIGIN_THEORIES.map((theory) => {
                     const active = theory.id === selectedTheory.id;
@@ -936,11 +875,7 @@ export function UniverseOriginPage() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setSelectedTheoryId(theory.id)}
-                        className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          active
-                            ? 'bg-emerald-400 text-slate-950 border-emerald-400 font-semibold'
-                            : 'border-white/12 bg-[#0B101D]/90 text-slate-300 hover:text-white hover:border-white/25'
-                        }`}
+                        className="nav-tab-item"
                       >
                         {theory.shortName}
                       </button>
@@ -949,104 +884,99 @@ export function UniverseOriginPage() {
                 </div>
               ) : (
                 <div className="text-sm text-slate-300">
-                  Pick any two theories below to compare them side by side.
+                  Pick any two theories below to compare side by side.
                 </div>
               )}
 
               <button
                 type="button"
                 onClick={() => setCompareMode((prev) => !prev)}
-                className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   compareMode
-                    ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300'
-                    : 'border-white/15 bg-[#0B101D]/90 text-slate-200 hover:text-white hover:border-white/30'
+                    ? 'border-[#CCFF00] bg-[#CCFF00] text-[#111111]'
+                    : 'border-white/40 bg-[#141414] text-white hover:border-[#CCFF00]'
                 }`}
               >
                 <Columns2 className="w-3.5 h-3.5" />
-                <span>{compareMode ? 'Back to Single View' : 'Compare Two Side by Side'}</span>
+                <span>{compareMode ? 'Single View' : 'Compare Side by Side'}</span>
               </button>
             </div>
 
             {!compareMode ? (
-              /* Single Focused Theory Spotlight Card */
               <div className="cosmic-card-glow p-5 sm:p-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-                  {/* Left 5 Columns: Custom Visual Diagram + Metadata */}
                   <div className="lg:col-span-5 space-y-4">
                     <TheoryDiagramSvg theory={selectedTheory} />
 
-                    <div className="p-4 rounded-[3px] border border-slate-200 bg-slate-50 space-y-2 text-xs">
+                    <div className="p-4 border border-white/20 bg-[#070B16]/60 space-y-2 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500 font-medium">Scientific Standing</span>
-                        <span className="cosmic-tag-rose">
-                          {selectedTheory.statusLabel}
-                        </span>
+                        <span className="text-slate-400">Standing</span>
+                        <span className="cosmic-tag-rose">{selectedTheory.statusLabel}</span>
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500 font-medium">Era</span>
-                        <span className="font-mono tabular-nums font-bold text-[#141A3B]">
+                        <span className="text-slate-400">Era</span>
+                        <span className="font-mono tabular-nums font-semibold text-white">
                           {selectedTheory.era}
                         </span>
                       </div>
-                      <div className="pt-2 border-t border-slate-200">
-                        <span className="text-slate-500 font-medium block">Key Thinkers</span>
-                        <span className="text-[#141A3B] font-semibold mt-0.5 block">
+                      <div className="pt-2 border-t border-white/15">
+                        <span className="text-slate-400 block">Key Thinkers</span>
+                        <span className="text-white font-medium mt-0.5 block">
                           {selectedTheory.proposers}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Right 7 Columns: Calm Clear Explanation */}
                   <div className="lg:col-span-7 space-y-5">
                     <div>
-                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141A3B]">
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em] text-[#38BDF8]">
                         {selectedTheory.name}
                       </h2>
-                      <p className="text-base font-semibold text-[#D91B8C] mt-2 leading-relaxed">
+                      <p className="text-base font-medium text-white mt-2 leading-relaxed">
                         {selectedTheory.oneLiner}
                       </p>
                     </div>
 
                     <div>
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#141A3B]">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
                         How It Works
                       </h3>
-                      <p className="text-sm text-[#4B556B] leading-relaxed mt-1.5">
+                      <p className="text-sm text-slate-300 leading-relaxed mt-1.5">
                         {selectedTheory.howItWorks}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-[3px] border border-[#D91B8C]/25 bg-[#FDF2F8]">
-                      <div className="text-xs font-bold text-[#8C115B]">Simple Analogy</div>
-                      <p className="text-sm text-[#141A3B] leading-relaxed mt-1">
+                    <div className="p-4 border border-white/25 bg-sky-400/[0.06]">
+                      <div className="text-xs font-semibold text-[#38BDF8]">Simple Analogy</div>
+                      <p className="text-sm text-slate-200 leading-relaxed mt-1">
                         {selectedTheory.analogy}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                      <div className="p-4 rounded-[3px] border border-slate-200 bg-slate-50">
-                        <h3 className="text-xs font-bold text-emerald-700 mb-2.5">
+                      <div className="p-4 border border-white/20 bg-[#070B16]/60">
+                        <h3 className="text-xs font-semibold text-emerald-300 mb-2.5">
                           Why Scientists Study It
                         </h3>
-                        <ul className="space-y-2 text-xs text-[#4B556B] leading-relaxed">
+                        <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
                           {selectedTheory.strengths.map((item) => (
                             <li key={item} className="flex items-start gap-2">
-                              <span className="text-emerald-600 font-bold shrink-0">+</span>
+                              <span className="text-emerald-400 font-bold shrink-0">+</span>
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="p-4 rounded-[3px] border border-slate-200 bg-slate-50">
-                        <h3 className="text-xs font-bold text-amber-700 mb-2.5">
-                          Open Questions &amp; Limits
+                      <div className="p-4 border border-white/20 bg-[#070B16]/60">
+                        <h3 className="text-xs font-semibold text-amber-300 mb-2.5">
+                          Open Questions
                         </h3>
-                        <ul className="space-y-2 text-xs text-[#4B556B] leading-relaxed">
+                        <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
                           {selectedTheory.challenges.map((item) => (
                             <li key={item} className="flex items-start gap-2">
-                              <span className="text-amber-600 font-bold shrink-0">?</span>
+                              <span className="text-amber-400 font-bold shrink-0">?</span>
                               <span>{item}</span>
                             </li>
                           ))}
@@ -1057,33 +987,21 @@ export function UniverseOriginPage() {
                 </div>
               </div>
             ) : (
-              /* Side-by-Side Theory Comparator (Crisp White Editorial Split Cards) */
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
-                  {
-                    label: 'Theory A',
-                    theory: compareA,
-                    onChange: setCompareAId,
-                  },
-                  {
-                    label: 'Theory B',
-                    theory: compareB,
-                    onChange: setCompareBId,
-                  },
+                  { label: 'Theory A', theory: compareA, onChange: setCompareAId },
+                  { label: 'Theory B', theory: compareB, onChange: setCompareBId },
                 ].map((slot) => (
-                  <div
-                    key={slot.label}
-                    className="cosmic-card p-5 sm:p-6 space-y-4"
-                  >
+                  <div key={slot.label} className="cosmic-card p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                         {slot.label}
                       </label>
                       <select
                         value={slot.theory.id}
                         onChange={(e) => slot.onChange(e.target.value)}
                         aria-label={`Select ${slot.label}`}
-                        className="px-3 py-1.5 text-xs font-semibold text-[#141A3B] bg-slate-50 border border-slate-300 rounded-[2px] focus:outline-none focus:border-[#D91B8C] cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-medium text-white bg-[#070B16]/90 border border-white/35 focus:outline-none focus:border-[#38BDF8] cursor-pointer"
                       >
                         {ORIGIN_THEORIES.map((t) => (
                           <option key={t.id} value={t.id}>
@@ -1099,26 +1017,26 @@ export function UniverseOriginPage() {
                       <span className="cosmic-tag-rose">
                         {slot.theory.statusLabel} · {slot.theory.era}
                       </span>
-                      <h3 className="font-display text-xl font-bold text-[#141A3B] mt-2">
+                      <h3 className="font-display text-xl font-bold text-[#38BDF8] mt-2">
                         {slot.theory.name}
                       </h3>
-                      <p className="text-sm text-[#4B556B] mt-2 leading-relaxed">
+                      <p className="text-sm text-slate-300 mt-2 leading-relaxed">
                         {slot.theory.oneLiner}
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-[3px] border border-[#D91B8C]/25 bg-[#FDF2F8]">
-                      <div className="text-[11px] font-bold text-[#8C115B]">Analogy</div>
-                      <p className="text-xs text-[#141A3B] mt-1 leading-relaxed">
+                    <div className="p-3.5 border border-white/25 bg-sky-400/[0.06]">
+                      <div className="text-[11px] font-semibold text-[#38BDF8]">Analogy</div>
+                      <p className="text-xs text-slate-200 mt-1 leading-relaxed">
                         {slot.theory.analogy}
                       </p>
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="font-bold text-emerald-700">Key Strength</div>
-                      <p className="text-[#4B556B] leading-relaxed">{slot.theory.strengths[0]}</p>
-                      <div className="font-bold text-amber-700 pt-2">Main Challenge</div>
-                      <p className="text-[#4B556B] leading-relaxed">{slot.theory.challenges[0]}</p>
+                      <div className="font-semibold text-emerald-300">Key Strength</div>
+                      <p className="text-slate-300 leading-relaxed">{slot.theory.strengths[0]}</p>
+                      <div className="font-semibold text-amber-300 pt-2">Main Challenge</div>
+                      <p className="text-slate-300 leading-relaxed">{slot.theory.challenges[0]}</p>
                     </div>
                   </div>
                 ))}
@@ -1127,20 +1045,13 @@ export function UniverseOriginPage() {
           </div>
         )}
 
-        {/* MODE 3: EVIDENCE PILLARS & INTERACTIVE MYTH-BUSTER */}
+        {/* MODE 3: EVIDENCE PILLARS & FACT VS MYTH */}
         {activeTab === 'evidence' && (
           <div className="space-y-10">
-            {/* 4 Pillars of Proof (Interactive Detail Viewer) */}
             <div>
-              <div className="mb-5">
-                <h2 className="font-display text-2xl font-semibold text-white">
-                  4 Real Clues Astronomers Found
-                </h2>
-                <p className="text-sm text-slate-400 mt-1">
-                  Click any clue to see how telescopes and detectors actually measure our cosmic
-                  origin.
-                </p>
-              </div>
+              <h2 className="font-display text-2xl font-bold uppercase tracking-[0.06em] text-[#38BDF8] mb-5">
+                4 Observational Proofs
+              </h2>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                 <div className="lg:col-span-5 space-y-2.5">
@@ -1151,23 +1062,23 @@ export function UniverseOriginPage() {
                         key={pillar.id}
                         type="button"
                         onClick={() => setActiveEvidenceId(pillar.id)}
-                        className={`w-full text-left p-4 rounded-[4px] border transition-all cursor-pointer ${
+                        className={`w-full text-left p-4 border transition-all cursor-pointer ${
                           active
-                            ? 'bg-white border-white text-[#141A3B] ring-2 ring-[#D91B8C]'
-                            : 'bg-white/95 border-white/80 text-[#141A3B] hover:bg-white'
+                            ? 'bg-[#38BDF8] border-[#38BDF8] text-black'
+                            : 'bg-[#080C17] border-white/25 text-white hover:border-[#38BDF8]/70'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-display text-sm font-bold text-[#141A3B]">
+                          <span className="font-display text-sm font-semibold">
                             0{idx + 1}. {pillar.title}
                           </span>
                           <ArrowRight
                             className={`w-3.5 h-3.5 shrink-0 ${
-                              active ? 'text-[#D91B8C]' : 'text-slate-400'
+                              active ? 'text-black' : 'text-[#38BDF8]'
                             }`}
                           />
                         </div>
-                        <p className="text-xs text-[#4B556B] mt-1 line-clamp-1">
+                        <p className={`text-xs mt-1 line-clamp-1 ${active ? 'text-black/80' : 'text-slate-400'}`}>
                           {pillar.shortFact}
                         </p>
                       </button>
@@ -1177,22 +1088,18 @@ export function UniverseOriginPage() {
 
                 <div className="lg:col-span-7 cosmic-card-glow p-5 sm:p-7 flex flex-col justify-between">
                   <div className="space-y-4">
-                    <span className="cosmic-tag-rose">
-                      {activeEvidence.discoveredBy}
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-[#141A3B]">
+                    <span className="cosmic-tag-rose">{activeEvidence.discoveredBy}</span>
+                    <h3 className="font-display text-2xl font-bold text-[#38BDF8]">
                       {activeEvidence.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[#4B556B] leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                       {activeEvidence.explanation}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-5 border-t border-slate-200 flex items-baseline justify-between gap-4">
-                    <span className="text-xs font-medium text-slate-500">
-                      {activeEvidence.metricLabel}
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-bold text-[#D91B8C]">
+                  <div className="mt-6 pt-5 border-t border-white/20 flex items-baseline justify-between gap-4">
+                    <span className="text-xs text-slate-400">{activeEvidence.metricLabel}</span>
+                    <span className="font-mono tabular-nums text-xl font-bold text-[#38BDF8]">
                       {activeEvidence.metricValue}
                     </span>
                   </div>
@@ -1200,21 +1107,20 @@ export function UniverseOriginPage() {
               </div>
             </div>
 
-            {/* Interactive Fact vs. Myth Check */}
-            <div className="pt-8 border-t border-white/10">
+            <div className="pt-8 border-t border-white/20">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-300">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8]">
                     <HelpCircle className="w-3.5 h-3.5" />
                     <span>Interactive Check</span>
                   </div>
-                  <h2 className="font-display text-2xl font-semibold text-white mt-1">
-                    Fact or Myth? Test Your Cosmic Intuition
+                  <h2 className="font-display text-2xl font-bold uppercase tracking-[0.06em] text-white mt-1">
+                    Fact or Myth?
                   </h2>
                 </div>
 
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="font-mono tabular-nums text-slate-300">
+                  <span className="font-mono tabular-nums text-[#38BDF8]">
                     Score: {correctCount} / {COSMIC_MYTH_CHECKS.length}
                   </span>
                   {answeredCount > 0 && (
@@ -1236,13 +1142,10 @@ export function UniverseOriginPage() {
                   const isCorrect = answered && chosen === item.isTrue;
 
                   return (
-                    <div
-                      key={item.id}
-                      className="cosmic-card p-4 sm:p-5"
-                    >
+                    <div key={item.id} className="cosmic-card p-4 sm:p-5">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <p className="text-sm sm:text-base font-medium text-[#141A3B] leading-snug">
-                          <span className="font-mono tabular-nums text-[#D91B8C] font-bold mr-2">
+                        <p className="text-sm sm:text-base font-medium text-white leading-snug">
+                          <span className="font-mono tabular-nums text-[#38BDF8] font-bold mr-2">
                             {idx + 1}.
                           </span>
                           {item.statement}
@@ -1254,12 +1157,12 @@ export function UniverseOriginPage() {
                             onClick={() =>
                               setMythAnswers((prev) => ({ ...prev, [item.id]: true }))
                             }
-                            className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
+                            className={`min-h-[38px] px-4 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                               chosen === true
                                 ? item.isTrue
-                                  ? 'bg-emerald-600 text-white border-emerald-600'
-                                  : 'bg-rose-100 text-rose-800 border-rose-300'
-                                : 'border-slate-300 bg-white text-[#141A3B] hover:border-[#D91B8C] hover:text-[#D91B8C]'
+                                  ? 'bg-emerald-500 text-black border-emerald-400'
+                                  : 'bg-rose-500/20 text-rose-200 border-rose-400'
+                                : 'border-white/30 bg-[#070B16]/90 text-white hover:border-[#38BDF8] hover:text-[#38BDF8]'
                             }`}
                           >
                             Fact
@@ -1269,12 +1172,12 @@ export function UniverseOriginPage() {
                             onClick={() =>
                               setMythAnswers((prev) => ({ ...prev, [item.id]: false }))
                             }
-                            className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
+                            className={`min-h-[38px] px-4 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                               chosen === false
                                 ? !item.isTrue
-                                  ? 'bg-emerald-600 text-white border-emerald-600'
-                                  : 'bg-rose-100 text-rose-800 border-rose-300'
-                                : 'border-slate-300 bg-white text-[#141A3B] hover:border-[#D91B8C] hover:text-[#D91B8C]'
+                                  ? 'bg-emerald-500 text-black border-emerald-400'
+                                  : 'bg-rose-500/20 text-rose-200 border-rose-400'
+                                : 'border-white/30 bg-[#070B16]/90 text-white hover:border-[#38BDF8] hover:text-[#38BDF8]'
                             }`}
                           >
                             Myth
@@ -1283,22 +1186,22 @@ export function UniverseOriginPage() {
                       </div>
 
                       {answered && (
-                        <div className="mt-4 pt-3.5 border-t border-slate-200 flex items-start gap-2.5 text-xs sm:text-sm">
+                        <div className="mt-4 pt-3.5 border-t border-white/15 flex items-start gap-2.5 text-xs sm:text-sm">
                           {isCorrect ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                           ) : (
-                            <XCircle className="w-4 h-4 text-[#D91B8C] shrink-0 mt-0.5" />
+                            <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                           )}
                           <div>
                             <div
                               className={`font-semibold ${
-                                isCorrect ? 'text-emerald-700' : 'text-[#8C115B]'
+                                isCorrect ? 'text-emerald-300' : 'text-[#38BDF8]'
                               }`}
                             >
-                              {isCorrect ? 'Spot on! ' : 'Good guess — '}
+                              {isCorrect ? 'Spot on — ' : 'Good guess — '}
                               {item.verdictLabel}
                             </div>
-                            <p className="text-[#4B556B] mt-1 leading-relaxed">
+                            <p className="text-slate-300 mt-1 leading-relaxed">
                               {item.explanation}
                             </p>
                           </div>
@@ -1311,34 +1214,6 @@ export function UniverseOriginPage() {
             </div>
           </div>
         )}
-
-        {/* Calm Next-Step Links */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <a
-            href={ROUTES.category('deep-universe')}
-            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-300 transition-colors"
-          >
-            <span>Explore Deep Universe Articles</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={ROUTES.solarSystem3D}
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-300 transition-colors"
-            >
-              <span>3D Solar System</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={ROUTES.spaceClub}
-              className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Junior Space Club</span>
-            </a>
-          </div>
-        </div>
       </section>
     </div>
   );

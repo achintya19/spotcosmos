@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   CHRONICLE_ERAS,
   HUMAN_SPACE_MILESTONES,
   type ChronicleEraId,
 } from '../data/humanChronicleData';
+import { OuterSpacePageBanner } from './OuterSpacePageBanner';
 import { ResilientImage } from './ResilientImage';
 import { ROUTES } from '../lib/routes';
 
@@ -29,186 +30,50 @@ export function HumanSpaceChroniclePage({
     return HUMAN_SPACE_MILESTONES.filter((m) => m.eraId === activeEra);
   }, [activeEra]);
 
-  const activeEraMeta = useMemo(
-    () => CHRONICLE_ERAS.find((e) => e.id === activeEra) ?? null,
-    [activeEra]
-  );
-
-  const jumpToMilestone = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="pb-20">
-      {/* Premium Museum-Editorial Hero Banner */}
-      <section className="pt-8 sm:pt-12 pb-10 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <a
-              href={ROUTES.home}
-              className="inline-flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-emerald-300 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return Home</span>
-            </a>
-            <div className="text-xs font-mono text-emerald-400/90">
-              Chronological Exhibition · 1957 – 2030s · {HUMAN_SPACE_MILESTONES.length} Chapters
-            </div>
-          </div>
+      <OuterSpacePageBanner
+        title="Human Spaceflight"
+        subtitle="A chronological exhibition of humanity's journey beyond Earth, from Sputnik in 1957 to the Artemis lunar era."
+        headingId="human-chronicle-heading"
+      />
 
-          <div className="max-w-3xl">
-            <h1
-              className="font-display font-semibold tracking-tight text-white leading-[1.06]"
-              style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.6rem)' }}
-            >
-              Human Advancements in Space
-            </h1>
-            <p className="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed max-w-2xl">
-              A sequential chronicle of humanity’s ascent beyond Earth—tracing every pivotal leap
-              from the first orbital radio beacon in 1957 and Apollo’s lunar landings to deep-space
-              probes, permanent orbital laboratories, and the Artemis return to the Moon.
-            </p>
-          </div>
-        </div>
-      </section>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-4">
+        {/* Clean Era Filter Bar */}
+        <div
+          role="tablist"
+          aria-label="Filter space chronicle by historical era"
+          className="nav-tab-bar w-full overflow-x-auto no-scrollbar mb-10"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeEra === 'all'}
+            onClick={() => setActiveEra('all')}
+            className="nav-tab-item"
+          >
+            All Eras
+          </button>
 
-      {/* Premium ViewSpace-Style 4-Card Dark Era Showcase + Wide-Tracked Emerald Underline Tabs */}
-      <section className="py-12 sm:py-14 bg-[#070A12]/76 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* 4-Card Crisp White Era Visual Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-            {CHRONICLE_ERAS.map((era, idx) => {
-              const isSelected = activeEra === era.id;
-              return (
-                <button
-                  key={era.id}
-                  type="button"
-                  onClick={() => setActiveEra(era.id)}
-                  className={`cosmic-card card-interactive group text-left overflow-hidden flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91B8C] ${
-                    isSelected ? 'ring-2 ring-[#D91B8C]' : ''
-                  }`}
-                >
-                  <div className="w-full">
-                    <div className="relative h-28 w-full overflow-hidden bg-slate-950">
-                      <ResilientImage
-                        src={era.image}
-                        alt={era.label}
-                        fallbackTitle={era.label}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-                      <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white">
-                        <span>Era 0{idx + 1}</span>
-                        <span>{era.span}</span>
-                      </div>
-                    </div>
-                    <div className="p-4">
-                      <span
-                        className={`font-display text-sm font-bold leading-snug transition-colors ${
-                          isSelected
-                            ? 'text-[#D91B8C]'
-                            : 'text-[#141A3B] group-hover:text-[#D91B8C]'
-                        }`}
-                      >
-                        {era.label}
-                        <span aria-hidden="true" className="ml-1 text-[#D91B8C] text-[11px]">
-                          ▸
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Architectural Hairline-Divided Era Tabs */}
-          <div className="max-w-5xl mx-auto mb-10">
-            <div
-              role="tablist"
-              aria-label="Filter space chronicle by historical era"
-              className="flex items-stretch overflow-x-auto border border-white/[0.12] divide-x divide-white/[0.1] rounded-[2px] bg-[#070A12]/90"
-            >
+          {CHRONICLE_ERAS.map((era) => {
+            const isSelected = activeEra === era.id;
+            return (
               <button
+                key={era.id}
                 type="button"
                 role="tab"
-                aria-selected={activeEra === 'all'}
-                onClick={() => setActiveEra('all')}
-                className={`relative flex-1 min-w-[140px] py-3 px-4 font-display text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  activeEra === 'all'
-                    ? 'bg-[#324D7C]/50 text-white'
-                    : 'text-white/75 hover:text-white hover:bg-white/[0.04]'
-                }`}
+                aria-selected={isSelected}
+                onClick={() => setActiveEra(era.id)}
+                className="nav-tab-item"
               >
-                <span>All Eras (1957–2030s)</span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity duration-200 ${
-                    activeEra === 'all' ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
-                  }`}
-                />
+                {era.shortLabel}
               </button>
-
-              {CHRONICLE_ERAS.map((era) => {
-                const isSelected = activeEra === era.id;
-                return (
-                  <button
-                    key={era.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveEra(era.id)}
-                    className={`relative flex-1 min-w-[120px] py-3 px-4 font-display text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#324D7C]/50 text-white'
-                        : 'text-white/75 hover:text-white hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    <span>{era.shortLabel}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity duration-200 ${
-                        isSelected ? 'bg-[#7AA2E3] opacity-100' : 'opacity-0'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="text-center mt-8">
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                {activeEraMeta
-                  ? `${activeEraMeta.label} (${activeEraMeta.span})`
-                  : 'Complete Sequential Timeline'}
-              </h2>
-              <p className="text-sm text-slate-300 max-w-2xl mx-auto mt-2.5 leading-relaxed">
-                {activeEraMeta
-                  ? activeEraMeta.summary
-                  : 'Follow all fourteen chapters in strict chronological order, from the first orbital launch in 1957 to modern deep-space exploration.'}
-              </p>
-            </div>
-          </div>
-
-          {/* Compact Sequential Chapter Jump Rail */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2">
-            {visibleMilestones.map((ms) => (
-              <button
-                key={`jump-${ms.id}`}
-                type="button"
-                onClick={() => jumpToMilestone(ms.id)}
-                className="px-2.5 py-1.5 rounded border border-white/10 bg-[#0A0F1D]/90 hover:border-emerald-400/50 hover:text-emerald-300 text-[11px] font-mono tabular-nums text-slate-300 transition-colors cursor-pointer"
-              >
-                {ms.chapter} · {ms.year}
-              </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
-      </section>
 
-      {/* Sequential Editorial Chapters (Crisp White Multi-Column Cards) */}
-      <section aria-label="Sequential human spaceflight milestones" className="pt-12 sm:pt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        {/* Sequential Editorial Chapters */}
+        <div className="space-y-8">
           {visibleMilestones.map((ms) => (
             <article
               key={ms.id}
@@ -216,27 +81,26 @@ export function HumanSpaceChroniclePage({
               className="scroll-mt-24 cosmic-card overflow-hidden"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                {/* Left Margin Chronology Column (3 columns) */}
-                <div className="lg:col-span-3 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/85 flex flex-col justify-between">
+                {/* Left Chronology Column */}
+                <div className="lg:col-span-3 p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/15 bg-[#070B16]/50 flex flex-col justify-between">
                   <div>
                     <span className="cosmic-tag-rose">
-                      Chapter {ms.chapter} / {String(HUMAN_SPACE_MILESTONES.length).padStart(2, '0')}
+                      Chapter {ms.chapter}
                     </span>
-                    <div className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-[#141A3B] mt-2.5 tracking-tight">
+                    <div className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-[#38BDF8] mt-2.5 tracking-tight">
                       {ms.year}
                     </div>
-                    <div className="text-xs font-medium text-[#4B556B] mt-1">{ms.eraLabel}</div>
+                    <div className="text-xs text-slate-400 mt-1">{ms.eraLabel}</div>
                   </div>
 
-                  {/* Key Technical Specs */}
-                  <div className="mt-5 pt-4 border-t border-slate-200 space-y-3">
+                  <div className="mt-5 pt-4 border-t border-white/15 space-y-3">
                     {ms.metrics.map((metric) => (
                       <div key={metric.label}>
-                        <div className="text-[11px] font-medium text-slate-500">{metric.label}</div>
-                        <div className="font-mono tabular-nums text-sm font-bold text-[#141A3B] mt-0.5">
+                        <div className="text-[11px] text-slate-400">{metric.label}</div>
+                        <div className="font-mono tabular-nums text-sm font-semibold text-white mt-0.5">
                           {metric.value}
                           {metric.unit && (
-                            <span className="text-[11px] font-medium text-[#8C115B] ml-1.5">
+                            <span className="text-[11px] text-[#38BDF8] ml-1.5">
                               {metric.unit}
                             </span>
                           )}
@@ -246,33 +110,33 @@ export function HumanSpaceChroniclePage({
                   </div>
                 </div>
 
-                {/* Center Editorial Narrative Column (6 columns) */}
-                <div className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between bg-white">
+                {/* Center Narrative Column */}
+                <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#141A3B] leading-snug">
+                    <h2 className="font-display text-xl sm:text-2xl font-semibold text-white leading-snug">
                       {ms.title}
-                    </h3>
-                    <p className="text-sm font-semibold text-[#D91B8C] mt-1.5 leading-snug">
+                    </h2>
+                    <p className="text-sm font-medium text-[#38BDF8] mt-1.5 leading-snug">
                       {ms.subtitle}
                     </p>
-                    <p className="text-sm text-[#4B556B] mt-4 leading-relaxed">
+                    <p className="text-sm text-slate-300 mt-4 leading-relaxed">
                       {ms.narrative}
                     </p>
 
-                    <div className="mt-5 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="mt-5 pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#141A3B]">
-                          Engineering Breakthrough
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+                          Breakthrough
                         </div>
-                        <p className="text-xs text-[#4B556B] mt-1 leading-relaxed">
+                        <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                           {ms.breakthrough}
                         </p>
                       </div>
                       <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#141A3B]">
-                          Lasting Legacy
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+                          Legacy
                         </div>
-                        <p className="text-xs text-[#4B556B] mt-1 leading-relaxed">
+                        <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                           {ms.legacy}
                         </p>
                       </div>
@@ -280,21 +144,21 @@ export function HumanSpaceChroniclePage({
                   </div>
 
                   {ms.relatedTopicId && (
-                    <div className="mt-6 pt-4 border-t border-slate-200">
+                    <div className="mt-6 pt-4 border-t border-white/15">
                       <a
                         href={ROUTES.topic(ms.relatedTopicId)}
-                        className="cosmic-cta-magenta"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:text-white transition-colors"
                       >
-                        <span>Open Related Mission Page</span>
+                        <span>Read Related Mission</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
                   )}
                 </div>
 
-                {/* Right Compact Archival Plate Column (3 columns) */}
-                <div className="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-slate-200 bg-slate-50/75 p-4 sm:p-5 flex flex-col justify-center gap-3">
-                  <div className="relative h-40 lg:h-[145px] rounded-[3px] overflow-hidden border border-slate-200 bg-slate-950">
+                {/* Right Archival Plate Column */}
+                <div className="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-white/15 bg-[#070B16]/40 p-4 sm:p-5 flex flex-col justify-center gap-3">
+                  <div className="relative h-40 lg:h-[145px] overflow-hidden border border-white/20 bg-[#070B16]/90">
                     <ResilientImage
                       src={ms.image}
                       alt={ms.title}
@@ -302,7 +166,7 @@ export function HumanSpaceChroniclePage({
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <p className="text-[11px] italic text-[#4B556B] leading-snug">
+                  <p className="text-[11px] italic text-slate-400 leading-snug">
                     {ms.imageCaption}
                   </p>
                 </div>
@@ -311,33 +175,24 @@ export function HumanSpaceChroniclePage({
           ))}
         </div>
 
-        {/* Closing Glowing White Action Card */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-          <div className="cosmic-card-glow p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="cosmic-tag-rose">Continue Exploring</span>
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#141A3B] mt-2">
-                Return to the Live Cosmic Atlas or Inspect Upcoming Missions
-              </h3>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href={ROUTES.home}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#141A3B] hover:text-[#D91B8C] border border-slate-300 hover:border-[#D91B8C] rounded-full transition-colors whitespace-nowrap shrink-0"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Space Atlas</span>
-              </a>
-              <button
-                type="button"
-                onClick={onOpenSchedule}
-                className="cosmic-cta-magenta whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Launch Schedule</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+        {/* Single Clean Closing Action */}
+        <div className="mt-12 cosmic-card-glow p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.05em] text-[#38BDF8]">
+              Upcoming Launch Manifest
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              Inspect scheduled orbital and deep-space missions for the next flight window.
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={onOpenSchedule}
+            className="cosmic-cta-magenta whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Launch Schedule</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </section>
     </div>

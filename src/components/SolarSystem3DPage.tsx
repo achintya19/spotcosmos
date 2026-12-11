@@ -1521,30 +1521,26 @@ export function SolarSystem3DPage() {
           {!dockCollapsed && (
             <div
               id="solar-3d-controls-dock"
-              className="pointer-events-auto w-full rounded-xl border border-white/15 bg-[#070B16]/95 px-2.5 sm:px-3.5 py-2.5 sm:py-3 shadow-2xl space-y-2"
+              className="pointer-events-auto w-full rounded-none border border-white/35 bg-[#141414]/96 px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-2xl space-y-2"
             >
               {/* Row 1: Horizontally Scrollable Celestial Body & Belt Quick-Focus Selector */}
               <div
                 role="tablist"
                 aria-label="Select celestial body or asteroid belt"
-                className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="nav-tab-bar w-full px-1 border-b-0 overflow-x-auto no-scrollbar gap-4"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={selectedBodyId === null}
                   onClick={() => handleCameraPreset('overview')}
-                  className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    selectedBodyId === null
-                      ? 'bg-white text-[#0B0D17]'
-                      : 'text-slate-200 hover:text-white hover:bg-white/10'
-                  }`}
+                  className="nav-tab-item !min-h-[38px] text-xs"
                 >
-                  <Compass className="w-3.5 h-3.5" />
+                  <Compass className={`w-3.5 h-3.5 ${selectedBodyId === null ? 'text-[#CCFF00]' : 'text-white/60'}`} />
                   <span>System</span>
                 </button>
 
-                <span aria-hidden="true" className="h-5 w-px bg-white/15 shrink-0 mx-0.5" />
+                <span aria-hidden="true" className="h-4 w-px bg-white/20 shrink-0" />
 
                 {SOLAR_BODIES_3D.map((body) => {
                   const isActive = selectedBodyId === body.id;
@@ -1555,17 +1551,13 @@ export function SolarSystem3DPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectBody(body.id)}
-                      className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-3 sm:px-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        isActive
-                          ? 'bg-emerald-400 text-slate-950 font-semibold'
-                          : 'text-slate-200 hover:text-white hover:bg-white/10'
-                      }`}
+                      className="nav-tab-item !min-h-[38px] text-xs"
                     >
                       <span
                         aria-hidden="true"
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{
-                          backgroundColor: isActive ? '#064E3B' : body.accentHex,
+                          backgroundColor: isActive ? '#CCFF00' : body.accentHex,
                         }}
                       />
                       <span>{body.name}</span>

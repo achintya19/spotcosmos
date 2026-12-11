@@ -1,27 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ChevronRight,
   Clock,
   Compass,
   Crosshair,
   Eye,
   EyeOff,
-  Globe,
   LocateFixed,
   MapPin,
-  Moon,
   Orbit,
   Pause,
   Play,
   RotateCcw,
   Search,
-  SlidersHorizontal,
   Sparkles,
   X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { ROUTES } from '../lib/routes';
+import { OuterSpacePageBanner } from './OuterSpacePageBanner';
 import { clamp } from '../utils/math';
 import {
   azimuthToCompass,
@@ -100,8 +96,6 @@ const MIN_ZOOM = 0.85;
 const MAX_ZOOM = 5.5;
 
 export function InteractiveStarMap({
-  speedMode,
-  onChangeSpeedMode,
   focusTarget,
   standalonePage = false,
 }: InteractiveStarMapProps) {
@@ -1791,111 +1785,35 @@ export function InteractiveStarMap({
     <section
       id="star-map"
       aria-labelledby="starmap-heading"
-      className="pt-8 sm:pt-10 pb-10 sm:pb-12"
+      className={standalonePage ? 'bg-[#070B16]/90 text-white pb-16' : 'pt-8 sm:pt-10 pb-10 sm:pb-12'}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {standalonePage && (
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400">
-              <a href={ROUTES.home} className="hover:text-white transition-colors">
-                Home
-              </a>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-              <span className="text-slate-200 font-medium">Interactive Star Map</span>
-            </nav>
+      {standalonePage && (
+        <OuterSpacePageBanner
+          title="Interactive Star Map"
+          subtitle="Real-time planetarium dome with Milky Way dust lanes, Messier deep-sky targets, constellations, and live ecliptic planets."
+          headingId="starmap-heading"
+        />
+      )}
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <a
-                href={ROUTES.skyTonight}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/[0.08] hover:border-emerald-400/70 text-emerald-200 hover:text-white transition-colors whitespace-nowrap"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
-                <span>Sky Tonight</span>
-              </a>
-              <a
-                href={ROUTES.issLive}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.03] hover:border-emerald-400/50 text-slate-200 hover:text-white transition-colors whitespace-nowrap"
-              >
-                <Globe className="w-3.5 h-3.5 text-emerald-400" />
-                <span>ISS Live Tracking</span>
-              </a>
-              <a
-                href={ROUTES.moonPhase}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.03] hover:border-emerald-400/50 text-slate-200 hover:text-white transition-colors whitespace-nowrap"
-              >
-                <Moon className="w-3.5 h-3.5 text-amber-300" />
-                <span>Moon Phase Live</span>
-              </a>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {!standalonePage && (
+          <div className="mb-6">
+            <h2
+              id="starmap-heading"
+              className="font-display text-2xl sm:text-3xl font-bold text-white"
+            >
+              Interactive Star Map
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+              Milky Way, Messier deep-sky objects, constellations, and live ecliptic positions.
+            </p>
           </div>
         )}
-
-        {/* Top Masthead + Colliding Galaxies Background Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
-          <div>
-            <p className="text-xs font-mono text-emerald-400/90">
-              High-Detail Interactive Planetarium · Milky Way, Deep Sky &amp; Live Ecliptic
-            </p>
-            {standalonePage ? (
-              <h1
-                id="starmap-heading"
-                className="font-display font-semibold tracking-tight text-white mt-2 leading-[1.08]"
-                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
-              >
-                Interactive Star Map &amp; Live Cosmic Atlas
-              </h1>
-            ) : (
-              <h2
-                id="starmap-heading"
-                className="font-display font-semibold tracking-tight text-white mt-2 leading-[1.08]"
-                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)' }}
-              >
-                Interactive Star Map &amp; Live Cosmic Atlas
-              </h2>
-            )}
-          </div>
-
-          {/* Colliding Spiral Galaxies Backdrop Controls */}
-          <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-300">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Colliding Galaxies Backdrop</span>
-            </div>
-            <div
-              role="group"
-              aria-label="Colliding spiral galaxies background animation speed"
-              className="inline-flex items-center gap-1 p-1 rounded-lg border border-white/15 bg-[#060912]/90"
-            >
-              {(
-                [
-                  { id: 'nebula', label: 'Galactic Orbit' },
-                  { id: 'warp', label: 'Time-Lapse' },
-                  { id: 'calm', label: 'Slow Drift' },
-                  { id: 'paused', label: 'Pause' },
-                ] as { id: AnimationSpeedMode; label: string }[]
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onChangeSpeedMode(opt.id)}
-                  aria-pressed={speedMode === opt.id}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    speedMode === opt.id
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
 
         {/* Main 12-Column Interactive High-Resolution Star Map Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left 8 Columns: High-Resolution Smooth Sky Dome */}
-          <div className="lg:col-span-8 rounded-xl border border-white/15 bg-[#080C17]/94 overflow-hidden flex flex-col justify-between">
+          <div className="lg:col-span-8 border border-white/28 bg-[#080C17] overflow-hidden flex flex-col justify-between">
             {/* Live Celestial Coordinates & Observer Bar */}
             <div className="px-4 py-3 border-b border-white/10 bg-[#060A14] flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
@@ -2172,7 +2090,7 @@ export function InteractiveStarMap({
           </div>
 
           {/* Right 4 Columns: Interactive Sky Navigator (Constellations + Deep Sky & Planets) */}
-          <div className="lg:col-span-4 rounded-xl border border-white/15 bg-[#080C17]/94 p-4 flex flex-col justify-between">
+          <div className="lg:col-span-4 border border-white/28 bg-[#080C17] p-4 flex flex-col justify-between">
             <div className="flex flex-col h-full">
               {/* Panel Header + Mode Switcher */}
               <div className="pb-3 border-b border-white/10 space-y-3">
@@ -2192,18 +2110,14 @@ export function InteractiveStarMap({
                 <div
                   role="tablist"
                   aria-label="Sky catalog tabs"
-                  className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#050812] border border-white/10"
+                  className="nav-tab-bar w-full justify-between px-3"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={sideTab === 'constellations'}
                     onClick={() => setSideTab('constellations')}
-                    className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                      sideTab === 'constellations'
-                        ? 'bg-emerald-400 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
+                    className="nav-tab-item text-xs"
                   >
                     Constellations ({CONSTELLATIONS.length})
                   </button>
@@ -2212,11 +2126,7 @@ export function InteractiveStarMap({
                     role="tab"
                     aria-selected={sideTab === 'objects'}
                     onClick={() => setSideTab('objects')}
-                    className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                      sideTab === 'objects'
-                        ? 'bg-emerald-400 text-slate-950 font-semibold'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
+                    className="nav-tab-item text-xs"
                   >
                     Deep Sky &amp; Planets
                   </button>

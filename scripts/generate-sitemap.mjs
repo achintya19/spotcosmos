@@ -35,6 +35,7 @@ const HIGH_PRIORITY_ROUTES = new Set([
   '/iss-live/',
   '/moon-phase/',
   '/solar-system-3d/',
+  '/scale-of-space/',
   '/space-weather/',
   '/aurora-map/',
   '/space-quiz/',

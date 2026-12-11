@@ -13,6 +13,7 @@ import { CARTOON_PLANETS, COMIC_EPISODES } from '../src/data/kidsSpaceData';
 import { CONSTELLATIONS, NAMED_STARS } from '../src/data/starCatalog';
 import { SPACE_MYTHS } from '../src/data/spaceMythsData';
 import { QUIZ_CATEGORIES, SPACE_QUIZ_QUESTIONS } from '../src/data/spaceQuizData';
+import { SCALE_MILESTONES } from '../src/data/scaleOfSpaceData';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const SITE_ORIGIN = 'https://spotcosmos.com';
@@ -59,6 +60,7 @@ function wrapSemanticPage(opts: {
             <a href="/moon-phase/" class="py-1">Moon Phase</a>
             <a href="/space-weather/" class="py-1">Space Weather &amp; Aurora</a>
             <a href="/solar-system-3d/" class="py-1">3D Solar System</a>
+            <a href="/scale-of-space/" class="py-1">Scale of Space</a>
             <a href="/celestial-bodies/" class="py-1">Celestial Bodies</a>
             <a href="/space-myths/" class="py-1">Space Myth Buster</a>
             <a href="/space-quiz/" class="py-1">Space Quiz</a>
@@ -427,6 +429,39 @@ function buildPageSeoBody(routePath: string): {
             Drag to rotate the orbital camera, scroll or pinch to zoom from the scorching inner rocky worlds out to the icy outer giants, adjust simulation playback speed, and select any world inside this interactive 3D Solar System explorer to lock onto its orbit and compare atmospheric composition, radius, gravity, and temperature readouts.
           </p>
           <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">${planetsList}</ul>
+        </section>
+      `,
+    };
+  }
+
+  // 10b. Scale of Space
+  if (routePath === '/scale-of-space/') {
+    const milestoneItems = SCALE_MILESTONES.map(
+      (m) =>
+        `<li><strong>${esc(m.name)} (${esc(m.displayDiameter)} · ${esc(m.realmLabel)}):</strong> ${esc(m.shortDescription)} ${esc(m.comparisonFact)}</li>`
+    ).join('\n');
+
+    return {
+      schemaType: 'WebPage',
+      title: 'Scale of Space: Proton to Observable Universe — SpotCosmos',
+      lead:
+        'Explore the Scale of Space on SpotCosmos in a smooth, zero-overlap depth zoom from a subatomic Proton at 10⁻¹⁵ meters to the Observable Universe at 8.8 × 10²⁶ meters. Compare 50 procedurally illustrated real-life milestones—including animals like the Blue Whale and T-Rex, engineering landmarks like the Eiffel Tower, Burj Khalifa, and Golden Gate Bridge, plus planets, black holes, and galaxies—with live scientific meters and light travel time.',
+      bodyHtml: `
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Logarithmic Journey Across 42 Orders of Magnitude</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Our interactive depth-zoom cosmic scale explorer compares micro-scale biology, iconic animals, world-famous architectural landmarks, moons, planets, stars, supermassive black holes, nebulae, galaxies, superclusters, and the Cosmic Web without visual overlap. Click any centered object to open its detailed science card, browse all 50 real-life milestones by category, jump via the Logarithmic Ruler, or enable Auto-Pilot Play Journey mode.
+          </p>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">${SCALE_MILESTONES.length} Real-Life Milestones Inside Scale of Space</h2>
+          <ul class="list-disc pl-5 text-sm text-slate-300 space-y-1.5">${milestoneItems}</ul>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-white">Continue Exploring on SpotCosmos</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Pair this logarithmic size comparison with our interactive <a href="/solar-system-3d/">3D Solar System Explorer</a>, <a href="/celestial-bodies/">Celestial Bodies Field Guide</a>, <a href="/universe-origin/">Origin of the Universe Timeline</a>, and <a href="/star-map/">Real-Time Star Map</a>.
+          </p>
         </section>
       `,
     };
@@ -1151,6 +1186,23 @@ const STATIC_HEAD_SEO: Record<string, Omit<HeadSeoConfig, 'robots' | 'canonicalP
       'Interactive 3D WebGL orbital mechanics simulation',
       'Click-to-focus camera fly-tos for Sun, planets, and belts',
       'Orbital speed controls, ring shadows, and planetary metrics',
+    ],
+  },
+  '/scale-of-space/': {
+    metaTitle: 'Scale of Space: Proton to Universe — SpotCosmos',
+    metaDescription:
+      'Compare 50 real-life scales from a Proton, Blue Whale, and Eiffel Tower to planets, black holes, and the Observable Universe across 42 orders of magnitude.',
+    ogType: 'website',
+    ogImageAlt: 'Interactive Scale of Space canvas comparing real-life animals, world landmarks, planets, black holes, and galaxies',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Scale of Space', path: '/scale-of-space/' },
+    ],
+    schemaKind: 'WebApplication',
+    appFeatures: [
+      'Zero-overlap depth zoom into and from the screen spanning 10⁻¹⁵ m (Proton) to 10²⁷ m (Observable Universe)',
+      '50 procedurally illustrated real-life milestones across nature, landmarks, planets, stars, black holes, and galaxies',
+      'Live scientific scale HUD, light travel time readout, searchable object directory, and Auto-Pilot cruise',
     ],
   },
   '/space-club/': {

@@ -4,13 +4,12 @@ import { resolveCurrentRoute, type ResolvedRoute } from './lib/routes';
 import { trackEvent, trackPageView } from './lib/analytics';
 import type { AnimationSpeedMode } from './components/SpaceCanvas';
 import { Header, type ActivePage } from './components/Header';
-import { ScrollProgressBar } from './components/MotionPrimitives';
-import type {
-  InteractiveLabTab,
-  ObservatoryRouteKind,
+import {
+  ObservatoryQuickRail,
+  type InteractiveLabTab,
+  type ObservatoryRouteKind,
 } from './components/ObservatoryQuickRail';
 
-// Route-level & feature-level code splitting so each page downloads only what it needs
 const SpaceCanvas = lazy(() =>
   import('./components/SpaceCanvas').then((m) => ({ default: m.SpaceCanvas }))
 );
@@ -68,6 +67,11 @@ const SpaceMythsPage = lazy(() =>
 const SpaceQuizPage = lazy(() =>
   import('./components/SpaceQuizPage').then((m) => ({ default: m.SpaceQuizPage }))
 );
+const ScaleOfSpacePage = lazy(() =>
+  import('./components/scale-of-space/ScaleOfSpacePage').then((m) => ({
+    default: m.ScaleOfSpacePage,
+  }))
+);
 const MissionsCatalog = lazy(() =>
   import('./components/MissionsCatalog').then((m) => ({ default: m.MissionsCatalog }))
 );
@@ -85,21 +89,6 @@ const PrivacyPolicyPage = lazy(() =>
 const TermsPage = lazy(() =>
   import('./components/legal/TermsPage').then((m) => ({ default: m.TermsPage }))
 );
-const ObservatoryQuickRail = lazy(() =>
-  import('./components/ObservatoryQuickRail').then((m) => ({
-    default: m.ObservatoryQuickRail,
-  }))
-);
-const CelestialWeightMeter = lazy(() =>
-  import('./components/CelestialWeightMeter').then((m) => ({
-    default: m.CelestialWeightMeter,
-  }))
-);
-const SpaceQuizFloatingButton = lazy(() =>
-  import('./components/SpaceQuizFloatingButton').then((m) => ({
-    default: m.SpaceQuizFloatingButton,
-  }))
-);
 const LaunchScheduleModal = lazy(() =>
   import('./components/LaunchScheduleModal').then((m) => ({ default: m.LaunchScheduleModal }))
 );
@@ -108,6 +97,17 @@ const SpaceFactModal = lazy(() =>
 );
 const GalleryLightboxModal = lazy(() =>
   import('./components/GalleryLightboxModal').then((m) => ({ default: m.GalleryLightboxModal }))
+);
+const SpaceQuizFloatingButton = lazy(() =>
+  import('./components/SpaceQuizFloatingButton').then((m) => ({
+    default: m.SpaceQuizFloatingButton,
+  }))
+);
+const CelestialWeightMeter = lazy(() =>
+  import('./components/CelestialWeightMeter').then((m) => ({ default: m.CelestialWeightMeter }))
+);
+const SpaceVideoTheater = lazy(() =>
+  import('./components/SpaceVideoTheater').then((m) => ({ default: m.SpaceVideoTheater }))
 );
 
 const SPEED_STORAGE_KEY = 'meridian-galaxy-speed';
@@ -130,6 +130,7 @@ const STATIC_ROUTE_TITLES: Partial<Record<ResolvedRoute['kind'], string>> = {
   'celestial-bodies': 'Types of Celestial Bodies in Space — SpotCosmos',
   'space-myths': 'Space Myth Buster — Quick Astronomy Fact Checks',
   'space-quiz': 'Space Knowledge Quiz — 10-Star Test — SpotCosmos',
+  'scale-of-space': 'Scale of Space: Proton to Universe — SpotCosmos',
   explore: 'Explore SpotCosmos — Space Atlas & Live Tools',
   home: 'SpotCosmos — Exploration, Astronomy & Deep Universe',
   about: 'About SpotCosmos — Space & Astronomy Mission Guide',
@@ -146,18 +147,6 @@ const CATEGORY_TITLES: Record<CategoryId, string> = {
   'human-spaceflight': 'Human Spaceflight, ISS & Lunar Bases — SpotCosmos',
 };
 
-const FLOATING_LEFT_RAIL_ROUTES = new Set<ObservatoryRouteKind>([
-  'explore',
-  'sky-tonight',
-  'star-map',
-  'iss-live',
-  'moon-phase',
-]);
-
-function isObservatoryRouteKind(kind: ResolvedRoute['kind']): kind is ObservatoryRouteKind {
-  return FLOATING_LEFT_RAIL_ROUTES.has(kind as ObservatoryRouteKind);
-}
-
 function getTodayDateKey(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -173,7 +162,7 @@ function readStoredSpeedMode(): AnimationSpeedMode {
       return val;
     }
   } catch {
-    // Ignore storage errors in sandboxed contexts
+    // Ignore storage errors
   }
   return 'nebula';
 }
@@ -196,13 +185,23 @@ function resolveActivePage(route: ResolvedRoute): ActivePage {
   return route.kind;
 }
 
+function isObservatoryRoute(kind: ResolvedRoute['kind']): kind is ObservatoryRouteKind {
+  return (
+    kind === 'explore' ||
+    kind === 'sky-tonight' ||
+    kind === 'star-map' ||
+    kind === 'iss-live' ||
+    kind === 'moon-phase'
+  );
+}
+
 function PageFallback() {
   return (
     <div
       aria-busy="true"
       className="min-h-[60vh] w-full flex items-center justify-center px-6 py-20"
     >
-      <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-[#7AA2E3] animate-spin" />
+      <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-sky-400 animate-spin" />
     </div>
   );
 }
@@ -219,50 +218,15 @@ export default function App() {
     () => !hasViewedFactToday(todayDateKey)
   );
   const [activePlate, setActivePlate] = useState<GalleryPlate | null>(null);
-  const [mountAmbientCanvas, setMountAmbientCanvas] = useState<boolean>(false);
 
-  const isStandaloneViewport = route.kind === 'home' || route.kind === 'solar-system-3d';
-  const isDedicatedDashboard =
-    route.kind === 'space-weather' ||
-    route.kind === 'solar-flares' ||
-    route.kind === 'geomagnetic-storms' ||
-    route.kind === 'aurora-map' ||
-    route.kind === 'space-myths' ||
-    route.kind === 'space-quiz';
-  const showFloatingLeftRail = isObservatoryRouteKind(route.kind);
-  const showFloatingRightDock = !isStandaloneViewport && !isDedicatedDashboard;
-  const showFloatingQuizIcon =
-    route.kind !== 'home' && route.kind !== 'space-quiz' && route.kind !== 'solar-system-3d';
-  const hasDesktopRightRail = showFloatingRightDock || showFloatingQuizIcon;
-  const desktopGutterClass = showFloatingLeftRail
-    ? 'md:pl-[96px] md:pr-[96px] 2xl:px-0'
-    : hasDesktopRightRail
-      ? 'md:pr-[96px] 2xl:pr-0'
-      : '';
-  const mainSurfaceClass =
-    route.kind === 'iss-live' || route.kind === 'moon-phase' ? 'bg-[#141347]' : '';
-
-  // Defer ambient 3D WebGL galaxy backdrop on desktop non-standalone pages until after first paint
-  // (skipped on homepage which has its own lightweight 2D orbital horizon, and on mobile/reduced-motion)
-  useEffect(() => {
-    if (isStandaloneViewport || isDedicatedDashboard) return;
-    if (typeof window === 'undefined') return;
-    const isDesktop = window.innerWidth >= 768;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isDesktop || reducedMotion) return;
-
-    const enable = () => setMountAmbientCanvas(true);
-    const win = window as Window & {
-      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(enable, { timeout: 600 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const timer = globalThis.setTimeout(enable, 250);
-    return () => globalThis.clearTimeout(timer);
-  }, [isStandaloneViewport, isDedicatedDashboard]);
+  const isStandaloneViewport =
+    route.kind === 'home' ||
+    route.kind === 'solar-system-3d' ||
+    route.kind === 'scale-of-space';
+  const showGalaxyCanvas =
+    route.kind !== 'solar-system-3d' && route.kind !== 'scale-of-space';
+  const showObservatoryRail = isObservatoryRoute(route.kind);
+  const showRightWidgets = route.kind === 'explore';
 
   const handleSpeedModeChange = (mode: AnimationSpeedMode) => {
     setSpeedMode(mode);
@@ -288,7 +252,7 @@ export default function App() {
     try {
       window.localStorage.setItem(FACT_VIEWED_DATE_STORAGE_KEY, todayDateKey);
     } catch {
-      // Ignore storage errors in sandboxed contexts
+      // Ignore storage errors
     }
     trackEvent('open_fact_of_the_day', {
       date_key: todayDateKey,
@@ -326,7 +290,7 @@ export default function App() {
         window.sessionStorage.removeItem(EXPLORE_FACT_TRIGGER_KEY);
       }
     } catch {
-      // Ignore storage errors in sandboxed contexts
+      // Ignore storage errors
     }
 
     if (!hasQueryTrigger && !hasSessionTrigger) return;
@@ -347,7 +311,7 @@ export default function App() {
     try {
       window.localStorage.setItem(FACT_VIEWED_DATE_STORAGE_KEY, todayDateKey);
     } catch {
-      // Ignore storage errors in sandboxed contexts
+      // Ignore storage errors
     }
     trackEvent('open_fact_of_the_day', {
       date_key: todayDateKey,
@@ -395,6 +359,8 @@ export default function App() {
         return <SpaceMythsPage />;
       case 'space-quiz':
         return <SpaceQuizPage />;
+      case 'scale-of-space':
+        return <ScaleOfSpacePage />;
       case 'about':
         return <AboutPage />;
       case 'contact':
@@ -425,28 +391,27 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-[100dvh] text-slate-100 bg-[#05070D] overflow-x-clip">
+    <div className="relative min-h-[100dvh] overflow-x-clip bg-[#06080F] text-slate-100">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-[#324D7C] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#7AA2E3]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-sky-400 focus:text-slate-950 focus:text-xs focus:font-semibold focus:shadow-lg focus:outline-none"
       >
         Skip to main content
       </a>
 
-      {/* Subtle Top Reading Progress Bar */}
-      {!isStandaloneViewport && <ScrollProgressBar />}
-
-      {/* Lightweight CSS Deep-Space Backdrop (instant 0ms paint) + Lazy Desktop WebGL Galaxies */}
-      {!isStandaloneViewport && (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_15%,rgba(30,58,138,0.22),transparent_55%),radial-gradient(ellipse_at_80%_75%,rgba(126,34,206,0.14),transparent_55%),#04060D]"
-        />
-      )}
-      {mountAmbientCanvas && (
+      {/* Interactive 3D Colliding Galaxies Deep-Space Canvas */}
+      {showGalaxyCanvas && (
         <Suspense fallback={null}>
           <SpaceCanvas activeCategory={activeCategory} speedMode={speedMode} />
         </Suspense>
+      )}
+
+      {/* Subtle Dark Atmospheric Vignette */}
+      {showGalaxyCanvas && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_50%_45%,rgba(3,6,14,0.12),rgba(2,4,10,0.52)_78%)]"
+        />
       )}
 
       {/* Main Page Layer */}
@@ -459,59 +424,39 @@ export default function App() {
           hasUnseenFact={hasUnseenFact}
         />
 
-        {/* Observatory Navigation: In-flow sub-bar on mobile (<md) so it never overlaps text; fixed left rail inside reserved gutter on desktop (md+) */}
-        {showFloatingLeftRail && (
-          <Suspense fallback={null}>
-            <ObservatoryQuickRail
-              currentRouteKind={route.kind as ObservatoryRouteKind}
-              activeLabTab={activeLabTab}
-              onSelectLabTab={setActiveLabTab}
-            />
-          </Suspense>
+        {isObservatoryRoute(route.kind) && (
+          <ObservatoryQuickRail
+            currentRouteKind={route.kind}
+            activeLabTab={activeLabTab}
+            onSelectLabTab={setActiveLabTab}
+          />
         )}
 
-        <main id="main-content" className={`flex-1 min-w-0 ${mainSurfaceClass} ${desktopGutterClass}`}>
-          <Suspense fallback={<PageFallback />}>{renderPageContent()}</Suspense>
-
-          {/* Mobile (<md) Non-Overlapping In-Flow Interactive Tools (Weight Meter & Space Quiz) */}
-          {(showFloatingRightDock || (showFloatingQuizIcon && !isStandaloneViewport)) && (
+        {showRightWidgets && (
+          <div className="pointer-events-none hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5">
             <Suspense fallback={null}>
-              <section
-                aria-label="Interactive space utilities"
-                className="md:hidden border-t border-white/10 bg-[#070B16]/90 px-4 py-6"
-              >
-                <div className="max-w-xl mx-auto space-y-3">
-                  <p className="text-[11px] font-display font-medium uppercase tracking-[0.16em] text-slate-400">
-                    Quick Interactive Tools
-                  </p>
-                  <div className="flex flex-col gap-3">
-                    {showFloatingRightDock && <CelestialWeightMeter variant="inline" />}
-                    {showFloatingQuizIcon && <SpaceQuizFloatingButton variant="inline" />}
-                  </div>
-                </div>
-              </section>
+              <SpaceQuizFloatingButton />
+              <CelestialWeightMeter />
+              <SpaceVideoTheater />
             </Suspense>
-          )}
+          </div>
+        )}
+
+        <main
+          id="main-content"
+          className={`flex-1 min-w-0 ${showObservatoryRail ? 'md:pl-[88px] pb-20 md:pb-0' : ''} ${
+            showRightWidgets ? 'xl:pr-[88px]' : ''
+          }`}
+        >
+          <Suspense fallback={<PageFallback />}>{renderPageContent()}</Suspense>
         </main>
 
         {!isStandaloneViewport && (
           <Suspense fallback={null}>
-            <div className={desktopGutterClass}>
-              <Footer />
-            </div>
+            <Footer />
           </Suspense>
         )}
       </div>
-
-      {/* Desktop (md+) Right-Side Floating Dock: sits strictly inside reserved 96px right gutter */}
-      {(showFloatingRightDock || showFloatingQuizIcon) && (
-        <Suspense fallback={null}>
-          <div className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5 pointer-events-none">
-            {showFloatingRightDock && <CelestialWeightMeter variant="floating" />}
-            {showFloatingQuizIcon && <SpaceQuizFloatingButton variant="floating" />}
-          </div>
-        </Suspense>
-      )}
 
       {/* Interactive Utility Modals (only loaded on demand when opened) */}
       {scheduleOpen && (

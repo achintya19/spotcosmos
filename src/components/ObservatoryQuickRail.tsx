@@ -66,9 +66,8 @@ interface ObservatoryQuickRailProps {
 }
 
 /**
- * Responsive floating observatory navigation:
- * - Desktop (md+): Slim fixed vertical column floating along the left viewport edge.
- * - Mobile (<md): Thumb-friendly fixed bottom dock so page content retains 100% width.
+ * Responsive observatory navigation styled after Image 2:
+ * Matte charcoal vertical rail with crisp hairline dividers and electric volt-lime (#CCFF00) active indicator.
  */
 export function ObservatoryQuickRail({
   currentRouteKind,
@@ -87,14 +86,14 @@ export function ObservatoryQuickRail({
 
   return (
     <>
-      {/* Desktop: Slim Floating Vertical Left Rail inside reserved 96px left gutter */}
+      {/* Desktop: Slim Matte Charcoal Vertical Left Rail with Volt-Lime Active Bar */}
       <aside
         aria-label="Live Sky & Interactive Space Lab quick rail"
         className="hidden md:block fixed left-2.5 lg:left-3 top-1/2 -translate-y-1/2 z-30 w-[68px] lg:w-[72px] max-h-[calc(100vh-5.5rem)]"
       >
         <nav
           aria-label="Live observatory pages and space tools"
-          className="flex flex-col gap-1.5 p-1.5 rounded-2xl border border-white/15 bg-[#080C17]/95 backdrop-blur-md shadow-2xl"
+          className="flex flex-col divide-y divide-white/10 border border-white/15 bg-[#141414]/96 backdrop-blur-md shadow-2xl"
         >
           {OBSERVATORY_PAGE_LINKS.map((item) => {
             const Icon = item.icon;
@@ -106,23 +105,29 @@ export function ObservatoryQuickRail({
                 aria-current={active ? 'page' : undefined}
                 aria-label={item.fullLabel}
                 title={item.fullLabel}
-                className={`group relative w-full py-2.5 px-1 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                className={`group relative w-full py-2.5 px-1 transition-colors duration-150 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00] ${
                   active
-                    ? 'bg-white text-slate-950 border-white shadow-sm'
-                    : 'border-transparent text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-white/15 hover:-translate-y-0.5'
+                    ? 'text-white bg-white/[0.06]'
+                    : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[#CCFF00]"
+                  />
+                )}
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#CCFF00]' : ''}`} />
                 <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
                   {item.shortLabel}
                 </span>
 
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+                  className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 border border-white/20 bg-[#141414]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
                 >
                   <span className="block text-xs font-semibold text-white">{item.fullLabel}</span>
-                  <span className="block text-[10px] text-slate-400">{item.hint}</span>
+                  <span className="block text-[10px] text-neutral-400">{item.hint}</span>
                 </span>
               </a>
             );
@@ -132,7 +137,7 @@ export function ObservatoryQuickRail({
             href={ROUTES.spaceWeather}
             aria-label="Space Weather & Aurora Tracker"
             title="Space Weather & Aurora Tracker"
-            className="group relative w-full py-2.5 px-1 rounded-xl border border-transparent text-emerald-300 hover:text-white hover:bg-emerald-500/15 hover:border-emerald-400/35 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="group relative w-full py-2.5 px-1 text-neutral-300 hover:text-[#CCFF00] hover:bg-white/[0.04] transition-colors duration-150 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00]"
           >
             <Activity className="w-4 h-4 shrink-0" />
             <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
@@ -140,14 +145,12 @@ export function ObservatoryQuickRail({
             </span>
             <span
               role="tooltip"
-              className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+              className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 border border-white/20 bg-[#141414]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
             >
               <span className="block text-xs font-semibold text-white">Space Weather &amp; Aurora</span>
-              <span className="block text-[10px] text-slate-400">Live flares, Kp storms &amp; oval</span>
+              <span className="block text-[10px] text-neutral-400">Live flares, Kp storms &amp; oval</span>
             </span>
           </a>
-
-          <div className="my-0.5 border-t border-white/10" aria-hidden="true" />
 
           {isExplore ? (
             <button
@@ -156,22 +159,30 @@ export function ObservatoryQuickRail({
               aria-label="Planet Guide"
               title="Planet Guide"
               onClick={() => scrollToLab('planets')}
-              className={`group relative w-full py-2.5 px-1 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+              className={`group relative w-full py-2.5 px-1 transition-colors duration-150 flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00] ${
                 activeLabTab === 'planets'
-                  ? 'bg-white text-slate-950 border-white shadow-sm'
-                  : 'border-transparent text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-white/15 hover:-translate-y-0.5'
+                  ? 'text-white bg-white/[0.06]'
+                  : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
-              <Orbit className="w-4 h-4 shrink-0" />
+              {activeLabTab === 'planets' && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[#CCFF00]"
+                />
+              )}
+              <Orbit
+                className={`w-4 h-4 shrink-0 ${activeLabTab === 'planets' ? 'text-[#CCFF00]' : ''}`}
+              />
               <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
                 Planets
               </span>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 border border-white/20 bg-[#141414]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
               >
                 <span className="block text-xs font-semibold text-white">Planet Guide</span>
-                <span className="block text-[10px] text-slate-400">Compare all 8 planets</span>
+                <span className="block text-[10px] text-neutral-400">Compare all 8 planets</span>
               </span>
             </button>
           ) : (
@@ -179,7 +190,7 @@ export function ObservatoryQuickRail({
               href={`${ROUTES.explore}#interactive-lab`}
               aria-label="Planet Guide"
               title="Planet Guide"
-              className="group relative w-full py-2.5 px-1 rounded-xl border border-transparent text-slate-300 hover:text-white hover:bg-white/[0.08] hover:border-white/15 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="group relative w-full py-2.5 px-1 text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-colors duration-150 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00]"
             >
               <Orbit className="w-4 h-4 shrink-0" />
               <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
@@ -187,10 +198,10 @@ export function ObservatoryQuickRail({
               </span>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 border border-white/20 bg-[#141414]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
               >
                 <span className="block text-xs font-semibold text-white">Planet Guide</span>
-                <span className="block text-[10px] text-slate-400">Compare all 8 planets</span>
+                <span className="block text-[10px] text-neutral-400">Compare all 8 planets</span>
               </span>
             </a>
           )}
@@ -202,22 +213,30 @@ export function ObservatoryQuickRail({
               aria-label="Kids Space Club"
               title="Kids Space Club"
               onClick={() => scrollToLab('kids')}
-              className={`group relative w-full py-2.5 px-1 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+              className={`group relative w-full py-2.5 px-1 transition-colors duration-150 flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00] ${
                 activeLabTab === 'kids'
-                  ? 'bg-amber-300 text-slate-950 border-amber-300 shadow-sm'
-                  : 'border-transparent text-amber-200 hover:bg-amber-400/15 hover:border-amber-300/35 hover:-translate-y-0.5'
+                  ? 'text-white bg-white/[0.06]'
+                  : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
               }`}
             >
-              <Sparkles className="w-4 h-4 shrink-0" />
+              {activeLabTab === 'kids' && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[#CCFF00]"
+                />
+              )}
+              <Sparkles
+                className={`w-4 h-4 shrink-0 ${activeLabTab === 'kids' ? 'text-[#CCFF00]' : ''}`}
+              />
               <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
                 Space Club
               </span>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 border border-white/20 bg-[#141414]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
               >
                 <span className="block text-xs font-semibold text-white">Kids Space Club</span>
-                <span className="block text-[10px] text-slate-400">Cartoon comics &amp; quiz</span>
+                <span className="block text-[10px] text-neutral-400">Cartoon comics &amp; quiz</span>
               </span>
             </button>
           ) : (
@@ -225,7 +244,7 @@ export function ObservatoryQuickRail({
               href={ROUTES.spaceClub}
               aria-label="Kids Space Club"
               title="Kids Space Club"
-              className="group relative w-full py-2.5 px-1 rounded-xl border border-transparent text-amber-200 hover:bg-amber-400/15 hover:border-amber-300/35 hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="group relative w-full py-2.5 px-1 text-neutral-400 hover:text-white hover:bg-white/[0.04] transition-colors duration-150 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00]"
             >
               <Sparkles className="w-4 h-4 shrink-0" />
               <span className="text-[9.5px] font-semibold leading-tight text-center tracking-tight">
@@ -233,22 +252,22 @@ export function ObservatoryQuickRail({
               </span>
               <span
                 role="tooltip"
-                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg border border-white/15 bg-[#080C17]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
+                className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 px-3 py-1.5 border border-white/20 bg-[#141414]/98 text-left whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200 shadow-xl"
               >
                 <span className="block text-xs font-semibold text-white">Kids Space Club</span>
-                <span className="block text-[10px] text-slate-400">Cartoon comics &amp; quiz</span>
+                <span className="block text-[10px] text-neutral-400">Cartoon comics &amp; quiz</span>
               </span>
             </a>
           )}
         </nav>
       </aside>
 
-      {/* Mobile (< md): Clean In-Flow Observatory Sub-Bar below header (Zero Overlap) */}
+      {/* Mobile (< md): Clean Matte Charcoal Tab Bar with Electric Volt-Lime Active Underline */}
       <nav
         aria-label="Mobile live observatory quick bar"
-        className="md:hidden border-b border-white/10 bg-[#080C17]/95 px-2.5 py-2"
+        className="md:hidden border-b border-white/12 bg-[#141414]/96 px-2"
       >
-        <div className="grid grid-cols-5 gap-1">
+        <div className="grid grid-cols-5">
           {OBSERVATORY_PAGE_LINKS.map((item) => {
             const Icon = item.icon;
             const active = currentRouteKind === item.id;
@@ -257,16 +276,20 @@ export function ObservatoryQuickRail({
                 key={item.id}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
-                  active
-                    ? 'bg-white text-slate-950 font-semibold'
-                    : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                className={`relative min-h-[46px] py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 transition-colors ${
+                  active ? 'text-white font-semibold' : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#CCFF00]' : ''}`} />
                 <span className="text-[10.5px] font-medium leading-tight tracking-tight truncate">
                   {item.mobileLabel}
                 </span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-2 bottom-0 h-[2.5px] bg-[#CCFF00]"
+                  />
+                )}
               </a>
             );
           })}
@@ -275,7 +298,7 @@ export function ObservatoryQuickRail({
             <button
               type="button"
               onClick={() => scrollToLab('planets')}
-              className="min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors active:scale-95 cursor-pointer"
+              className="relative min-h-[46px] py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-white transition-colors cursor-pointer"
             >
               <Orbit className="w-4 h-4 shrink-0" />
               <span className="text-[10.5px] font-medium leading-tight tracking-tight truncate">
@@ -285,7 +308,7 @@ export function ObservatoryQuickRail({
           ) : (
             <a
               href={`${ROUTES.explore}#interactive-lab`}
-              className="min-h-[44px] py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors active:scale-95"
+              className="relative min-h-[46px] py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-neutral-400 hover:text-white transition-colors"
             >
               <Orbit className="w-4 h-4 shrink-0" />
               <span className="text-[10.5px] font-medium leading-tight tracking-tight truncate">

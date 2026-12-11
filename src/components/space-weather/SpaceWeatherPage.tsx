@@ -6,8 +6,6 @@ import {
   LayoutGrid,
   RefreshCw,
   Sparkles,
-  Wifi,
-  WifiOff,
 } from 'lucide-react';
 import { ROUTES } from '../../lib/routes';
 import {
@@ -15,6 +13,7 @@ import {
   fetchSpaceWeatherData,
   type SpaceWeatherPayload,
 } from '../../services/spaceWeatherService';
+import { OuterSpacePageBanner } from '../OuterSpacePageBanner';
 import { SolarFlarePanel } from './SolarFlarePanel';
 import { GeomagneticPanel } from './GeomagneticPanel';
 import { AuroraMapPanel } from './AuroraMapPanel';
@@ -29,43 +28,13 @@ interface SpaceWeatherPageProps {
 const PAGE_LINKS: {
   id: SpaceWeatherViewMode;
   href: string;
-  label: string;
   shortLabel: string;
-  description: string;
   icon: typeof Activity;
 }[] = [
-  {
-    id: 'all',
-    href: ROUTES.spaceWeather,
-    label: 'All-in-One Space Weather Hub',
-    shortLabel: 'Overview',
-    description: 'Unified command center combining live flares, Kp storms, and the aurora map.',
-    icon: LayoutGrid,
-  },
-  {
-    id: 'flares',
-    href: ROUTES.solarFlares,
-    label: 'Solar Flare Alerts & X-Ray Monitor',
-    shortLabel: 'Solar Flares',
-    description: 'Live NOAA R-scale alerts, 24H/3D/7D GOES X-ray flux, and sunspot regions.',
-    icon: Flame,
-  },
-  {
-    id: 'geomagnetic',
-    href: ROUTES.geomagneticStorms,
-    label: 'Geomagnetic Storm Forecast',
-    shortLabel: 'Kp Storms',
-    description: 'Planetary Kp-index radial gauge, DSCOVR solar wind, and 3-day storm bars.',
-    icon: Gauge,
-  },
-  {
-    id: 'aurora',
-    href: ROUTES.auroraMap,
-    label: 'Aurora Visibility Map',
-    shortLabel: 'Aurora Map',
-    description: 'Live NOAA OVATION oval, solar terminator, 90-min forecast, and city checker.',
-    icon: Sparkles,
-  },
+  { id: 'all', href: ROUTES.spaceWeather, shortLabel: 'Overview', icon: LayoutGrid },
+  { id: 'flares', href: ROUTES.solarFlares, shortLabel: 'Solar Flares', icon: Flame },
+  { id: 'geomagnetic', href: ROUTES.geomagneticStorms, shortLabel: 'Kp Storms', icon: Gauge },
+  { id: 'aurora', href: ROUTES.auroraMap, shortLabel: 'Aurora Map', icon: Sparkles },
 ];
 
 const MOBILE_ALL_TABS: {
@@ -78,25 +47,22 @@ const MOBILE_ALL_TABS: {
   { id: 'aurora', shortLabel: 'Aurora Map', icon: Sparkles },
 ];
 
-const PAGE_META: Record<
-  SpaceWeatherViewMode,
-  { heading: string; icon: typeof Activity }
-> = {
+const PAGE_META: Record<SpaceWeatherViewMode, { title: string; subtitle: string }> = {
   all: {
-    heading: 'Space Weather & Aurora Tracker',
-    icon: Activity,
+    title: 'Space Weather',
+    subtitle: 'Live NOAA solar flare flux, planetary Kp geomagnetic activity, and global aurora visibility.',
   },
   flares: {
-    heading: 'Solar Flare Alerts & X-Ray Monitor',
-    icon: Flame,
+    title: 'Solar Flares',
+    subtitle: 'Real-time GOES X-ray flux and NOAA R-scale solar flare classifications.',
   },
   geomagnetic: {
-    heading: 'Geomagnetic Storm Forecast (Kp-Index)',
-    icon: Gauge,
+    title: 'Geomagnetic Storms',
+    subtitle: 'Planetary Kp-index gauge, DSCOVR solar wind readings, and 3-day storm forecast.',
   },
   aurora: {
-    heading: 'Northern & Southern Lights Aurora Map',
-    icon: Sparkles,
+    title: 'Aurora Map',
+    subtitle: 'NOAA OVATION auroral oval and hemispheric visibility forecast.',
   },
 };
 
@@ -105,7 +71,6 @@ export function SpaceWeatherPage({ mode = 'all' }: SpaceWeatherPageProps) {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<MobileTabId>('flares');
-  const [utcNow, setUtcNow] = useState(() => new Date().toISOString().slice(11, 19));
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -128,13 +93,6 @@ export function SpaceWeatherPage({ mode = 'all' }: SpaceWeatherPageProps) {
     }, 3 * 60 * 1000);
     return () => window.clearInterval(poll);
   }, [loadData]);
-
-  useEffect(() => {
-    const tick = window.setInterval(() => {
-      setUtcNow(new Date().toISOString().slice(11, 19));
-    }, 1000);
-    return () => window.clearInterval(tick);
-  }, []);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (mode !== 'all' || window.innerWidth >= 768) return;
@@ -172,179 +130,120 @@ export function SpaceWeatherPage({ mode = 'all' }: SpaceWeatherPageProps) {
 
   const kpMeta = data ? classifyKpScale(data.currentKp) : null;
   const meta = PAGE_META[mode];
-  const HeaderIcon = meta.icon;
 
   return (
     <div
-      className="relative min-h-screen bg-[#141347] text-slate-100 pb-24 md:pb-14 overflow-x-clip"
+      className="min-h-screen bg-[#070B16]/90 text-white pb-20 overflow-x-clip"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Luminous Cyan & Magenta Deep-Indigo Ambient Backdrop (matching reference image) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      <OuterSpacePageBanner
+        title={meta.title}
+        subtitle={meta.subtitle}
+        headingId="space-weather-heading"
       >
-        <div className="absolute -top-24 left-1/4 w-[40rem] h-[22rem] rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="absolute top-1/3 right-0 w-[32rem] h-[26rem] rounded-full bg-[#D91A8C]/18 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-[28rem] h-[20rem] rounded-full bg-indigo-500/15 blur-3xl" />
-      </div>
-
-      {/* Sticky Command-Center Sub-Navigation Bar */}
-      <div className="sticky top-14 sm:top-16 z-30 border-b border-white/15 bg-[#100F3B]/94 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white flex items-center justify-center shrink-0 shadow-sm">
-              <HeaderIcon className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-[#C8ECFF] tracking-tight truncate">
-                {meta.heading}
-              </h1>
-              <div className="flex items-center gap-2 text-[11px] font-mono text-indigo-200/80">
-                <span className="inline-flex items-center gap-1.5">
-                  {data?.dataSource === 'fallback' ? (
-                    <WifiOff className="w-3 h-3 text-amber-300" />
-                  ) : (
-                    <Wifi className="w-3 h-3 text-cyan-300" />
-                  )}
-                  <span>
-                    {data?.dataSource === 'live'
-                      ? 'NOAA SWPC Live'
-                      : data?.dataSource === 'partial'
-                        ? 'NOAA SWPC Partial Live'
-                        : 'NOAA Model Fallback'}
-                  </span>
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums text-white">{utcNow} UTC</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Desktop Dedicated Page Switcher + Live Scales + Magenta Refresh Pill */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {data && kpMeta && (
-              <div className="hidden xl:flex items-center gap-1.5 font-mono text-xs">
-                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 font-semibold">
-                  R{data.scales.rScale}
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-200 font-semibold">
-                  S{data.scales.sScale}
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-[#D91A8C]/25 border border-[#D91A8C]/50 text-pink-200 font-semibold">
-                  {kpMeta.gCode} · Kp {data.currentKp.toFixed(1)}
-                </span>
-              </div>
-            )}
-
-            <nav
-              aria-label="Space weather pages"
-              className="hidden md:flex items-center gap-1 rounded-full bg-white/10 border border-white/15 p-1 text-xs"
-            >
-              {PAGE_LINKS.map((link) => {
-                const active = mode === link.id;
-                return (
-                  <a
-                    key={link.id}
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`px-3 py-1.5 rounded-full transition-colors whitespace-nowrap ${
-                      active
-                        ? 'bg-[#D91A8C] text-white font-semibold shadow-sm'
-                        : 'text-indigo-100 hover:text-white hover:bg-white/10'
-                    }`}
-                  >
-                    {link.shortLabel}
-                  </a>
-                );
-              })}
-            </nav>
-
-            <button
-              type="button"
-              onClick={() => loadData(true)}
-              disabled={refreshing}
-              aria-label="Refresh NOAA space weather telemetry"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:px-3.5 rounded-full bg-[#D91A8C] hover:bg-[#BE1479] text-xs font-semibold text-white transition-colors shrink-0 cursor-pointer disabled:opacity-60 shadow-sm"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">{refreshing ? 'Syncing…' : 'Refresh'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Top Switcher */}
-        <div className="md:hidden border-t border-white/10 px-3 py-2">
-          {mode === 'all' ? (
-            <div className="grid grid-cols-3 gap-1.5">
-              {MOBILE_ALL_TABS.map((tab) => {
-                const Icon = tab.icon;
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    aria-pressed={active}
-                    className={`min-h-[44px] px-2 py-1.5 rounded-full border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#D91A8C] border-[#D91A8C] text-white shadow-sm'
-                        : 'bg-white/10 border-white/15 text-indigo-100'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{tab.shortLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {PAGE_LINKS.map((link) => {
-                const Icon = link.icon;
-                const active = mode === link.id;
-                return (
-                  <a
-                    key={link.id}
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
-                      active
-                        ? 'bg-[#D91A8C] border-[#D91A8C] text-white shadow-sm'
-                        : 'bg-white/10 border-white/15 text-indigo-100'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span>{link.shortLabel}</span>
-                  </a>
-                );
-              })}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {data && kpMeta && (
+            <div className="font-mono text-xs text-[#38BDF8]">
+              R{data.scales.rScale} · S{data.scales.sScale} · {kpMeta.gCode} (Kp{' '}
+              {data.currentKp.toFixed(1)})
             </div>
           )}
+          <button
+            type="button"
+            onClick={() => loadData(true)}
+            disabled={refreshing}
+            aria-label="Refresh NOAA space weather data"
+            className="cosmic-cta-magenta cursor-pointer disabled:opacity-60"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            <span>{refreshing ? 'Syncing…' : 'Refresh'}</span>
+          </button>
         </div>
-      </div>
+      </OuterSpacePageBanner>
 
-      {/* Main Responsive Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 space-y-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+        {/* Clean Mode Switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav
+            aria-label="Space weather pages"
+            className="hidden md:inline-flex nav-tab-bar w-full"
+          >
+            {PAGE_LINKS.map((link) => {
+              const active = mode === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className="nav-tab-item"
+                >
+                  {link.shortLabel}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="md:hidden w-full">
+            {mode === 'all' ? (
+              <div
+                role="tablist"
+                aria-label="Space weather panels"
+                className="nav-tab-bar w-full justify-between overflow-x-auto no-scrollbar"
+              >
+                {MOBILE_ALL_TABS.map((tab) => {
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      onClick={() => setActiveTab(tab.id)}
+                      aria-selected={active}
+                      className="nav-tab-item"
+                    >
+                      {tab.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="nav-tab-bar w-full overflow-x-auto no-scrollbar">
+                {PAGE_LINKS.map((link) => {
+                  const active = mode === link.id;
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.href}
+                      aria-current={active ? 'page' : undefined}
+                      className="nav-tab-item"
+                    >
+                      {link.shortLabel}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
         {loading && !data ? (
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             {[0, 1].map((i) => (
               <div
                 key={i}
-                className={`rounded-[4px] bg-white/95 border border-cyan-300/60 p-6 animate-pulse space-y-4 ${
+                className={`cosmic-card p-6 animate-pulse space-y-4 ${
                   mode !== 'all' ? 'xl:col-span-2 h-80' : 'h-72'
                 }`}
               >
-                <div className="h-5 w-48 rounded bg-slate-200" />
-                <div className="h-36 w-full rounded bg-slate-100" />
-                <div className="h-4 w-2/3 rounded bg-slate-200" />
+                <div className="h-5 w-48 bg-white/10" />
+                <div className="h-36 w-full bg-white/5" />
+                <div className="h-4 w-2/3 bg-white/10" />
               </div>
             ))}
           </div>
         ) : data ? (
           <>
-            {/* Unified Overview Mode (/space-weather/) */}
             {mode === 'all' && (
               <>
                 <div className="hidden md:grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
@@ -370,122 +269,6 @@ export function SpaceWeatherPage({ mode = 'all' }: SpaceWeatherPageProps) {
             {mode === 'flares' && <SolarFlarePanel data={data} />}
             {mode === 'geomagnetic' && <GeomagneticPanel data={data} />}
             {mode === 'aurora' && <AuroraMapPanel data={data} />}
-
-            {/* Cross-Module White Cards with Magenta CTA Buttons (matching reference 2/3-col cards) */}
-            {mode !== 'all' && (
-              <section aria-label="Explore other space weather trackers" className="space-y-4 pt-2">
-                <h2 className="text-center font-display text-xl sm:text-2xl font-bold text-[#C8ECFF] tracking-tight">
-                  Explore More Live Space Weather Trackers
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                  {PAGE_LINKS.filter((l) => l.id !== mode).map((link) => {
-                    const Icon = link.icon;
-                    return (
-                      <div
-                        key={link.id}
-                        className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-5 flex flex-col justify-between gap-4"
-                      >
-                        <div className="space-y-2.5">
-                          <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm">
-                            <Icon className="w-5 h-5" />
-                          </span>
-                          <h3 className="text-base font-bold text-[#1B1954]">{link.label}</h3>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            {link.description}
-                          </p>
-                        </div>
-                        <div>
-                          <a
-                            href={link.href}
-                            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-[#D91A8C] hover:bg-[#BE1479] text-white text-xs font-semibold transition-colors shadow-sm"
-                          >
-                            <span>Open {link.shortLabel}</span>
-                            <span aria-hidden="true">→</span>
-                          </a>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-
-            {/* Educational Guide Cards (matching reference white cards + magenta bullets/tags) */}
-            <section aria-labelledby="space-weather-guide-heading" className="space-y-4 pt-2">
-              <h2
-                id="space-weather-guide-heading"
-                className="text-center font-display text-xl sm:text-2xl font-bold text-[#C8ECFF] tracking-tight"
-              >
-                Understanding Space Weather Alerts, Kp-Index &amp; Aurora Viewing
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <article className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <h3 className="text-base font-bold text-[#1B1954]">
-                      Solar Flares &amp; NOAA R-Scale
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Solar flares are classified logarithmically as A, B, C, M, and X based on
-                      peak GOES 0.1–0.8 nm X-ray irradiance. M-class and X-class eruptions trigger
-                      NOAA Radio Blackouts (R1–R5) on Earth&apos;s sunlit hemisphere and can launch
-                      coronal mass ejections (CMEs).
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-slate-200 flex flex-wrap gap-1.5 text-[11px]">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                      NOAA R1–R5
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                      GOES X-Ray
-                    </span>
-                  </div>
-                </article>
-
-                <article className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <h3 className="text-base font-bold text-[#1B1954]">
-                      Planetary Kp-Index &amp; Solar Wind Bz
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      The 0–9 planetary Kp-index measures global geomagnetic disturbance every 3
-                      hours. When fast solar wind (&gt;500 km/s) couples with a southward
-                      interplanetary magnetic field (negative IMF Bz), geomagnetic storms (G1 at Kp
-                      5 through G5 at Kp 9) energize the polar ionosphere.
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-slate-200 flex flex-wrap gap-1.5 text-[11px]">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                      Kp 0–9 Scale
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                      DSCOVR L1
-                    </span>
-                  </div>
-                </article>
-
-                <article className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-5 sm:p-6 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <h3 className="text-base font-bold text-[#1B1954]">
-                      Tips for Spotting the Aurora
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      For the best chance to see the Northern or Southern Lights, seek clear,
-                      astronomically dark skies away from urban light pollution near local magnetic
-                      midnight (22:30–02:30), face toward the magnetic pole, and check our live
-                      OVATION oval and Location Visibility Checker.
-                    </p>
-                  </div>
-                  <div className="pt-3 border-t border-slate-200 flex flex-wrap gap-1.5 text-[11px]">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                      OVATION Oval
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-                      Dark Skies
-                    </span>
-                  </div>
-                </article>
-              </div>
-            </section>
           </>
         ) : null}
       </div>

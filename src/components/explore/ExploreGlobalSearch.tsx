@@ -8,26 +8,8 @@ import {
   type SearchObjectGroup,
 } from '../../lib/globalSearch';
 import { ResilientImage } from '../ResilientImage';
-import { ParallaxLayer } from '../MotionPrimitives';
 
-const SAMPLE_SEARCH_TERMS = [
-  'Saturn',
-  'Betelgeuse',
-  'Big Bounce',
-  'Pulsars',
-  'Europa',
-  'Apollo',
-  'Orion',
-  'Eclipse',
-] as const;
-
-const ACCENT_TONE_CLASSES: Record<GlobalSearchItem['accentTone'], string> = {
-  sky: 'text-sky-700',
-  amber: 'text-amber-700',
-  violet: 'text-violet-700',
-  slate: 'text-slate-600',
-  emerald: 'text-[#D91B8C]',
-};
+const SAMPLE_SEARCH_TERMS = ['Saturn', 'Mars', 'Apollo', 'Orion', 'Pluto', 'Moon'] as const;
 
 interface ExploreGlobalSearchProps {
   onAction: (item: GlobalSearchItem) => void;
@@ -43,7 +25,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
     [searchQuery, searchGroupFilter]
   );
 
-  const visibleItems = showAllResults ? searchResult.items : searchResult.items.slice(0, 12);
+  const visibleItems = showAllResults ? searchResult.items : searchResult.items.slice(0, 9);
 
   const clearSearch = () => {
     setSearchQuery('');
@@ -52,73 +34,53 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
   };
 
   return (
-    <>
-      <ParallaxLayer speed={-0.03} maxOffsetPx={12}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-          <div className="max-w-xl">
-            <h1
-              id="explore-portals-heading"
-              className="font-display font-semibold tracking-tight text-white leading-[1.12]"
-              style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', textWrap: 'balance' }}
-            >
-              Where would you like to explore?
-            </h1>
-            <p className="text-sm text-slate-400 mt-2">
-              Pick a topic below, search all {GLOBAL_SEARCH_INDEX.length} objects across every
-              page, or open an interactive tool.
-            </p>
-          </div>
-
-          <div className="relative w-full md:w-96 shrink-0">
-            <Search
-              aria-hidden="true"
-              className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setSearchGroupFilter('all');
-                setShowAllResults(false);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') clearSearch();
-              }}
-              placeholder="Search planets, stars, missions, theories, photos..."
-              aria-label="Search all objects across all pages"
-              className="w-full pl-10 pr-9 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 bg-[#0D1322] border border-white/15 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={clearSearch}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-      </ParallaxLayer>
+    <div className="w-full max-w-2xl mx-auto">
+      <div className="relative">
+        <Search
+          aria-hidden="true"
+          className="w-4 h-4 text-sky-400/85 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+        />
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setSearchGroupFilter('all');
+            setShowAllResults(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') clearSearch();
+          }}
+          placeholder={`Search ${GLOBAL_SEARCH_INDEX.length} planets, missions, stars, and guides...`}
+          aria-label="Search all objects across all pages"
+          className="w-full h-12 pl-11 pr-10 text-sm text-white placeholder:text-slate-400 bg-[#141414]/95 border border-white/35 rounded-none focus:outline-none focus:border-[#CCFF00] transition-colors"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={clearSearch}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+      </div>
 
       {searchQuery.trim().length > 0 && (
-        <div aria-live="polite" className="mb-8 cosmic-card-glow p-4 sm:p-5">
+        <div aria-live="polite" className="mt-5 text-left cosmic-card-glow p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-            <p className="text-xs font-bold text-[#141A3B]">
+            <p className="text-xs font-semibold text-white">
               {searchResult.totalMatches > 0
-                ? `${searchResult.totalMatches} ${
-                    searchResult.totalMatches === 1 ? 'object' : 'objects'
-                  } found across all pages for “${searchQuery.trim()}”`
-                : `No objects found across any page for “${searchQuery.trim()}”`}
+                ? `${searchResult.totalMatches} results for “${searchQuery.trim()}”`
+                : `No matches found for “${searchQuery.trim()}”`}
             </p>
             <button
               type="button"
               onClick={clearSearch}
-              className="text-xs font-semibold text-[#D91B8C] hover:text-[#B81475] cursor-pointer"
+              className="text-xs font-medium text-sky-300 hover:text-white cursor-pointer"
             >
-              Clear search
+              Clear
             </button>
           </div>
 
@@ -126,7 +88,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
             <div
               role="tablist"
               aria-label="Filter search results by section"
-              className="flex flex-wrap items-center gap-1.5 mb-4 pb-3 border-b border-slate-200"
+              className="nav-tab-bar w-full overflow-x-auto no-scrollbar mb-4"
             >
               {SEARCH_GROUP_FILTERS.map((filterTab) => {
                 const count =
@@ -145,14 +107,9 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                       setSearchGroupFilter(filterTab.id);
                       setShowAllResults(false);
                     }}
-                    className={`px-3 py-1 text-[11px] font-semibold rounded-full border transition-colors cursor-pointer whitespace-nowrap ${
-                      active
-                        ? 'bg-[#D91B8C] text-white border-[#D91B8C]'
-                        : 'border-slate-200 bg-slate-50 text-[#4B556B] hover:text-[#141A3B] hover:border-slate-300'
-                    }`}
+                    className="nav-tab-item text-xs"
                   >
-                    {filterTab.label}{' '}
-                    <span className={active ? 'text-white/85' : 'text-slate-500'}>({count})</span>
+                    {filterTab.label} ({count})
                   </button>
                 );
               })}
@@ -161,13 +118,12 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
 
           {visibleItems.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {visibleItems.map((item) => {
-                  const accentClass = ACCENT_TONE_CLASSES[item.accentTone];
                   const cardInner = (
                     <>
                       {item.image && (
-                        <div className="w-11 h-11 rounded-[3px] overflow-hidden border border-slate-200 bg-slate-900 shrink-0">
+                        <div className="w-11 h-11 rounded-none overflow-hidden border border-white/40 bg-[#122436] shrink-0">
                           <ResilientImage
                             src={item.image}
                             alt={item.title}
@@ -177,24 +133,19 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className={`text-[11px] font-semibold truncate ${accentClass}`}>
+                        <div className="text-[11px] font-medium text-[#C7DCEB] truncate">
                           {item.pageLabel}
-                          <span className="text-slate-400 mx-1">·</span>
-                          <span className="text-slate-500 font-normal">{item.kindLabel}</span>
                         </div>
-                        <div className="text-sm font-bold text-[#141A3B] group-hover:text-[#D91B8C] truncate mt-0.5 transition-colors">
+                        <div className="text-sm font-semibold text-white group-hover:text-[#CCFF00] truncate mt-0.5 transition-colors">
                           {item.title}
                         </div>
-                        <div className="text-[11px] text-[#4B556B] truncate mt-0.5">
-                          {item.subtitle}
-                        </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#D91B8C] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-4 h-4 text-white/60 group-hover:text-[#CCFF00] shrink-0" />
                     </>
                   );
 
                   const cardClasses =
-                    'group p-3 rounded-[4px] border border-slate-200 hover:border-[#D91B8C] bg-slate-50 hover:bg-white flex items-center gap-3 text-left cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D91B8C]';
+                    'group p-3 rounded-none border border-white/45 hover:border-white bg-[#182E43]/85 flex items-center gap-3 text-left cursor-pointer transition-colors';
 
                   if (item.action.type === 'navigate') {
                     return (
@@ -217,23 +168,23 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                 })}
               </div>
 
-              {searchResult.items.length > 12 && (
-                <div className="mt-4 pt-3 border-t border-slate-200 flex justify-center">
+              {searchResult.items.length > 9 && (
+                <div className="mt-4 pt-3 border-t border-white/10 flex justify-center">
                   <button
                     type="button"
                     onClick={() => setShowAllResults((prev) => !prev)}
                     className="cosmic-cta-magenta cursor-pointer"
                   >
                     {showAllResults
-                      ? 'Show top 12 results'
-                      : `Show all ${searchResult.items.length} matching objects`}
+                      ? 'Show fewer results'
+                      : `Show all ${searchResult.items.length} results`}
                   </button>
                 </div>
               )}
             </>
           ) : (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B556B]">
-              <span>Try searching:</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <span>Try:</span>
               {SAMPLE_SEARCH_TERMS.map((sample) => (
                 <button
                   key={sample}
@@ -242,7 +193,7 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
                     setSearchQuery(sample);
                     setSearchGroupFilter('all');
                   }}
-                  className="cosmic-tag-rose hover:bg-[#D91B8C] hover:text-white transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-none border border-white/35 text-white hover:bg-[#CCFF00] hover:border-[#CCFF00] hover:text-[#111111] transition-colors cursor-pointer"
                 >
                   {sample}
                 </button>
@@ -251,6 +202,6 @@ export function ExploreGlobalSearch({ onAction }: ExploreGlobalSearchProps) {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }

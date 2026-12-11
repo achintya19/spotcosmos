@@ -4,6 +4,7 @@ import {
   Compass,
   Flame,
   Gauge,
+  Maximize2,
   Orbit,
   ShieldCheck,
   Sparkles,
@@ -41,48 +42,39 @@ export function MissionsDropdownMenu({
       role="menu"
       aria-label="Browse space missions sub-topics"
       onMouseEnter={onClearPendingClose}
-      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#080C16]/98 shadow-2xl"
+      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/15 bg-[#141414]/98 shadow-2xl"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 grid grid-cols-12 gap-8">
-        <div className="col-span-4 border-r border-white/10 pr-6 space-y-1">
-          <p className="text-xs font-medium text-slate-400 px-3 pb-2">Mission categories</p>
+        <div className="col-span-4 border-r border-white/12 pr-6 space-y-1">
+          <p className="text-xs font-medium text-neutral-400 px-3 pb-2">Mission categories</p>
           {MISSION_DROPDOWN_GROUPS.map((group) => {
             const isSelected = group.id === activeGroup.id;
-            const isAmber = group.accent === 'amber';
             return (
               <a
                 key={group.id}
                 href={group.viewAllHref}
                 onMouseEnter={() => onHoverGroup(group.id)}
                 onFocus={() => onHoverGroup(group.id)}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`relative flex items-center justify-between px-3 py-2.5 text-sm font-medium transition-colors border-b-2 ${
                   isSelected
-                    ? isAmber
-                      ? 'bg-amber-400/15 text-amber-200'
-                      : 'bg-white/[0.08] text-white'
-                    : isAmber
-                      ? 'text-amber-200/90 hover:text-amber-100 hover:bg-amber-400/10'
-                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                    ? 'border-[#CCFF00] text-white bg-white/[0.04]'
+                    : 'border-transparent text-neutral-300 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
                 <span>{group.label}</span>
                 <ArrowRight
                   className={`w-3.5 h-3.5 transition-opacity ${
-                    isSelected
-                      ? isAmber
-                        ? 'text-amber-300 opacity-100'
-                        : 'text-emerald-400 opacity-100'
-                      : 'opacity-30'
+                    isSelected ? 'text-[#CCFF00] opacity-100' : 'opacity-30'
                   }`}
                 />
               </a>
             );
           })}
 
-          <div className="pt-2 mt-2 border-t border-white/10 space-y-1">
+          <div className="pt-2 mt-2 border-t border-white/12 space-y-1">
             <a
               href={ROUTES.missions}
-              className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 transition-colors"
+              className="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-[#CCFF00] hover:bg-white/[0.04] transition-colors"
             >
               <span>All Space Missions</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -90,7 +82,7 @@ export function MissionsDropdownMenu({
             <button
               type="button"
               onClick={onOpenSchedule}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-neutral-300 hover:text-[#CCFF00] hover:bg-white/[0.04] transition-colors cursor-pointer"
             >
               <span>Upcoming Launch Schedule</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -211,11 +203,11 @@ export function TopicsDropdownMenu({
       role="menu"
       aria-label="Browse space topics"
       onMouseEnter={onClearPendingClose}
-      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#080C16]/98 shadow-2xl"
+      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/15 bg-[#141414]/98 shadow-2xl"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-8 py-6 grid grid-cols-12 gap-8">
-        <div className="col-span-4 border-r border-white/10 pr-6 space-y-1">
-          <p className="text-xs font-medium text-slate-400 px-3 pb-2">Choose a subject</p>
+        <div className="col-span-4 border-r border-white/12 pr-6 space-y-1">
+          <p className="text-xs font-medium text-neutral-400 px-3 pb-2">Choose a subject</p>
           {TOPIC_NAV_CATEGORIES.map((category) => {
             const isSelected = category.id === activeCategoryData.id;
             return (
@@ -224,32 +216,34 @@ export function TopicsDropdownMenu({
                 href={ROUTES.category(category.id)}
                 onMouseEnter={() => onHoverCategory(category.id)}
                 onFocus={() => onHoverCategory(category.id)}
-                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center justify-between px-3 py-2.5 text-sm font-medium transition-colors border-b-2 ${
                   isSelected
-                    ? 'bg-white/[0.08] text-white'
-                    : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                    ? 'border-[#CCFF00] bg-white/[0.04] text-white'
+                    : 'border-transparent text-neutral-300 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
                 <span>{category.label}</span>
                 <ArrowRight
                   className={`w-3.5 h-3.5 transition-opacity ${
-                    isSelected ? 'text-emerald-400 opacity-100' : 'opacity-30'
+                    isSelected ? 'text-[#CCFF00] opacity-100' : 'opacity-30'
                   }`}
                 />
               </a>
             );
           })}
 
-          <div className="pt-2 mt-2 border-t border-white/10 space-y-1">
-            <p className="text-[11px] font-medium text-slate-400 px-3 pb-1">
+          <div className="pt-2 mt-2 border-t border-white/12 space-y-1">
+            <p className="text-[11px] font-medium text-neutral-400 px-3 pb-1">
               Live Sky &amp; Orbital Pages
             </p>
             {LIVE_SKY_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                  activePage === link.page ? link.activeClass : link.idleClass
+                className={`flex items-center justify-between px-3 py-2 text-xs font-medium transition-colors border-b-2 ${
+                  activePage === link.page
+                    ? 'border-[#CCFF00] text-white bg-white/[0.04]'
+                    : 'border-transparent text-neutral-300 hover:text-[#CCFF00] hover:bg-white/[0.03]'
                 }`}
               >
                 <span>{link.label}</span>
@@ -340,11 +334,11 @@ export function SpaceWeatherDropdownMenu({
       role="menu"
       aria-label="Space Weather live modules"
       onMouseEnter={onClearPendingClose}
-      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#080C16]/98 shadow-2xl"
+      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/15 bg-[#141414]/98 shadow-2xl"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-8 py-5 grid grid-cols-12 gap-8 items-center">
-        <div className="col-span-4 border-r border-white/10 pr-6 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300">
+        <div className="col-span-4 border-r border-white/12 pr-6 space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#CCFF00]">
             <Activity className="w-3.5 h-3.5" />
             <span>Space Weather &amp; Aurora</span>
           </div>
@@ -352,14 +346,14 @@ export function SpaceWeatherDropdownMenu({
           <a
             href={ROUTES.spaceWeather}
             role="menuitem"
-            className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-sm font-medium transition-colors ${
+            className={`flex items-center justify-between px-3.5 py-2.5 border text-sm font-medium transition-colors ${
               activePage === 'space-weather'
-                ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20 hover:text-white'
+                ? 'border-[#CCFF00] bg-[#CCFF00]/12 text-white'
+                : 'border-white/20 bg-white/[0.03] text-neutral-200 hover:border-[#CCFF00] hover:text-white'
             }`}
           >
             <span>All-in-One Dashboard</span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#CCFF00] shrink-0" />
           </a>
         </div>
 
@@ -373,23 +367,23 @@ export function SpaceWeatherDropdownMenu({
                 href={item.href}
                 role="menuitem"
                 aria-current={isActive ? 'page' : undefined}
-                className={`group flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                className={`group flex items-center justify-between gap-3 px-3.5 py-3 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00] ${
                   isActive
-                    ? 'border-emerald-400/60 bg-emerald-500/15'
-                    : 'border-white/10 bg-white/[0.025] hover:border-emerald-400/40 hover:bg-white/[0.05]'
+                    ? 'border-b-[2.5px] border-white/20 border-b-[#CCFF00] bg-white/[0.06]'
+                    : 'border-white/12 bg-white/[0.02] hover:border-[#CCFF00]/70 hover:bg-white/[0.05]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <span
-                    className={`w-7 h-7 rounded-md border inline-flex items-center justify-center shrink-0 ${item.accentClass}`}
+                    className={`w-7 h-7 border inline-flex items-center justify-center shrink-0 ${item.accentClass}`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </span>
-                  <span className="text-sm font-medium text-white group-hover:text-emerald-200 transition-colors leading-snug">
+                  <span className="text-sm font-medium text-white group-hover:text-[#CCFF00] transition-colors leading-snug">
                     {item.label}
                   </span>
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-300 transition-colors shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#CCFF00] transition-colors shrink-0" />
               </a>
             );
           })}
@@ -410,8 +404,16 @@ const DISCOVER_MENU_ITEMS: {
   label: string;
   accentClass: string;
   activeBorderClass: string;
-  iconKind: 'quiz' | 'myths' | 'origin' | 'bodies';
+  iconKind: 'scale' | 'quiz' | 'myths' | 'origin' | 'bodies';
 }[] = [
+  {
+    page: 'scale-of-space',
+    href: ROUTES.scaleOfSpace,
+    label: 'Scale of Space',
+    accentClass: 'text-cyan-300 bg-cyan-500/15 border-cyan-400/35',
+    activeBorderClass: 'border-cyan-400/65 bg-cyan-500/15',
+    iconKind: 'scale',
+  },
   {
     page: 'space-quiz',
     href: ROUTES.spaceQuiz,
@@ -455,15 +457,15 @@ export function DiscoverDropdownMenu({
       role="menu"
       aria-label="Discover interactive guides and quizzes"
       onMouseEnter={onClearPendingClose}
-      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/10 bg-[#080C16]/98 shadow-2xl"
+      className="hidden md:block absolute left-0 right-0 top-full border-b border-white/15 bg-[#141414]/98 shadow-2xl"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-8 py-5 space-y-3">
-        <div className="inline-flex items-center gap-2 text-xs font-medium text-sky-300">
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-[#CCFF00]">
           <Compass className="w-3.5 h-3.5" />
           <span>Discover</span>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
           {DISCOVER_MENU_ITEMS.map((item) => {
             const isActive = activePage === item.page;
             return (
@@ -472,26 +474,27 @@ export function DiscoverDropdownMenu({
                 href={item.href}
                 role="menuitem"
                 aria-current={isActive ? 'page' : undefined}
-                className={`group flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`group flex items-center justify-between gap-2.5 px-3 py-3 border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00] ${
                   isActive
-                    ? item.activeBorderClass
-                    : 'border-white/10 bg-white/[0.025] hover:border-sky-400/40 hover:bg-white/[0.05]'
+                    ? 'border-white/20 border-b-[2.5px] border-b-[#CCFF00] bg-white/[0.06]'
+                    : 'border-white/12 bg-white/[0.02] hover:border-[#CCFF00]/70 hover:bg-white/[0.05]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <span
-                    className={`w-7 h-7 rounded-md border inline-flex items-center justify-center shrink-0 ${item.accentClass}`}
+                    className={`w-7 h-7 border inline-flex items-center justify-center shrink-0 ${item.accentClass}`}
                   >
+                    {item.iconKind === 'scale' && <Maximize2 className="w-3.5 h-3.5" />}
                     {item.iconKind === 'quiz' && <Star className="w-3.5 h-3.5 fill-current" />}
                     {item.iconKind === 'myths' && <ShieldCheck className="w-3.5 h-3.5" />}
                     {item.iconKind === 'origin' && <UniverseOriginIcon className="w-3.5 h-3.5" />}
                     {item.iconKind === 'bodies' && <Orbit className="w-3.5 h-3.5" />}
                   </span>
-                  <span className="text-sm font-medium text-white group-hover:text-sky-200 transition-colors leading-snug">
+                  <span className="text-sm font-medium text-white group-hover:text-[#CCFF00] transition-colors leading-snug">
                     {item.label}
                   </span>
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-300 transition-colors shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#CCFF00] transition-colors shrink-0" />
               </a>
             );
           })}

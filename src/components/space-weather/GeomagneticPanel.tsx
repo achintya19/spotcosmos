@@ -29,29 +29,29 @@ const IMPACT_ICONS: Record<KpImpactDetail['id'], typeof Satellite> = {
 };
 
 function kpBarHex(kp: number): string {
-  if (kp >= 7.67) return '#D91A8C';
+  if (kp >= 7.67) return '#38BDF8';
   if (kp >= 4.67) return '#F43F5E';
   if (kp >= 3.67) return '#F59E0B';
   return '#10B981';
 }
 
-function kpTonePillClasses(tone: 'emerald' | 'amber' | 'rose' | 'fuchsia'): string {
+function kpToneTextClasses(tone: 'emerald' | 'amber' | 'rose' | 'fuchsia'): string {
   switch (tone) {
     case 'fuchsia':
-      return 'bg-[#D91A8C] text-white';
+      return 'text-[#38BDF8]';
     case 'rose':
-      return 'bg-rose-600 text-white';
+      return 'text-rose-400';
     case 'amber':
-      return 'bg-amber-400 text-slate-950';
+      return 'text-amber-300';
     default:
-      return 'bg-[#F8D0EA] text-[#9E1265]';
+      return 'text-emerald-300';
   }
 }
 
 function impactToneClasses(tone: KpImpactDetail['tone']): string {
-  if (tone === 'rose') return 'bg-rose-100 text-rose-800 border-rose-200';
-  if (tone === 'amber') return 'bg-amber-100 text-amber-900 border-amber-200';
-  return 'bg-[#F8D0EA] text-[#9E1265] border-[#E89CC9]';
+  if (tone === 'rose') return 'text-rose-300';
+  if (tone === 'amber') return 'text-amber-300';
+  return 'text-[#38BDF8]';
 }
 
 function describeArc(
@@ -114,29 +114,27 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
   const windFast = data.solarWind.speedKms >= 500;
 
   return (
-    <section aria-labelledby="geomagnetic-heading" className="space-y-5 min-w-0">
-      {/* Live Kp Gauge + Solar Wind Luminous White Card */}
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/75 shadow-[0_-4px_24px_rgba(34,211,238,0.28),0_12px_32px_rgba(217,26,140,0.2),0_18px_38px_rgba(7,6,36,0.48)] overflow-hidden">
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+    <section aria-labelledby="geomagnetic-heading" className="space-y-6 min-w-0">
+      {/* Live Kp Gauge + Solar Wind Card */}
+      <div className="cosmic-card overflow-hidden">
+        <div className="px-4 sm:px-6 py-4 border-b border-white/20 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm shrink-0">
-              <Gauge className="w-5 h-5" />
-            </span>
+            <Gauge className="w-5 h-5 text-[#38BDF8] shrink-0" />
             <div className="min-w-0">
               <h2
                 id="geomagnetic-heading"
-                className="text-base sm:text-lg font-bold text-[#1B1954] tracking-tight"
+                className="font-display text-lg sm:text-xl font-bold text-white"
               >
                 Geomagnetic Storm Forecast (Kp-Index)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Planetary K-Index (0–9), NOAA G-Scale &amp; DSCOVR L1 Solar Wind
               </p>
             </div>
           </div>
 
           <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold shadow-sm ${kpTonePillClasses(
+            className={`inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-[0.12em] ${kpToneTextClasses(
               kpMeta.tone
             )}`}
           >
@@ -148,8 +146,8 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
         </div>
 
         <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          {/* Crisp SVG Radial Kp Gauge on Subtle Light Indigo Stage */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-[4px] bg-slate-50 border border-slate-200 p-3">
+          {/* SVG Radial Kp Gauge */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center bg-[#070B16]/90 border border-white/20 p-3">
             <svg
               viewBox="0 0 220 156"
               role="img"
@@ -181,7 +179,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
               <path
                 d={describeArc(110, 108, 78, 88, 120)}
                 fill="none"
-                stroke="#D91A8C"
+                stroke="#38BDF8"
                 strokeWidth="12"
                 strokeLinecap="round"
                 strokeOpacity="0.35"
@@ -208,7 +206,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                     x={tx}
                     y={ty}
                     textAnchor="middle"
-                    fill="#64748B"
+                    fill="#94A3B8"
                     fontSize="10"
                     fontWeight="600"
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -223,7 +221,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                 cy={knobY}
                 r="7"
                 fill="#FFFFFF"
-                stroke="#1B1954"
+                stroke="#000000"
                 strokeWidth="2.8"
               />
 
@@ -231,7 +229,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                 x="110"
                 y="98"
                 textAnchor="middle"
-                fill="#1B1954"
+                fill="#FFFFFF"
                 fontSize="32"
                 fontWeight="700"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -242,7 +240,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                 x="110"
                 y="118"
                 textAnchor="middle"
-                fill="#64748B"
+                fill="#94A3B8"
                 fontSize="11"
                 letterSpacing="1.6"
                 fontWeight="600"
@@ -254,7 +252,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                 x="110"
                 y="142"
                 textAnchor="middle"
-                fill="#D91A8C"
+                fill="#38BDF8"
                 fontSize="12"
                 fontWeight="700"
               >
@@ -266,69 +264,69 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
           {/* Live Solar Wind Telemetry Tiles */}
           <div className="lg:col-span-7 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div className="rounded-[4px] bg-slate-50 border border-slate-200 p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <Wind className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+              <div className="bg-[#070B16]/90 border border-white/20 p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                  <Wind className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   <span>Wind Speed</span>
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
                   <span
                     className={`text-xl font-mono font-bold tabular-nums ${
-                      windFast ? 'text-[#D91A8C]' : 'text-[#1B1954]'
+                      windFast ? 'text-[#38BDF8]' : 'text-white'
                     }`}
                   >
                     {data.solarWind.speedKms}
                   </span>
-                  <span className="text-xs font-mono text-slate-500">km/s</span>
+                  <span className="text-xs font-mono text-slate-400">km/s</span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-slate-400">
                   {windFast ? 'Elevated stream' : 'Nominal stream'}
                 </p>
               </div>
 
-              <div className="rounded-[4px] bg-slate-50 border border-slate-200 p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <Compass className="w-3.5 h-3.5 text-[#D91A8C] shrink-0" />
+              <div className="bg-[#070B16]/90 border border-white/20 p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                  <Compass className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   <span>IMF Bz</span>
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
                   <span
                     className={`text-xl font-mono font-bold tabular-nums ${
-                      bzSouthward ? 'text-rose-600' : 'text-emerald-700'
+                      bzSouthward ? 'text-rose-400' : 'text-emerald-300'
                     }`}
                   >
                     {data.solarWind.bzNt > 0 ? `+${data.solarWind.bzNt}` : data.solarWind.bzNt}
                   </span>
-                  <span className="text-xs font-mono text-slate-500">nT</span>
+                  <span className="text-xs font-mono text-slate-400">nT</span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-slate-400">
                   {bzSouthward ? 'Southward (Aurora +)' : 'North / Neutral'}
                 </p>
               </div>
 
-              <div className="rounded-[4px] bg-slate-50 border border-slate-200 p-3.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <Zap className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+              <div className="bg-[#070B16]/90 border border-white/20 p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                  <Zap className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                   <span>Density</span>
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-1.5">
-                  <span className="text-xl font-mono font-bold tabular-nums text-[#1B1954]">
+                  <span className="text-xl font-mono font-bold tabular-nums text-white">
                     {data.solarWind.densityPcm3}
                   </span>
-                  <span className="text-xs font-mono text-slate-500">p/cm³</span>
+                  <span className="text-xs font-mono text-slate-400">p/cm³</span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate-500">IMF Bt {data.solarWind.btNt} nT</p>
+                <p className="mt-1 text-[11px] text-slate-400">IMF Bt {data.solarWind.btNt} nT</p>
               </div>
             </div>
 
-            <div className="rounded-[4px] bg-indigo-50/70 border border-indigo-200/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
+            <div className="bg-[#070B16]/90 border border-white/20 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
               <span>
                 3-Day Forecast Peak:{' '}
-                <strong className="font-mono text-[#D91A8C]">
+                <strong className="font-mono text-[#38BDF8]">
                   Kp {peak3DayKp.toFixed(1)} ({classifyKpScale(peak3DayKp).gCode})
                 </strong>
               </span>
-              <span className="text-slate-500">
+              <span className="text-slate-400">
                 Southward IMF Bz (&lt; 0 nT) opens Earth&apos;s magnetosphere to auroral storms.
               </span>
             </div>
@@ -336,66 +334,58 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
         </div>
       </div>
 
-      {/* 3-Day Kp Forecast Bar Chart White Card */}
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-4 sm:p-6">
+      {/* 3-Day Kp Forecast Bar Chart Card */}
+      <div className="cosmic-card p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
           <div>
-            <h3 className="text-base font-bold text-[#1B1954]">
+            <h3 className="font-display text-lg font-bold text-white">
               3-Day Planetary Kp Forecast (3-Hour Intervals)
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Tap or hover any 3-hour bar to inspect storm level and UTC timing
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" /> Quiet (0–3)
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-amber-500" /> Unsettled (4)
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#D91A8C]" /> Storm (5–9)
-            </span>
+          <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono">
+            <span className="text-emerald-300">Quiet (0–3)</span>
+            <span className="text-amber-300">Unsettled (4)</span>
+            <span className="text-rose-400">Storm (5–9)</span>
           </div>
         </div>
 
-        {/* Selected Interval Inspection Strip */}
         {activeInterval && (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-[4px] bg-slate-50 border border-slate-200 text-xs font-mono tabular-nums">
-            <div className="flex items-center gap-2.5">
-              <span className="text-slate-500">{activeInterval.dayLabel}</span>
-              <span className="text-[#1B1954] font-bold">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#070B16]/90 border border-white/20 text-xs font-mono tabular-nums">
+            <div className="flex items-center gap-3">
+              <span className="text-slate-400">{activeInterval.dayLabel}</span>
+              <span className="text-white font-semibold">
                 {String(activeInterval.hourUtc).padStart(2, '0')}:00–
                 {String((activeInterval.hourUtc + 3) % 24).padStart(2, '0')}:00 UTC
               </span>
               <span
-                className="font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200"
+                className="font-bold"
                 style={{ color: kpBarHex(activeInterval.kp) }}
               >
                 Kp {activeInterval.kp.toFixed(1)} ({classifyKpScale(activeInterval.kp).gCode})
               </span>
             </div>
-            <span className="uppercase text-[10px] tracking-wider font-bold text-[#9E1265] bg-[#F8D0EA] px-2 py-0.5 rounded-full">
+            <span className="uppercase text-[10px] tracking-[0.14em] font-semibold text-[#38BDF8]">
               {activeInterval.status}
             </span>
           </div>
         )}
 
-        {/* Dark Deep-Indigo Bar Chart Frame */}
-        <div className="rounded-[4px] bg-[#0B0F29] border border-indigo-950/80 p-3 sm:p-4">
+        <div className="bg-[#070B16]/90 border border-white/20 p-3 sm:p-4">
           <div className="relative h-48 flex items-end gap-1 sm:gap-1.5 pt-4 pb-1">
             {[
-              { kp: 7, label: 'Kp 7 (G3)', color: 'border-fuchsia-400/35 text-fuchsia-300/90' },
+              { kp: 7, label: 'Kp 7 (G3)', color: 'border-[#38BDF8]/40 text-[#38BDF8]' },
               { kp: 5, label: 'Kp 5 (G1 Storm)', color: 'border-rose-400/50 text-rose-300' },
-              { kp: 3, label: 'Kp 3', color: 'border-indigo-400/35 text-indigo-300/75' },
+              { kp: 3, label: 'Kp 3', color: 'border-slate-500/40 text-slate-400' },
             ].map((ref) => (
               <div
                 key={ref.kp}
                 style={{ bottom: `${(ref.kp / 9) * 100}%` }}
                 className={`pointer-events-none absolute inset-x-0 border-t border-dashed ${ref.color}`}
               >
-                <span className="absolute right-0 -top-4 text-[10px] font-mono bg-[#0B0F29]/90 px-1 rounded">
+                <span className="absolute right-0 -top-4 text-[10px] font-mono bg-[#070B16]/90 px-1">
                   {ref.label}
                 </span>
               </div>
@@ -422,17 +412,17 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                   {isDayBoundary && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -left-1 sm:-left-1.5 top-0 bottom-0 w-px bg-indigo-400/35"
+                      className="pointer-events-none absolute -left-1 sm:-left-1.5 top-0 bottom-0 w-px bg-sky-400/30"
                     />
                   )}
                   <span
                     style={{
                       height: `${heightPct}%`,
                       backgroundColor: color,
-                      opacity: isSelected ? 1 : item.status === 'predicted' ? 0.8 : 0.96,
+                      opacity: isSelected ? 1 : item.status === 'predicted' ? 0.78 : 0.96,
                     }}
-                    className={`w-full rounded-t-sm sm:rounded-t transition-all duration-150 ${
-                      isSelected ? 'ring-2 ring-white shadow-lg' : 'group-hover:brightness-125'
+                    className={`w-full transition-all duration-150 ${
+                      isSelected ? 'ring-2 ring-white' : 'group-hover:brightness-125'
                     }`}
                   />
                 </button>
@@ -440,7 +430,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
             })}
           </div>
 
-          <div className="mt-2 pt-2 border-t border-indigo-800/70 grid grid-cols-3 text-center text-xs font-mono text-indigo-200">
+          <div className="mt-2 pt-2 border-t border-white/20 grid grid-cols-3 text-center text-xs font-mono text-slate-400">
             {groupedDays.map((g) => (
               <span key={g.label}>{g.label}</span>
             ))}
@@ -448,13 +438,13 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
         </div>
       </div>
 
-      {/* Real-World Impact Breakdown White Card */}
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-4 sm:p-6">
-        <div className="mb-4 pb-3 border-b border-slate-200">
-          <h3 className="text-base font-bold text-[#1B1954]">
+      {/* Real-World Impact Breakdown Card */}
+      <div className="cosmic-card p-4 sm:p-6">
+        <div className="mb-4 pb-3 border-b border-white/20">
+          <h3 className="font-display text-lg font-bold text-white">
             Geomagnetic Impact Breakdown ({kpMeta.gCode} Conditions)
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Real-world effects calibrated to current planetary geomagnetic activity
           </p>
         </div>
@@ -466,24 +456,23 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
             return (
               <div
                 key={impact.id}
-                className="rounded-[4px] bg-slate-50 border border-slate-200 p-4 space-y-2"
+                className="bg-[#070B16]/90 border border-white/20 p-4 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Icon className="w-4 h-4 text-[#D91A8C] shrink-0" />
-                    <h4 className="text-sm font-bold text-[#1B1954] truncate">{impact.title}</h4>
+                    <Icon className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                    <h4 className="text-sm font-bold text-white truncate">{impact.title}</h4>
                   </div>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-bold shrink-0 ${impactToneClasses(
+                    className={`text-[11px] font-mono uppercase tracking-[0.1em] font-semibold shrink-0 ${impactToneClasses(
                       impact.tone
                     )}`}
                   >
                     {impact.severityLabel}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">{impact.summary}</p>
-                <p className="text-[11px] text-slate-500 pt-1.5 border-t border-slate-200">
-                  <span className="text-[#D91A8C] font-bold mr-1">•</span>
+                <p className="text-xs text-slate-300 leading-relaxed">{impact.summary}</p>
+                <p className="text-[11px] text-slate-400 pt-1.5 border-t border-white/15">
                   {impact.guidance}
                 </p>
               </div>
@@ -499,7 +488,7 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
             return (
               <div
                 key={impact.id}
-                className="rounded-[4px] bg-slate-50 border border-slate-200 overflow-hidden"
+                className="bg-[#070B16]/90 border border-white/20 overflow-hidden"
               >
                 <button
                   type="button"
@@ -510,33 +499,30 @@ export function GeomagneticPanel({ data }: GeomagneticPanelProps) {
                   className="w-full min-h-[48px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon className="w-4 h-4 text-[#D91A8C] shrink-0" />
-                    <span className="text-sm font-bold text-[#1B1954] truncate">
+                    <Icon className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                    <span className="text-sm font-semibold text-white truncate">
                       {impact.title}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full border text-[10.5px] font-mono font-bold ${impactToneClasses(
+                      className={`text-[10.5px] font-mono font-semibold ${impactToneClasses(
                         impact.tone
                       )}`}
                     >
                       {impact.severityLabel}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-500 transition-transform ${
-                        isOpen ? 'rotate-180 text-[#D91A8C]' : ''
+                      className={`w-4 h-4 text-slate-400 transition-transform ${
+                        isOpen ? 'rotate-180 text-[#38BDF8]' : ''
                       }`}
                     />
                   </div>
                 </button>
                 {isOpen && (
-                  <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-200 bg-white space-y-1.5">
-                    <p className="text-xs text-slate-600 leading-relaxed">{impact.summary}</p>
-                    <p className="text-[11px] text-slate-500">
-                      <span className="text-[#D91A8C] font-bold mr-1">•</span>
-                      {impact.guidance}
-                    </p>
+                  <div className="px-3.5 pb-3.5 pt-2 border-t border-white/15 bg-[#080C17] space-y-1.5">
+                    <p className="text-xs text-slate-300 leading-relaxed">{impact.summary}</p>
+                    <p className="text-[11px] text-slate-400">{impact.guidance}</p>
                   </div>
                 )}
               </div>

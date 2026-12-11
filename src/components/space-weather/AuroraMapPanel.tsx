@@ -507,42 +507,39 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
     );
   };
 
-  const verdictBadgeClass =
+  const verdictTextClass =
     visibilityReport.verdictTone === 'emerald'
-      ? 'bg-emerald-100 text-emerald-900 border-emerald-200'
+      ? 'text-emerald-300'
       : visibilityReport.verdictTone === 'cyan'
-        ? 'bg-cyan-100 text-cyan-900 border-cyan-200'
+        ? 'text-cyan-300'
         : visibilityReport.verdictTone === 'amber'
-          ? 'bg-amber-100 text-amber-900 border-amber-200'
-          : 'bg-[#F8D0EA] text-[#9E1265] border-[#E89CC9]';
+          ? 'text-amber-300'
+          : 'text-[#38BDF8]';
 
   return (
-    <section aria-labelledby="aurora-map-heading" className="space-y-5 min-w-0">
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/75 shadow-[0_-4px_24px_rgba(34,211,238,0.28),0_12px_32px_rgba(217,26,140,0.2),0_18px_38px_rgba(7,6,36,0.48)] p-4 sm:p-6">
+    <section aria-labelledby="aurora-map-heading" className="space-y-6 min-w-0">
+      <div className="cosmic-card p-4 sm:p-6">
         {/* Header & Projection Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-white/20">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm shrink-0">
-              <Sparkles className="w-5 h-5" />
-            </span>
+            <Sparkles className="w-5 h-5 text-[#38BDF8] shrink-0" />
             <div className="min-w-0">
               <h2
                 id="aurora-map-heading"
-                className="text-base sm:text-lg font-bold text-[#1B1954] tracking-tight"
+                className="font-display text-lg sm:text-xl font-bold text-white"
               >
                 Northern &amp; Southern Lights (Aurora) Visibility Map
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 NOAA OVATION Auroral Oval Heatmap &amp; Real-Time Day/Night Solar Terminator
               </p>
             </div>
           </div>
 
-          {/* Projection Pill Toggle (44px touch targets) */}
           <div
             role="group"
             aria-label="Aurora map hemisphere projection"
-            className="grid grid-cols-3 sm:inline-flex items-center rounded-full bg-slate-100 border border-slate-200 p-1 gap-1"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1.5"
           >
             {(
               [
@@ -558,10 +555,10 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
                   type="button"
                   onClick={() => setViewMode(opt.id)}
                   aria-pressed={active}
-                  className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[40px] px-3.5 border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-[#D91A8C] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#1B1954] hover:bg-white'
+                      ? 'bg-[#38BDF8] text-black border-[#38BDF8]'
+                      : 'bg-[#070B16]/90 text-slate-300 border-white/25 hover:text-white hover:border-[#38BDF8]'
                   }`}
                 >
                   <span className="sm:hidden">{opt.label}</span>
@@ -578,7 +575,7 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
           <div className="xl:col-span-7 space-y-3.5 min-w-0">
             <div
               ref={containerRef}
-              className="relative w-full rounded-[4px] overflow-hidden border border-indigo-950/80 bg-[#080C24]"
+              className="relative w-full overflow-hidden border border-white/25 bg-[#070B16]/90"
             >
               <canvas
                 ref={canvasRef}
@@ -588,32 +585,32 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
                 className="block cursor-crosshair"
               />
 
-              <div className="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#0B0F29]/90 border border-cyan-400/35 text-[11px] font-mono text-cyan-200 flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-cyan-300" />
+              <div className="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 bg-[#070B16]/85 border border-white/35 text-[11px] font-mono text-[#38BDF8] flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>Tap map to pin location</span>
               </div>
 
-              <div className="pointer-events-none absolute bottom-2.5 right-2.5 px-2.5 py-1.5 rounded-full bg-[#0B0F29]/90 border border-indigo-400/30 flex items-center gap-2 text-[10px] font-mono text-indigo-100">
+              <div className="pointer-events-none absolute bottom-2.5 right-2.5 px-2.5 py-1.5 bg-[#070B16]/85 border border-white/25 flex items-center gap-2 text-[10px] font-mono text-slate-300">
                 <span>10%</span>
                 <span
                   aria-hidden="true"
-                  className="w-20 h-2 rounded-full bg-gradient-to-r from-emerald-500 via-yellow-400 to-rose-500"
+                  className="w-20 h-1.5 bg-gradient-to-r from-emerald-500 via-yellow-400 to-rose-500"
                 />
                 <span>90%+</span>
               </div>
             </div>
 
             {/* Forecast Time Scrubber (0 to +90 Minutes) */}
-            <div className="rounded-[4px] bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+            <div className="bg-[#070B16]/90 border border-white/20 p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="aurora-time-scrubber"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B1954]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
                 >
-                  <Clock className="w-3.5 h-3.5 text-[#D91A8C]" />
+                  <Clock className="w-3.5 h-3.5 text-[#38BDF8]" />
                   <span>Forecast Time Scrubber</span>
                 </label>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] text-xs font-mono font-bold tabular-nums">
+                <span className="text-xs font-mono font-semibold text-[#38BDF8] tabular-nums">
                   {offsetMinutes === 0 ? 'Live Now' : `+${offsetMinutes} min`} ·{' '}
                   {forecastDate.toISOString().slice(11, 16)} UTC
                 </span>
@@ -627,7 +624,7 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
                 step={5}
                 value={offsetMinutes}
                 onChange={(e) => setOffsetMinutes(Number(e.target.value))}
-                className="w-full h-2.5 rounded-lg appearance-none bg-slate-200 accent-[#D91A8C] cursor-pointer"
+                className="w-full h-2 appearance-none bg-white/15 accent-[#38BDF8] cursor-pointer"
               />
 
               <div className="grid grid-cols-4 gap-1.5">
@@ -636,10 +633,10 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
                     key={min}
                     type="button"
                     onClick={() => setOffsetMinutes(min)}
-                    className={`min-h-[38px] rounded-full border text-xs font-mono font-bold transition-colors cursor-pointer ${
+                    className={`min-h-[40px] border text-xs font-mono font-semibold transition-colors cursor-pointer ${
                       offsetMinutes === min
-                        ? 'bg-[#D91A8C] border-[#D91A8C] text-white shadow-sm'
-                        : 'bg-white border-slate-200 text-slate-600 hover:text-[#1B1954] hover:border-[#D91A8C]/60'
+                        ? 'bg-[#38BDF8] border-[#38BDF8] text-black'
+                        : 'bg-[#080C17] border-white/25 text-slate-300 hover:text-white hover:border-[#38BDF8]'
                     }`}
                   >
                     {min === 0 ? 'Now' : `+${min}m`}
@@ -649,19 +646,19 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
             </div>
           </div>
 
-          {/* Right: Crisp White/Slate Location Visibility Checker */}
+          {/* Right: Location Visibility Checker */}
           <div className="xl:col-span-5 flex flex-col gap-3 min-w-0">
-            <div className="rounded-[4px] bg-slate-50 border border-slate-200 p-4 space-y-3.5 h-full">
+            <div className="bg-[#070B16]/90 border border-white/20 p-4 space-y-3.5 h-full">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-[#1B1954] flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#D91A8C] shrink-0" />
+                <h3 className="text-sm font-semibold text-white flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
                   <span>Location Visibility Checker</span>
                 </h3>
                 <button
                   type="button"
                   onClick={handleUseMyLocation}
                   disabled={geoStatus === 'loading'}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full bg-[#D91A8C] hover:bg-[#BE1479] text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-60 shadow-sm"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 bg-[#38BDF8] hover:bg-[#7DD3FC] text-xs font-semibold text-black transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <LocateFixed className="w-3.5 h-3.5 shrink-0" />
                   <span>{geoStatus === 'loading' ? 'Locating…' : 'Use My Location'}</span>
@@ -671,7 +668,7 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
               {/* Searchable City Autocomplete */}
               <div className="relative">
                 <div className="relative flex items-center">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+                  <Search className="w-4 h-4 text-slate-500 absolute left-3 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -682,40 +679,40 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
                     }}
                     placeholder="Search city (e.g., Reykjavik, Fairbanks, Hobart)..."
                     aria-label="Search city for aurora visibility"
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-[4px] bg-white border border-slate-300 text-sm text-[#1B1954] placeholder:text-slate-400 focus:outline-none focus:border-[#D91A8C] focus:ring-2 focus:ring-[#D91A8C]/20"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2 bg-[#080C17] border border-white/30 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#38BDF8]"
                   />
                 </div>
 
                 {searchOpen && (
-                  <div className="absolute z-20 mt-1.5 w-full rounded-[4px] bg-white border border-slate-300 shadow-2xl max-h-56 overflow-y-auto divide-y divide-slate-100">
+                  <div className="absolute z-20 mt-1.5 w-full bg-[#080C17] border border-white/35 shadow-2xl max-h-56 overflow-y-auto divide-y divide-white/15">
                     {filteredCities.length > 0 ? (
                       filteredCities.map((city) => (
                         <button
                           key={`${city.name}-${city.country}`}
                           type="button"
                           onClick={() => handleSelectCity(city)}
-                          className="w-full min-h-[44px] px-3.5 py-2 text-left flex items-center justify-between gap-2 hover:bg-[#FDF2F8] transition-colors cursor-pointer"
+                          className="w-full min-h-[44px] px-3.5 py-2 text-left flex items-center justify-between gap-2 hover:bg-white/[0.05] transition-colors cursor-pointer"
                         >
-                          <span className="text-sm text-[#1B1954] font-semibold">
+                          <span className="text-sm text-white font-medium">
                             {city.name}{' '}
-                            <span className="text-xs font-normal text-slate-500">
+                            <span className="text-xs font-normal text-slate-400">
                               {city.country}
                             </span>
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500 shrink-0">
+                          <span className="text-[11px] font-mono text-slate-400 shrink-0">
                             {formatCoordShort(city.lat, city.lon)}
                           </span>
                         </button>
                       ))
                     ) : (
-                      <div className="px-3.5 py-3 text-xs text-slate-500">
+                      <div className="px-3.5 py-3 text-xs text-slate-400">
                         No preset city matched. Tap anywhere on the map to check exact coordinates.
                       </div>
                     )}
                     <button
                       type="button"
                       onClick={() => setSearchOpen(false)}
-                      className="w-full min-h-[38px] text-center text-xs font-semibold text-[#D91A8C] hover:bg-slate-50 cursor-pointer"
+                      className="w-full min-h-[40px] text-center text-xs font-semibold text-[#38BDF8] hover:bg-white/[0.04] cursor-pointer"
                     >
                       Close list
                     </button>
@@ -724,25 +721,25 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
               </div>
 
               {geoErrorMsg && (
-                <p className="text-xs text-amber-900 bg-amber-100 border border-amber-300 rounded-[4px] px-3 py-2">
+                <p className="text-xs text-amber-200 bg-amber-500/15 border border-amber-400/35 px-3 py-2">
                   {geoErrorMsg}
                 </p>
               )}
 
               {/* Active Location Banner */}
-              <div className="rounded-[4px] bg-white border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-[#080C17] border border-white/20 p-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[#1B1954] truncate">
+                  <div className="text-sm font-semibold text-white truncate">
                     {selectedLocation.label}
                   </div>
-                  <div className="text-[11px] font-mono text-slate-500">
+                  <div className="text-[11px] font-mono text-slate-400">
                     {formatCoordShort(selectedLocation.lat, selectedLocation.lon)} · Geomag{' '}
                     {Math.abs(visibilityReport.geomagLat).toFixed(1)}°
                     {visibilityReport.geomagLat >= 0 ? 'N' : 'S'}
                   </div>
                 </div>
                 <span
-                  className={`px-2.5 py-1 rounded-full border text-[11px] font-bold ${verdictBadgeClass}`}
+                  className={`text-xs font-mono font-semibold uppercase tracking-[0.1em] ${verdictTextClass}`}
                 >
                   {visibilityReport.verdict}
                 </span>
@@ -750,75 +747,75 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
 
               {/* 4-Metric Visibility Readout Grid */}
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="rounded-[4px] bg-white border border-slate-200 p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <Eye className="w-3.5 h-3.5 text-[#D91A8C] shrink-0" />
+                <div className="bg-[#080C17] border border-white/20 p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                    <Eye className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                     <span>Viewing Chance</span>
                   </div>
-                  <div className="mt-1.5 text-2xl font-mono font-bold tabular-nums text-[#1B1954]">
+                  <div className="mt-1.5 text-2xl font-mono font-bold tabular-nums text-white">
                     {visibilityReport.probabilityPct}%
                   </div>
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                  <div className="mt-2 h-1 w-full bg-white/10 overflow-hidden">
                     <div
                       style={{ width: `${Math.max(4, visibilityReport.probabilityPct)}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-[#D91A8C] transition-all duration-300"
+                      className="h-full bg-[#38BDF8] transition-all duration-300"
                     />
                   </div>
                 </div>
 
-                <div className="rounded-[4px] bg-white border border-slate-200 p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <Compass className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+                <div className="bg-[#080C17] border border-white/20 p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                    <Compass className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                     <span>Min Kp Needed</span>
                   </div>
                   <div className="mt-2 space-y-1 text-xs font-mono tabular-nums">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Overhead:</span>
-                      <span className="font-bold text-[#1B1954]">
+                      <span className="text-slate-400">Overhead:</span>
+                      <span className="font-semibold text-white">
                         Kp {visibilityReport.minKpOverhead}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Horizon:</span>
-                      <span className="font-bold text-[#D91A8C]">
+                      <span className="text-slate-400">Horizon:</span>
+                      <span className="font-semibold text-[#38BDF8]">
                         Kp {visibilityReport.minKpHorizon}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-[4px] bg-white border border-slate-200 p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="bg-[#080C17] border border-white/20 p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
                     {visibilityReport.isDarkEnough ? (
-                      <Moon className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <Moon className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                     ) : (
-                      <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <Sun className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                     )}
                     <span>Sky Darkness</span>
                   </div>
-                  <div className="mt-1.5 text-xs sm:text-sm font-bold text-[#1B1954]">
+                  <div className="mt-1.5 text-xs sm:text-sm font-semibold text-white">
                     {visibilityReport.darknessStatus}
                   </div>
-                  <div className="mt-0.5 text-[11px] font-mono text-slate-500">
+                  <div className="mt-0.5 text-[11px] font-mono text-slate-400">
                     Sun alt {visibilityReport.solarAltitudeDeg.toFixed(1)}°
                   </div>
                 </div>
 
-                <div className="rounded-[4px] bg-white border border-slate-200 p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <Clock className="w-3.5 h-3.5 text-[#D91A8C] shrink-0" />
+                <div className="bg-[#080C17] border border-white/20 p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                    <Clock className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                     <span>Peak Window</span>
                   </div>
-                  <div className="mt-1.5 text-xs font-mono font-bold text-[#1B1954] leading-snug">
+                  <div className="mt-1.5 text-xs font-mono font-semibold text-white leading-snug">
                     {visibilityReport.peakWindowLocal}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500">Near magnetic midnight</div>
+                  <div className="mt-0.5 text-[11px] text-slate-400">Near magnetic midnight</div>
                 </div>
               </div>
 
-              {/* Soft Pink/Magenta Quick Hotspot Pill Tags (matching reference card tags) */}
+              {/* Quick Aurora Hotspots */}
               <div className="pt-1">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-slate-400 mb-2">
                   Quick Aurora Hotspots
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -838,10 +835,10 @@ export function AuroraMapPanel({ data }: AuroraMapPanelProps) {
                         key={city.name}
                         type="button"
                         onClick={() => handleSelectCity(city)}
-                        className={`min-h-[34px] px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`min-h-[36px] px-3 border text-xs font-semibold transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#D91A8C] text-white shadow-sm'
-                            : 'bg-[#F8D0EA] text-[#9E1265] hover:bg-[#F3B5DD]'
+                            ? 'bg-[#38BDF8] border-[#38BDF8] text-black'
+                            : 'bg-[#080C17] border-white/25 text-slate-300 hover:border-[#38BDF8] hover:text-white'
                         }`}
                       >
                         {city.name}

@@ -57,22 +57,18 @@ function formatUtcFull(iso: string): string {
   return `${d.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 }
 
-function getRScaleBadgeClasses(rScale: number): string {
-  if (rScale >= 4) return 'bg-rose-600 text-white';
-  if (rScale >= 3) return 'bg-red-600 text-white';
-  if (rScale >= 1) return 'bg-amber-500 text-slate-950';
-  return 'bg-[#F8D0EA] text-[#9E1265]';
+function getRScaleTextClasses(rScale: number): string {
+  if (rScale >= 4) return 'text-rose-400';
+  if (rScale >= 3) return 'text-red-400';
+  if (rScale >= 1) return 'text-amber-300';
+  return 'text-[#38BDF8]';
 }
 
-function getMagClassBadge(magClass: string): string {
+function getMagClassText(magClass: string): string {
   const lower = magClass.toLowerCase();
-  if (lower.includes('delta')) {
-    return 'bg-[#F8D0EA] text-[#9E1265] border-[#E89CC9]';
-  }
-  if (lower.includes('gamma')) {
-    return 'bg-amber-100 text-amber-900 border-amber-300';
-  }
-  return 'bg-indigo-50 text-[#1B1954] border-indigo-200';
+  if (lower.includes('delta')) return 'text-rose-300';
+  if (lower.includes('gamma')) return 'text-amber-300';
+  return 'text-[#38BDF8]';
 }
 
 export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
@@ -141,114 +137,106 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
   const activeClass = activePoint ? classifyXrayFlux(activePoint.flux) : null;
 
   return (
-    <section aria-labelledby="solar-flares-heading" className="space-y-5 min-w-0">
-      {/* Top Luminous White 4-Column Status Hero Card */}
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-cyan-300/75 shadow-[0_-4px_24px_rgba(34,211,238,0.28),0_12px_32px_rgba(217,26,140,0.2),0_18px_38px_rgba(7,6,36,0.48)] overflow-hidden">
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+    <section aria-labelledby="solar-flares-heading" className="space-y-6 min-w-0">
+      {/* Top 4-Column Status Card */}
+      <div className="cosmic-card overflow-hidden">
+        <div className="px-4 sm:px-6 py-4 border-b border-white/20 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 via-indigo-500 to-[#D91A8C] text-white inline-flex items-center justify-center shadow-sm shrink-0">
-              <Sun className="w-5 h-5" />
-            </span>
+            <Sun className="w-5 h-5 text-[#38BDF8] shrink-0" />
             <div className="min-w-0">
               <h2
                 id="solar-flares-heading"
-                className="text-base sm:text-lg font-bold text-[#1B1954] tracking-tight"
+                className="font-display text-lg sm:text-xl font-bold text-white"
               >
                 Solar Flare Alerts &amp; X-Ray Flux Monitor
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 GOES-16/18 Primary Long-Channel (0.1–0.8 nm) Solar Irradiance
               </p>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F8D0EA] text-[#9E1265] text-xs font-mono font-semibold tabular-nums">
-            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D91A8C] opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D91A8C]" />
-            </span>
-            <span>{formatUtcFull(data.latestFlare.timestamp)}</span>
-          </div>
+          <span className="text-xs font-mono text-[#38BDF8] tabular-nums">
+            {formatUtcFull(data.latestFlare.timestamp)}
+          </span>
         </div>
 
-        {/* 4-Column Divided Feature Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/20">
           <div className="p-4 text-center flex flex-col items-center">
-            <Radio className="w-5 h-5 text-cyan-600 mb-1.5" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <Radio className="w-4 h-4 text-[#38BDF8] mb-1.5" />
+            <span className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
               NOAA Radio Scale
             </span>
-            <div className="mt-2 flex items-center gap-1.5">
+            <div className="mt-2 flex items-baseline gap-2">
               <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-bold tabular-nums ${getRScaleBadgeClasses(
+                className={`text-lg font-mono font-bold tabular-nums ${getRScaleTextClasses(
                   data.latestFlare.rScale
                 )}`}
               >
                 R{data.latestFlare.rScale}
               </span>
-              <span className="text-sm font-bold text-[#1B1954]">
+              <span className="text-sm font-semibold text-white">
                 {data.latestFlare.rText}
               </span>
             </div>
           </div>
 
           <div className="p-4 text-center flex flex-col items-center">
-            <Flame className="w-5 h-5 text-[#D91A8C] mb-1.5" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <Flame className="w-4 h-4 text-[#38BDF8] mb-1.5" />
+            <span className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
               Current X-Ray Class
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
-              <span className="text-2xl font-mono font-bold tabular-nums text-[#1B1954]">
+              <span className="text-2xl font-mono font-bold tabular-nums text-white">
                 {data.latestFlare.label}
               </span>
-              <span className="text-xs font-semibold text-slate-500">
+              <span className="text-xs text-slate-400">
                 {data.latestFlare.letter}-Class
               </span>
             </div>
           </div>
 
           <div className="p-4 text-center flex flex-col items-center">
-            <Zap className="w-5 h-5 text-amber-500 mb-1.5" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <Zap className="w-4 h-4 text-amber-300 mb-1.5" />
+            <span className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
               24H Peak Flare
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
-              <span className="text-2xl font-mono font-bold tabular-nums text-[#D91A8C]">
+              <span className="text-2xl font-mono font-bold tabular-nums text-[#38BDF8]">
                 {data.latestFlare.peak24hLabel}
               </span>
-              <span className="text-[11px] font-mono text-slate-500">Peak</span>
+              <span className="text-[11px] font-mono text-slate-400">Peak</span>
             </div>
           </div>
 
           <div className="p-4 text-center flex flex-col items-center">
-            <Activity className="w-5 h-5 text-indigo-600 mb-1.5" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <Activity className="w-4 h-4 text-[#38BDF8] mb-1.5" />
+            <span className="text-[11px] uppercase tracking-[0.14em] text-slate-400">
               Peak Flux Reading
             </span>
-            <p className="mt-2 text-xs sm:text-sm font-mono font-bold tabular-nums text-[#1B1954] truncate max-w-full">
+            <p className="mt-2 text-xs sm:text-sm font-mono font-bold tabular-nums text-white truncate max-w-full">
               {formatScientificFlux(data.latestFlare.peak24hFlux)}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Interactive X-Ray Flux Graph White Card */}
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-4 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+      {/* Interactive X-Ray Flux Graph Card */}
+      <div className="cosmic-card p-4 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-base font-bold text-[#1B1954]">
+            <h3 className="font-display text-lg font-bold text-white">
               GOES Solar X-Ray Flux (Log Scale)
             </h3>
-            <p className="text-xs text-slate-500">
-              Tap or drag across the curve to inspect flare magnitude and UTC timestamp
+            <p className="text-xs text-slate-400">
+              Hover or drag across the curve to inspect flare magnitude and UTC timestamp
             </p>
           </div>
 
-          {/* Magenta Active Timeframe Pill Toggles (44px touch targets) */}
           <div
             role="group"
             aria-label="X-Ray flux timeframe"
-            className="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 p-1 self-start sm:self-auto"
+            className="inline-flex items-center gap-1 self-start sm:self-auto"
           >
             {TIMEFRAMES.map((tf) => {
               const active = timeframe === tf.id;
@@ -261,10 +249,10 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                     setHoverIdx(null);
                   }}
                   aria-pressed={active}
-                  className={`min-h-[40px] sm:min-h-[34px] min-w-[54px] px-3.5 rounded-full text-xs font-mono font-bold transition-colors cursor-pointer ${
+                  className={`min-h-[40px] min-w-[54px] px-3.5 border text-xs font-mono font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#D91A8C] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#1B1954] hover:bg-white'
+                      ? 'bg-[#38BDF8] text-black border-[#38BDF8]'
+                      : 'bg-[#070B16]/90 text-slate-300 border-white/25 hover:text-white hover:border-[#38BDF8]'
                   }`}
                 >
                   {tf.label}
@@ -274,26 +262,20 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
           </div>
         </div>
 
-        {/* Active Inspection Strip */}
         {activePoint && activeClass && (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-[4px] bg-slate-50 border border-slate-200 text-xs font-mono tabular-nums">
-            <div className="flex items-center gap-2.5">
-              <span className="text-slate-500">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#070B16]/90 border border-white/20 text-xs font-mono tabular-nums">
+            <div className="flex items-center gap-3">
+              <span className="text-slate-400">
                 {hoverIdx !== null ? 'Selected' : 'Latest'}:
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-bold">
-                {activeClass.label}
-              </span>
-              <span className="text-[#1B1954] font-semibold">
-                {formatScientificFlux(activePoint.flux)}
-              </span>
+              <span className="text-[#38BDF8] font-bold">{activeClass.label}</span>
+              <span className="text-white">{formatScientificFlux(activePoint.flux)}</span>
             </div>
-            <span className="text-slate-500">{formatUtcFull(activePoint.timestamp)}</span>
+            <span className="text-slate-400">{formatUtcFull(activePoint.timestamp)}</span>
           </div>
         )}
 
-        {/* Dark Deep-Indigo Chart Stage Framed Inside Crisp White Card */}
-        <div className="w-full overflow-hidden rounded-[4px] bg-[#0B0F29] border border-indigo-950/80">
+        <div className="w-full overflow-hidden bg-[#070B16]/90 border border-white/20">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${CHART_W} ${CHART_H}`}
@@ -306,9 +288,9 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
           >
             <defs>
               <linearGradient id="xrayAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.34" />
-                <stop offset="65%" stopColor="#D91A8C" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#0B0F29" stopOpacity="0.01" />
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.3" />
+                <stop offset="65%" stopColor="#9333EA" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#000000" stopOpacity="0.01" />
               </linearGradient>
               <linearGradient id="xrayStrokeGrad" x1="0" y1="1" x2="0" y2="0">
                 <stop offset="0%" stopColor="#10B981" />
@@ -337,7 +319,7 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                     x={PAD_L - 8}
                     y={y + 4}
                     textAnchor="end"
-                    fill="#A5B4FC"
+                    fill="#94A3B8"
                     fontSize="10"
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                   >
@@ -363,7 +345,7 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
               x2={CHART_W - PAD_R}
               y1={CHART_H - PAD_B}
               y2={CHART_H - PAD_B}
-              stroke="#312E81"
+              stroke="rgba(216,167,232,0.28)"
               strokeWidth="1"
             />
 
@@ -374,8 +356,7 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                   x2={t.x}
                   y1={PAD_T}
                   y2={CHART_H - PAD_B}
-                  stroke="#312E81"
-                  strokeOpacity="0.45"
+                  stroke="rgba(216,167,232,0.14)"
                   strokeWidth="1"
                 />
                 <text
@@ -388,7 +369,7 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                         ? 'end'
                         : 'middle'
                   }
-                  fill="#A5B4FC"
+                  fill="#94A3B8"
                   fontSize="10"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
@@ -418,8 +399,8 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                   x2={activeCoord.x}
                   y1={PAD_T}
                   y2={CHART_H - PAD_B}
-                  stroke="#E2E8F0"
-                  strokeOpacity="0.4"
+                  stroke="#38BDF8"
+                  strokeOpacity="0.45"
                   strokeDasharray="3 3"
                   strokeWidth="1"
                 />
@@ -427,41 +408,35 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                   cx={activeCoord.x}
                   cy={activeCoord.y}
                   r="5.5"
-                  fill="#0B0F29"
-                  stroke="#22D3EE"
+                  fill="#000000"
+                  stroke="#38BDF8"
                   strokeWidth="2.2"
                 />
-                <circle cx={activeCoord.x} cy={activeCoord.y} r="2.2" fill="#F472B6" />
+                <circle cx={activeCoord.x} cy={activeCoord.y} r="2.2" fill="#FFFFFF" />
               </g>
             )}
           </svg>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 font-semibold">
-            C-Class (10⁻⁶)
-          </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
-            M-Class (10⁻⁵ · R1–R2)
-          </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] font-semibold">
-            X-Class (10⁻⁴ · R3–R5)
-          </span>
+        <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-400">
+          <span className="text-cyan-300">C-Class (10⁻⁶)</span>
+          <span className="text-amber-300">M-Class (10⁻⁵ · R1–R2)</span>
+          <span className="text-rose-400">X-Class (10⁻⁴ · R3–R5)</span>
         </div>
       </div>
 
-      {/* Active Sunspot Regions White Card */}
-      <div className="rounded-[4px] bg-white text-[#1B1954] border border-white/90 shadow-[0_14px_34px_rgba(7,6,36,0.48)] p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+      {/* Active Sunspot Regions Card */}
+      <div className="cosmic-card p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/20">
           <div>
-            <h3 className="text-base font-bold text-[#1B1954]">
+            <h3 className="font-display text-lg font-bold text-white">
               Active Sunspot Regions &amp; 24H Flare Probabilities
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               Magnetic complexity (Hale classification) and forecast solar flare likelihood
             </p>
           </div>
-          <span className="px-2.5 py-0.5 rounded-full bg-[#F8D0EA] text-[#9E1265] text-xs font-mono font-bold tabular-nums shrink-0">
+          <span className="text-xs font-mono text-[#38BDF8] tabular-nums shrink-0">
             {data.activeRegions.length} Regions
           </span>
         </div>
@@ -470,7 +445,7 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-white/20 text-[11px] font-mono uppercase tracking-wider text-slate-400">
                 <th className="py-2.5 pr-3">Region</th>
                 <th className="py-2.5 px-3">Location</th>
                 <th className="py-2.5 px-3">Magnetic Class</th>
@@ -480,34 +455,28 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
                 <th className="py-2.5 pl-3 text-right">X-Flare</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-sm">
+            <tbody className="divide-y divide-white/15 text-sm">
               {data.activeRegions.map((reg) => (
-                <tr key={reg.region} className="hover:bg-indigo-50/50 transition-colors">
-                  <td className="py-3 pr-3 font-mono font-bold text-[#1B1954]">
+                <tr key={reg.region} className="hover:bg-white/[0.03] transition-colors">
+                  <td className="py-3 pr-3 font-mono font-bold text-white">
                     {reg.region}
                   </td>
-                  <td className="py-3 px-3 font-mono text-xs text-slate-600">
+                  <td className="py-3 px-3 font-mono text-xs text-slate-400">
                     {reg.location}
                   </td>
-                  <td className="py-3 px-3">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-xs font-semibold ${getMagClassBadge(
-                        reg.magClass
-                      )}`}
-                    >
-                      {reg.magClass}
-                    </span>
+                  <td className={`py-3 px-3 text-xs font-semibold ${getMagClassText(reg.magClass)}`}>
+                    {reg.magClass}
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-700 font-medium">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-300">
                     {reg.spotCount}
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-cyan-700 font-bold">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-cyan-300 font-semibold">
                     {reg.cProb}%
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-amber-600 font-bold">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-amber-300 font-semibold">
                     {reg.mProb}%
                   </td>
-                  <td className="py-3 pl-3 text-right font-mono tabular-nums text-[#D91A8C] font-bold">
+                  <td className="py-3 pl-3 text-right font-mono tabular-nums text-[#38BDF8] font-semibold">
                     {reg.xProb}%
                   </td>
                 </tr>
@@ -521,46 +490,42 @@ export function SolarFlarePanel({ data }: SolarFlarePanelProps) {
           {data.activeRegions.map((reg) => (
             <div
               key={reg.region}
-              className="rounded-[4px] bg-slate-50 border border-slate-200 p-3.5 space-y-2.5"
+              className="bg-[#070B16]/90 border border-white/20 p-3.5 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-[#1B1954] text-sm">
+                  <span className="font-mono font-bold text-white text-sm">
                     {reg.region}
                   </span>
-                  <span className="font-mono text-xs text-slate-500">{reg.location}</span>
+                  <span className="font-mono text-xs text-slate-400">{reg.location}</span>
                 </div>
-                <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${getMagClassBadge(
-                    reg.magClass
-                  )}`}
-                >
+                <span className={`text-[11px] font-semibold ${getMagClassText(reg.magClass)}`}>
                   {reg.magClass}
                 </span>
               </div>
 
               <div className="grid grid-cols-3 gap-2 pt-1">
-                <div className="rounded-[4px] bg-white border border-slate-200 px-2.5 py-2 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="bg-[#080C17] border border-white/15 px-2.5 py-2 text-center">
+                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
                     C-Class
                   </div>
-                  <div className="text-sm font-mono font-bold tabular-nums text-cyan-700">
+                  <div className="text-sm font-mono font-bold tabular-nums text-cyan-300">
                     {reg.cProb}%
                   </div>
                 </div>
-                <div className="rounded-[4px] bg-white border border-slate-200 px-2.5 py-2 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="bg-[#080C17] border border-white/15 px-2.5 py-2 text-center">
+                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
                     M-Class
                   </div>
-                  <div className="text-sm font-mono font-bold tabular-nums text-amber-600">
+                  <div className="text-sm font-mono font-bold tabular-nums text-amber-300">
                     {reg.mProb}%
                   </div>
                 </div>
-                <div className="rounded-[4px] bg-white border border-slate-200 px-2.5 py-2 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="bg-[#080C17] border border-white/15 px-2.5 py-2 text-center">
+                  <div className="text-[10px] uppercase tracking-wider text-slate-400">
                     X-Class
                   </div>
-                  <div className="text-sm font-mono font-bold tabular-nums text-[#D91A8C]">
+                  <div className="text-sm font-mono font-bold tabular-nums text-[#38BDF8]">
                     {reg.xProb}%
                   </div>
                 </div>

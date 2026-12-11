@@ -103,6 +103,7 @@ export const SPACE_IMAGES = {
   galaxyPrimarySpiral: '/src/assets/images/galaxy_primary_spiral_1796461513679.jpg',
   galaxyCompanionSpiral: '/src/assets/images/galaxy_companion_spiral_1796461516407.jpg',
   deepCosmicStarfield: '/src/assets/images/deep_cosmic_starfield_1796461516661.jpg',
+  deepSpacePanorama: '/src/assets/images/deep_space_panorama_1796979975575.jpg',
   voyagerInterstellar: '/src/assets/images/topic_voyager_interstellar_1796462240642.jpg',
   oceanMoonEuropa: '/src/assets/images/topic_ocean_moon_europa_1796462242731.jpg',
   cometAsteroid: '/src/assets/images/topic_comet_asteroid_1796462243080.jpg',

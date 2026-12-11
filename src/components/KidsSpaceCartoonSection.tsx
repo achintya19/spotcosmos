@@ -537,11 +537,11 @@ export function KidsSpaceCartoonSection({
       }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Comic-Book Header Banner */}
-        <div className="rounded-2xl border-2 border-[#FACC15]/70 bg-[#121B3A]/95 p-6 sm:p-8 shadow-[6px_6px_0_rgba(0,0,0,0.65)] mb-8">
+        {/* Editorial Header Banner */}
+        <div className="cosmic-card-glow p-6 sm:p-8 mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#FACC15]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#CCFF00]">
                 <Rocket className="w-4 h-4" />
                 <span>Junior Space Club · Fun Zone for School Students</span>
               </div>
@@ -551,7 +551,7 @@ export function KidsSpaceCartoonSection({
               >
                 Cartoon Solar System &amp; Cosmic Comic Academy
               </HeadingTag>
-              <p className="text-sm sm:text-base text-slate-200 mt-2.5 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#DBE6F0] mt-2.5 leading-relaxed">
                 Meet our talking cartoon planets, read quick 3-panel space science comics, and
                 test your astronaut brain in the Space Cadet Quiz!
               </p>
@@ -561,7 +561,7 @@ export function KidsSpaceCartoonSection({
             <div
               role="tablist"
               aria-label="Junior Space Club activities"
-              className="flex flex-wrap items-center gap-2 shrink-0"
+              className="nav-tab-bar shrink-0 max-w-full overflow-x-auto no-scrollbar"
             >
               {(
                 [
@@ -579,13 +579,9 @@ export function KidsSpaceCartoonSection({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
-                      isSelected
-                        ? 'bg-[#FACC15] text-slate-950 border-slate-950 shadow-[3px_3px_0_#020617]'
-                        : 'bg-[#0C132B] text-slate-200 border-white/20 hover:border-[#FACC15]/70 hover:text-white'
-                    }`}
+                    className="nav-tab-item"
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
+                    <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#CCFF00]' : 'text-white/60'}`} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -607,10 +603,8 @@ export function KidsSpaceCartoonSection({
                     type="button"
                     onClick={() => setSelectedPlanetId(planet.id)}
                     aria-pressed={isSelected}
-                    className={`group rounded-2xl border-2 p-2.5 flex flex-col items-center text-center transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#1A2652] border-[#FACC15] shadow-[4px_4px_0_#020617] -translate-y-1'
-                        : 'bg-[#0E1630]/92 border-white/15 hover:border-sky-400/70 hover:-translate-y-0.5'
+                    className={`cosmic-card card-interactive group p-2.5 flex flex-col items-center text-center cursor-pointer ${
+                      isSelected ? '!border-[#CCFF00] -translate-y-1' : ''
                     }`}
                   >
                     <CartoonPlanetSvg
@@ -627,11 +621,11 @@ export function KidsSpaceCartoonSection({
             </div>
 
             {/* Big Comic Spotlight Stage for the Selected Cartoon Planet */}
-            <div className="rounded-2xl border-2 border-white/20 bg-[#101836]/95 p-6 sm:p-8 shadow-[6px_6px_0_rgba(0,0,0,0.65)] grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <div className="cosmic-card-glow p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               {/* Left 5 Columns: Expressive Cartoon Character + Speech Bubble */}
               <div className="lg:col-span-5 flex flex-col items-center text-center">
                 {/* Comic Speech Bubble */}
-                <div className="relative w-full rounded-2xl border-2 border-slate-950 bg-white text-slate-950 p-4 shadow-[4px_4px_0_#020617] text-left mb-5">
+                <div className="relative w-full rounded-none border-2 border-white bg-white text-[#132234] p-4 shadow-[0_12px_28px_rgba(3,10,20,0.45)] text-left mb-5">
                   <p className="text-sm font-semibold leading-relaxed">
                     “{activePlanet.speechBubble}”
                   </p>
@@ -665,10 +659,10 @@ export function KidsSpaceCartoonSection({
 
               {/* Right 7 Columns: Kid-Friendly Fact Cards & Stats */}
               <div className="lg:col-span-7 space-y-4">
-                {/* Superpower & Cool Fact Comic Callouts */}
+                {/* Superpower & Cool Fact Callouts */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-xl border-2 border-sky-400/50 bg-[#0B1228] p-4 shadow-[3px_3px_0_#020617]">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                  <div className="cosmic-card p-4">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#C7DCEB]">
                       Planet Superpower
                     </div>
                     <p className="text-sm text-white font-medium mt-1.5 leading-relaxed">
@@ -676,8 +670,8 @@ export function KidsSpaceCartoonSection({
                     </p>
                   </div>
 
-                  <div className="rounded-xl border-2 border-[#FACC15]/55 bg-[#0B1228] p-4 shadow-[3px_3px_0_#020617]">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#FACC15]">
+                  <div className="cosmic-card p-4">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">
                       Size Imagination Trick
                     </div>
                     <p className="text-sm text-white font-medium mt-1.5 leading-relaxed">
@@ -687,43 +681,43 @@ export function KidsSpaceCartoonSection({
                 </div>
 
                 {/* Whoa! Mind-Blowing Fact Box */}
-                <div className="rounded-xl border-2 border-emerald-400/50 bg-[#0A1D24] p-4 shadow-[3px_3px_0_#020617]">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                <div className="cosmic-card p-4">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">
                     Whoa! Mind-Blowing Space Fact
                   </div>
-                  <p className="text-sm text-slate-100 mt-1.5 leading-relaxed">
+                  <p className="text-sm text-white mt-1.5 leading-relaxed">
                     {activePlanet.coolFact}
                   </p>
                 </div>
 
                 {/* Clean Tabular School Quick Stats */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums">
-                  <div className="rounded-xl border border-white/15 bg-[#0B1228] p-3">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <div className="border border-white/40 bg-[#14273A]/90 p-3">
+                    <div className="text-[10px] uppercase tracking-wider text-[#C7DCEB]">
                       1 Day
                     </div>
                     <div className="text-sm font-bold text-white mt-1">
                       {activePlanet.stats.dayLength}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/15 bg-[#0B1228] p-3">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <div className="border border-white/40 bg-[#14273A]/90 p-3">
+                    <div className="text-[10px] uppercase tracking-wider text-[#C7DCEB]">
                       1 Year
                     </div>
                     <div className="text-sm font-bold text-white mt-1">
                       {activePlanet.stats.yearLength}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/15 bg-[#0B1228] p-3">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <div className="border border-white/40 bg-[#14273A]/90 p-3">
+                    <div className="text-[10px] uppercase tracking-wider text-[#C7DCEB]">
                       Moons
                     </div>
                     <div className="text-sm font-bold text-white mt-1">
                       {activePlanet.stats.moons}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/15 bg-[#0B1228] p-3">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <div className="border border-white/40 bg-[#14273A]/90 p-3">
+                    <div className="text-[10px] uppercase tracking-wider text-[#C7DCEB]">
                       Weather
                     </div>
                     <div className="text-sm font-bold text-white mt-1">
@@ -734,12 +728,12 @@ export function KidsSpaceCartoonSection({
 
                 {/* Action Link to Explore the 3D Solar System */}
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#DBE6F0]">
                     Want to see {activePlanet.name.split(' ').slice(-1)[0]} moving in 3D space?
                   </p>
                   <a
                     href={ROUTES.solarSystem3D}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border-2 border-slate-950 bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-bold shadow-[3px_3px_0_#020617] transition-colors"
+                    className="cosmic-cta-magenta"
                   >
                     <Compass className="w-3.5 h-3.5" />
                     <span>Fly in 3D Solar System</span>
@@ -763,38 +757,36 @@ export function KidsSpaceCartoonSection({
                     key={ep.id}
                     type="button"
                     onClick={() => setActiveEpisodeId(ep.id)}
-                    className={`px-4 py-2.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#1A2652] border-[#FACC15] text-white shadow-[3px_3px_0_#020617]'
-                        : 'bg-[#0E1630]/90 border-white/15 text-slate-300 hover:border-white/35 hover:text-white'
+                    className={`cosmic-card card-interactive px-4 py-2.5 text-left cursor-pointer ${
+                      isSelected ? '!border-[#CCFF00]' : ''
                     }`}
                   >
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#FACC15]">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#CCFF00]">
                       {ep.badge}
                     </div>
-                    <div className="font-display text-sm font-bold mt-0.5">{ep.title}</div>
+                    <div className="font-display text-sm font-bold text-white mt-0.5">{ep.title}</div>
                   </button>
                 );
               })}
             </div>
 
             {/* 3-Panel Illustrated Comic Strip */}
-            <div className="rounded-2xl border-2 border-white/20 bg-[#101836]/95 p-6 shadow-[6px_6px_0_rgba(0,0,0,0.65)]">
+            <div className="cosmic-card-glow p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                   {activeEpisode.title}
                 </h3>
-                <span className="text-xs font-mono text-sky-300">{activeEpisode.badge}</span>
+                <span className="text-xs font-mono text-[#CCFF00]">{activeEpisode.badge}</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {activeEpisode.panels.map((panel) => (
                   <div
                     key={panel.panelNumber}
-                    className="rounded-xl border-2 border-slate-950 bg-[#18244D] p-4 shadow-[4px_4px_0_#020617] flex flex-col justify-between gap-3"
+                    className="cosmic-card p-4 flex flex-col justify-between gap-3"
                   >
                     <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#FACC15] mb-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#CCFF00] mb-2">
                         {panel.panelNumber}
                       </div>
                       <ComicPanelArt scene={panel.scene} />
@@ -802,14 +794,14 @@ export function KidsSpaceCartoonSection({
                         {panel.caption}
                       </p>
                     </div>
-                    <div className="rounded-lg border-2 border-slate-950 bg-white text-slate-950 px-3 py-2 text-xs font-bold leading-snug">
+                    <div className="rounded-none border border-white bg-white text-[#132234] px-3 py-2 text-xs font-bold leading-snug">
                       {panel.speech}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 rounded-xl border-2 border-emerald-400/50 bg-[#0A1D24] px-4 py-3 text-sm text-emerald-100 font-medium">
+              <div className="mt-6 border border-white/40 bg-[#14273A]/90 px-4 py-3 text-sm text-white font-medium">
                 {activeEpisode.takeaway}
               </div>
             </div>
@@ -818,22 +810,22 @@ export function KidsSpaceCartoonSection({
 
         {/* TAB 3: INTERACTIVE SPACE CADET QUIZ */}
         {activeTab === 'quiz' && (
-          <div className="rounded-2xl border-2 border-white/20 bg-[#101836]/95 p-6 sm:p-8 shadow-[6px_6px_0_rgba(0,0,0,0.65)] max-w-3xl mx-auto">
+          <div className="cosmic-card-glow p-6 sm:p-8 max-w-3xl mx-auto">
             {quizFinished ? (
               <div className="text-center py-6">
-                <div className="w-16 h-16 rounded-2xl border-2 border-slate-950 bg-[#FACC15] text-slate-950 flex items-center justify-center mx-auto shadow-[4px_4px_0_#020617]">
+                <div className="w-16 h-16 rounded-none border-2 border-white bg-[#CCFF00] text-[#111111] flex items-center justify-center mx-auto">
                   <Award className="w-9 h-9" />
                 </div>
-                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#FACC15] mt-4">
+                <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#CCFF00] mt-4">
                   Mission Complete!
                 </div>
                 <h3 className="font-display text-3xl font-bold text-white mt-1">
                   Rank Earned: {cadetRank}
                 </h3>
-                <p className="font-mono tabular-nums text-lg text-emerald-300 font-bold mt-2">
+                <p className="font-mono tabular-nums text-lg text-[#CCFF00] font-bold mt-2">
                   Score: {score} / {SPACE_CADET_QUIZ.length}
                 </p>
-                <p className="text-sm text-slate-300 mt-3 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-[#DBE6F0] mt-3 max-w-md mx-auto leading-relaxed">
                   {score >= 5
                     ? 'Amazing cosmic brainpower! You’re ready to pilot a mission past Saturn’s rings!'
                     : 'Great exploring, Space Cadet! Click through the cartoon planets and comics to beat your high score.'}
@@ -842,7 +834,7 @@ export function KidsSpaceCartoonSection({
                   <button
                     type="button"
                     onClick={handleResetQuiz}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-slate-950 bg-[#FACC15] hover:bg-yellow-300 text-slate-950 text-sm font-bold shadow-[3px_3px_0_#020617] transition-colors cursor-pointer"
+                    className="cosmic-cta-magenta cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Play Quiz Again</span>
@@ -850,7 +842,7 @@ export function KidsSpaceCartoonSection({
                   <button
                     type="button"
                     onClick={() => setActiveTab('planets')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-white/20 hover:border-white/40 text-white text-sm font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[40px] px-5 py-2 rounded-none border border-white/50 hover:border-white text-white text-xs font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer"
                   >
                     <span>Meet the Planets</span>
                   </button>

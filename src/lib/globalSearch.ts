@@ -2,6 +2,7 @@ import { CELESTIAL_BODY_TYPES } from '../data/celestialBodiesData';
 import { CHRONICLE_ERAS, HUMAN_SPACE_MILESTONES } from '../data/humanChronicleData';
 import { CARTOON_PLANETS, COMIC_EPISODES, SPACE_CADET_QUIZ } from '../data/kidsSpaceData';
 import { SPACE_MISSIONS } from '../data/missionsData';
+import { SCALE_MILESTONES } from '../data/scaleOfSpaceData';
 import { SOLAR_BODIES_3D } from '../data/solarSystem3DData';
 import {
   CELESTIAL_BODIES,
@@ -114,6 +115,34 @@ function buildGlobalSearchIndex(): GlobalSearchItem[] {
 
   // 1. Core Portal Pages & Interactive Tools
   items.push(
+    makeItem(
+      {
+        id: 'page-scale-of-space',
+        title: 'Scale of Space — Proton to Observable Universe',
+        subtitle:
+          'Interactive logarithmic depth zoom across 42 orders of magnitude with live light travel time & 50 real-life milestones',
+        pageLabel: 'Scale of Space',
+        kindLabel: 'Interactive Page',
+        group: 'page',
+        accentTone: 'sky',
+        action: { type: 'navigate', href: ROUTES.scaleOfSpace },
+      },
+      [
+        'scale of space',
+        'size of space',
+        'powers of ten',
+        'logarithmic',
+        'zoom',
+        'proton',
+        'observable universe',
+        'laniakea',
+        'pillars of creation',
+        'ton 618',
+        'sagittarius a',
+        'light travel time',
+      ],
+      22
+    ),
     makeItem(
       {
         id: 'page-solar-3d',
@@ -878,6 +907,26 @@ function buildGlobalSearchIndex(): GlobalSearchItem[] {
         },
         [evt.date, evt.category, evt.agency, evt.location, evt.summary, 'launch', 'event', 'schedule'],
         11
+      )
+    );
+  }
+
+  // 12. Scale of Space Milestones (Deep-link directly to object scale on /scale-of-space/)
+  for (const ms of SCALE_MILESTONES) {
+    items.push(
+      makeItem(
+        {
+          id: `scale-ms-${ms.id}`,
+          title: `${ms.name} (${ms.displayDiameter})`,
+          subtitle: ms.shortDescription,
+          pageLabel: 'Scale of Space',
+          kindLabel: ms.realmLabel,
+          group: 'page',
+          accentTone: 'sky',
+          action: { type: 'navigate', href: `${ROUTES.scaleOfSpace}?object=${ms.id}` },
+        },
+        [ms.realmLabel, ms.displayDiameter, ms.massOrComposition, ms.comparisonFact, 'scale of space', 'size'],
+        10
       )
     );
   }
