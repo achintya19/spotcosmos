@@ -22,6 +22,7 @@ import {
   type SpaceMyth,
 } from '../data/spaceMythsData';
 import { OuterSpacePageBanner } from './OuterSpacePageBanner';
+import { ResilientImage } from './ResilientImage';
 
 type ViewMode = 'reads' | 'quiz';
 type QuizGuess = 'busted' | 'partial';
@@ -182,7 +183,7 @@ export function SpaceMythsPage() {
     <div className="bg-[#070B16]/90 text-white min-h-screen pb-20">
       <OuterSpacePageBanner
         title="Space Myths"
-        subtitle="Eighteen classic space myths tested against real physics, orbital mechanics, and spacecraft data."
+        subtitle="Twenty-four classic space myths tested against real physics, verified facts, and copyright-free space imagery."
         headingId="space-myths-heading"
       />
 
@@ -255,39 +256,57 @@ export function SpaceMythsPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-[#070B16]/70 p-6 sm:p-8 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-white/20">
-              <div className="space-y-1.5">
-                <p className="text-xs font-mono tracking-wider text-[#38BDF8]">KEY PROOF</p>
-                {spotlightRevealed ? (
-                  <>
-                    <div className="flex items-baseline gap-2 pt-1">
-                      <span className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-white">
-                        {spotlightMyth.keyMetricValue}
-                      </span>
-                      <span className="text-xs font-mono text-[#38BDF8]">
-                        {spotlightMyth.keyMetricUnit}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
-                      {spotlightMyth.keyMetricContext}
-                    </p>
-                  </>
-                ) : (
-                  <div className="pt-2 space-y-2">
-                    <p className="font-mono text-2xl font-bold text-slate-500">? ? ?</p>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Reveal the verdict to inspect the measurement behind this myth.
-                    </p>
-                  </div>
-                )}
+            <div className="lg:col-span-4 bg-[#070B16]/75 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/20">
+              <div className="relative h-44 w-full overflow-hidden bg-[#070B16]/90 border-b border-white/15">
+                <ResilientImage
+                  src={spotlightMyth.image}
+                  alt={spotlightMyth.imageAlt}
+                  fallbackTitle={spotlightMyth.categoryLabel}
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                />
+                <span className="absolute bottom-2 left-3.5 text-[10.5px] font-mono text-slate-200">
+                  Royalty-Free Science Visual
+                </span>
               </div>
 
-              <div className="pt-4 border-t border-white/15">
-                <p className="text-xs text-slate-400">
-                  {spotlightRevealed
-                    ? spotlightMyth.takeaway
-                    : 'Every myth card includes a verified physical constant.'}
-                </p>
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-mono tracking-wider text-[#CCFF00]">KEY PROOF</p>
+                  {spotlightRevealed ? (
+                    <>
+                      <div className="flex items-baseline gap-2 pt-1">
+                        <span className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-white">
+                          {spotlightMyth.keyMetricValue}
+                        </span>
+                        <span className="text-xs font-mono text-[#38BDF8]">
+                          {spotlightMyth.keyMetricUnit}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#E6EFF7] leading-relaxed pt-1">
+                        {spotlightMyth.keyMetricContext}
+                      </p>
+                    </>
+                  ) : (
+                    <div className="pt-2 space-y-2">
+                      <p className="font-mono text-2xl font-bold text-slate-500">? ? ?</p>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        Reveal the verdict to inspect the measurement and bonus fact behind this myth.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-4 border-t border-white/15">
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {spotlightRevealed
+                      ? spotlightMyth.bonusFact
+                      : 'Every myth card includes a verified measurement, bonus space fact, and visual.'}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -447,29 +466,42 @@ export function SpaceMythsPage() {
                   key={myth.id}
                   className="cosmic-card flex flex-col justify-between overflow-hidden"
                 >
-                  <div className="p-5 sm:p-6 space-y-4">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-                      <div className="flex items-center gap-1.5 min-w-0 truncate">
-                        <span className="font-mono font-semibold text-[#38BDF8]">
-                          {myth.number}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="truncate">{myth.categoryLabel}</span>
-                      </div>
+                  <div>
+                    <div className="relative h-40 w-full overflow-hidden bg-[#070B16]/90 border-b border-white/15">
+                      <ResilientImage
+                        src={myth.image}
+                        alt={myth.imageAlt}
+                        fallbackTitle={myth.categoryLabel}
+                        className="w-full h-full object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                      />
+                      <div className="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-1.5 min-w-0 truncate text-slate-200">
+                          <span className="font-mono font-semibold text-[#CCFF00]">
+                            {myth.number}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="truncate">{myth.categoryLabel}</span>
+                        </div>
 
-                      {!isQuizLocked && (
-                        <span
-                          className={`inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap shrink-0 ${vm.textClass}`}
-                        >
-                          <VerdictIcon className="w-3.5 h-3.5 shrink-0" />
-                          <span>{vm.label}</span>
-                        </span>
-                      )}
+                        {!isQuizLocked && (
+                          <span
+                            className={`inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap shrink-0 ${vm.textClass}`}
+                          >
+                            <VerdictIcon className="w-3.5 h-3.5 shrink-0" />
+                            <span>{vm.label}</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
 
-                    <h2 className="font-display text-lg font-semibold text-white leading-snug">
-                      “{myth.myth}”
-                    </h2>
+                    <div className="p-5 sm:p-6 space-y-4">
+                      <h2 className="font-display text-lg font-semibold text-white leading-snug">
+                        “{myth.myth}”
+                      </h2>
 
                     {isQuizLocked ? (
                       <div className="space-y-3 pt-1">
@@ -514,18 +546,18 @@ export function SpaceMythsPage() {
                           </div>
                         )}
 
-                        <p className="text-sm font-medium text-[#38BDF8] leading-snug">
+                        <p className="text-sm font-medium text-[#CCFF00] leading-snug">
                           {myth.verdictHeadline}
                         </p>
 
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#E6EFF7] leading-relaxed">
                           {myth.quickTruth}
                         </p>
 
                         {isExpanded && (
                           <div className="pt-2 space-y-3">
                             <div className="bg-[#070B16]/90 border border-white/25 p-4 space-y-1">
-                              <p className="text-[11px] font-mono tracking-wider text-[#38BDF8]">
+                              <p className="text-[11px] font-mono tracking-wider text-[#CCFF00]">
                                 KEY PROOF
                               </p>
                               <div className="flex items-baseline gap-2">
@@ -536,12 +568,21 @@ export function SpaceMythsPage() {
                                   {myth.keyMetricUnit}
                                 </span>
                               </div>
-                              <p className="text-xs text-slate-300 leading-relaxed pt-0.5">
+                              <p className="text-xs text-[#E6EFF7] leading-relaxed pt-0.5">
                                 {myth.keyMetricContext}
                               </p>
                             </div>
 
-                            <div className="space-y-2 text-xs text-slate-300 leading-relaxed">
+                            <div className="bg-[#070B16]/75 border border-white/20 p-3.5 space-y-1">
+                              <p className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#38BDF8]">
+                                Bonus Verified Fact
+                              </p>
+                              <p className="text-xs text-white leading-relaxed">
+                                {myth.bonusFact}
+                              </p>
+                            </div>
+
+                            <div className="space-y-2 text-xs text-[#E6EFF7] leading-relaxed">
                               <p>
                                 <strong className="text-white">Why people believe it:</strong>{' '}
                                 {myth.whyBelieved}
@@ -551,17 +592,20 @@ export function SpaceMythsPage() {
                               </p>
                             </div>
 
-                            <a
-                              href={myth.relatedHref}
-                              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:text-white transition-colors"
-                            >
-                              <span>{myth.relatedLabel}</span>
-                              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                            </a>
+                            <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/15">
+                              <a
+                                href={myth.relatedHref}
+                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CCFF00] hover:text-white transition-colors"
+                              >
+                                <span>{myth.relatedLabel}</span>
+                                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                              </a>
+                            </div>
                           </div>
                         )}
                       </div>
                     )}
+                    </div>
                   </div>
 
                   {!isQuizLocked && (

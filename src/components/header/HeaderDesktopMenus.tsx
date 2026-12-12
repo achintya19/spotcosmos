@@ -35,7 +35,6 @@ export function MissionsDropdownMenu({
   const activeGroup =
     MISSION_DROPDOWN_GROUPS.find((g) => g.id === hoveredGroupId) ??
     MISSION_DROPDOWN_GROUPS[0];
-  const isAmberGroup = activeGroup.accent === 'amber';
 
   return (
     <div
@@ -92,47 +91,41 @@ export function MissionsDropdownMenu({
 
         <div className="col-span-8 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-white/10">
-              <h2 className="font-display text-base font-semibold text-white">
-                {activeGroup.label}
-              </h2>
+            <div className="flex items-start justify-between gap-4 pb-3.5 mb-3.5 border-b border-white/12">
+              <div className="min-w-0">
+                <h2 className="font-display text-base font-semibold text-white">
+                  {activeGroup.label}
+                </h2>
+                <p className="text-xs text-neutral-300 leading-relaxed mt-1 max-w-2xl">
+                  {activeGroup.description}
+                </p>
+              </div>
               <a
                 href={activeGroup.viewAllHref}
-                className={`inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap shrink-0 ${
-                  isAmberGroup
-                    ? 'text-amber-300 hover:text-amber-200'
-                    : 'text-emerald-400 hover:text-emerald-300'
-                }`}
+                className="inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap shrink-0 mt-0.5 text-[#CCFF00] hover:text-white transition-colors"
               >
                 <span>{activeGroup.viewAllLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2.5">
               {activeGroup.items.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
                   role="menuitem"
-                  className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="group flex flex-col justify-between gap-1.5 px-3.5 py-3 border border-white/10 bg-white/[0.02] hover:border-[#CCFF00]/75 hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00]"
                 >
-                  <span
-                    className={`text-sm font-medium text-slate-100 transition-colors ${
-                      isAmberGroup
-                        ? 'group-hover:text-amber-300'
-                        : 'group-hover:text-emerald-300'
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                  <ArrowRight
-                    className={`w-3.5 h-3.5 text-slate-500 shrink-0 ${
-                      isAmberGroup
-                        ? 'group-hover:text-amber-300'
-                        : 'group-hover:text-emerald-400'
-                    }`}
-                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-white group-hover:text-[#CCFF00] transition-colors leading-snug">
+                      {item.label}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#CCFF00] transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" />
+                  </div>
+                  <p className="text-xs text-neutral-300 leading-relaxed">
+                    {item.summary}
+                  </p>
                 </a>
               ))}
             </div>
@@ -154,6 +147,7 @@ const LIVE_SKY_LINKS: {
   page: ActivePage;
   href: string;
   label: string;
+  summary: string;
   activeClass: string;
   idleClass: string;
 }[] = [
@@ -161,6 +155,7 @@ const LIVE_SKY_LINKS: {
     page: 'sky-tonight',
     href: ROUTES.skyTonight,
     label: 'Stargazing & Sky Tonight',
+    summary: 'Tonight’s visible planets, darkness hours, and clear-sky guide.',
     activeClass: 'bg-emerald-500/15 text-emerald-200',
     idleClass: 'text-emerald-300/95 hover:text-emerald-200 hover:bg-emerald-500/10',
   },
@@ -168,6 +163,7 @@ const LIVE_SKY_LINKS: {
     page: 'star-map',
     href: ROUTES.starMap,
     label: 'Interactive Star Map',
+    summary: 'Explore constellations, bright stars, and deep-sky objects live.',
     activeClass: 'bg-sky-500/15 text-sky-200',
     idleClass: 'text-slate-300 hover:text-white hover:bg-white/[0.05]',
   },
@@ -175,6 +171,7 @@ const LIVE_SKY_LINKS: {
     page: 'iss-live',
     href: ROUTES.issLive,
     label: 'ISS Live Tracking',
+    summary: 'Track the International Space Station’s real-time orbit overhead.',
     activeClass: 'bg-emerald-500/15 text-emerald-200',
     idleClass: 'text-slate-300 hover:text-white hover:bg-white/[0.05]',
   },
@@ -182,6 +179,7 @@ const LIVE_SKY_LINKS: {
     page: 'moon-phase',
     href: ROUTES.moonPhase,
     label: 'Moon Phase Live',
+    summary: 'Current lunar illumination, cycle age, and Earth–Moon distance.',
     activeClass: 'bg-amber-400/15 text-amber-200',
     idleClass: 'text-slate-300 hover:text-white hover:bg-white/[0.05]',
   },
@@ -232,7 +230,7 @@ export function TopicsDropdownMenu({
             );
           })}
 
-          <div className="pt-2 mt-2 border-t border-white/12 space-y-1">
+          <div className="pt-2.5 mt-2.5 border-t border-white/12 space-y-1">
             <p className="text-[11px] font-medium text-neutral-400 px-3 pb-1">
               Live Sky &amp; Orbital Pages
             </p>
@@ -240,14 +238,19 @@ export function TopicsDropdownMenu({
               <a
                 key={link.href}
                 href={link.href}
-                className={`flex items-center justify-between px-3 py-2 text-xs font-medium transition-colors border-b-2 ${
+                className={`block px-3 py-2 transition-colors border-b-2 ${
                   activePage === link.page
                     ? 'border-[#CCFF00] text-white bg-white/[0.04]'
-                    : 'border-transparent text-neutral-300 hover:text-[#CCFF00] hover:bg-white/[0.03]'
+                    : 'border-transparent text-neutral-200 hover:text-[#CCFF00] hover:bg-white/[0.03]'
                 }`}
               >
-                <span>{link.label}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <div className="flex items-center justify-between gap-2 text-xs font-medium">
+                  <span>{link.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </div>
+                <p className="text-[11px] text-neutral-400 leading-snug mt-0.5">
+                  {link.summary}
+                </p>
               </a>
             ))}
           </div>
@@ -255,31 +258,41 @@ export function TopicsDropdownMenu({
 
         <div className="col-span-8 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-white/10">
-              <h2 className="font-display text-base font-semibold text-white">
-                {activeCategoryData.label}
-              </h2>
+            <div className="flex items-start justify-between gap-4 pb-3.5 mb-3.5 border-b border-white/12">
+              <div className="min-w-0">
+                <h2 className="font-display text-base font-semibold text-white">
+                  {activeCategoryData.label}
+                </h2>
+                <p className="text-xs text-neutral-300 leading-relaxed mt-1 max-w-2xl">
+                  {activeCategoryData.shortDescription}
+                </p>
+              </div>
               <a
                 href={ROUTES.category(activeCategoryData.id)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#CCFF00] hover:text-white whitespace-nowrap shrink-0 mt-0.5 transition-colors"
               >
                 <span>View all</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2.5">
               {activeCategoryData.subTopics.map((sub) => (
                 <a
                   key={sub.id}
                   href={ROUTES.topic(sub.id)}
                   role="menuitem"
-                  className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="group flex flex-col justify-between gap-1.5 px-3.5 py-3 border border-white/10 bg-white/[0.02] hover:border-[#CCFF00]/75 hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00]"
                 >
-                  <span className="text-sm font-medium text-slate-100 group-hover:text-emerald-300 transition-colors">
-                    {sub.label}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 shrink-0" />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-white group-hover:text-[#CCFF00] transition-colors leading-snug">
+                      {sub.label}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#CCFF00] transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" />
+                  </div>
+                  <p className="text-xs text-neutral-300 leading-relaxed">
+                    {sub.summary}
+                  </p>
                 </a>
               ))}
             </div>

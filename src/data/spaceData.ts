@@ -130,175 +130,206 @@ export const NAV_CATEGORIES: NavCategory[] = [
   {
     id: 'missions',
     label: 'Missions',
-    shortDescription: 'Apollo, Artemis, solar probes, planetary explorers, and interstellar spacecraft.',
+    shortDescription:
+      'How spacecraft explore our cosmic neighborhood—from historic Moon landings and Sun-skimming probes to Mars sample return and interstellar travelers.',
     featuredImage: SPACE_IMAGES.apolloLunarLanding,
     coordinateTag: 'Sea of Tranquility · 0.67° N 23.47° E',
     subTopics: [
       {
         id: 'apollo-lunar-program',
         label: 'Apollo Program',
-        summary: 'Historic Saturn V lunar landings, moonwalks, and 382 kg of lunar samples.',
+        summary:
+          'The 1960s–70s Moon missions that landed 12 astronauts on the lunar surface and brought back 382 kg of Moon rocks.',
       },
       {
         id: 'artemis-lunar-program',
         label: 'Artemis Program',
-        summary: 'Sustained lunar south-pole exploration and deep-space staging.',
+        summary:
+          'NASA’s modern campaign to return astronauts to the Moon’s water-rich South Pole and prepare for future Mars voyages.',
       },
       {
         id: 'voyager-interstellar',
         label: 'Voyager Interstellar',
-        summary: 'Direct plasma measurements beyond the solar heliopause.',
+        summary:
+          'Twin 1977 probes that toured the outer giant planets and now travel in interstellar space beyond the Sun’s magnetic bubble.',
       },
       {
         id: 'parker-solar-probe',
         label: 'Parker Solar Probe',
-        summary: 'Flying inside the Sun’s outer corona at 692,000 km/h.',
+        summary:
+          'The fastest spacecraft ever built, diving straight into the Sun’s outer atmosphere to learn why the corona is so fiercely hot.',
       },
       {
         id: 'mars-sample-return',
         label: 'Mars Sample Return',
-        summary: 'Core caching across Jezero delta sediments and orbital retrieval.',
+        summary:
+          'An ambitious plan to pick up rock tubes drilled by the Perseverance rover and launch them off Mars for study on Earth.',
       },
       {
         id: 'europa-clipper',
         label: 'Europa Clipper',
-        summary: 'Ice-penetrating radar reconnaissance of Jupiter’s ocean moon.',
+        summary:
+          'A NASA probe flying nearly 50 times past Jupiter’s icy moon Europa to check if its hidden saltwater ocean could support life.',
       },
     ],
   },
   {
     id: 'solar-system',
     label: 'Solar System',
-    shortDescription: 'Terrestrial worlds, gas giants, icy moons, and outer deep-space expeditions.',
+    shortDescription:
+      'Tour our planetary neighborhood—rocky inner planets, ringed gas giants, ocean-bearing icy moons, Pluto’s frozen plains, and ancient asteroids.',
     featuredImage: SPACE_IMAGES.saturnRings,
     coordinateTag: 'Saturnian Plane · 9.58 AU',
     subTopics: [
       {
         id: 'cassini-huygens',
         label: 'Cassini–Huygens Mission',
-        summary: 'Thirteen years orbiting Saturn and landing on Titan’s hazy plains.',
+        summary:
+          'A 13-year mission that orbited Saturn, landed a probe on hazy moon Titan, and discovered water geysers erupting from Enceladus.',
       },
       {
         id: 'new-horizons-kuiper',
         label: 'New Horizons & Pluto',
-        summary: 'First close reconnaissance of Pluto’s nitrogen glaciers and the Kuiper Belt.',
+        summary:
+          'The high-speed flyby that revealed Pluto’s heart-shaped nitrogen glaciers, ice mountains, and ancient icy objects in the Kuiper Belt.',
       },
       {
         id: 'saturn-ring-dynamics',
         label: 'Gas & Ice Giants',
-        summary: 'Ring resonance physics and deep atmospheric jet streams.',
+        summary:
+          'Inside Jupiter, Saturn, Uranus, and Neptune—exploring razor-thin ice rings, giant storms, and high-speed jet streams.',
       },
       {
         id: 'inner-rocky-worlds',
         label: 'Inner Rocky Worlds',
-        summary: 'Volcanic resurfacing on Venus, Mercury’s core, and Martian history.',
+        summary:
+          'How Mercury, Venus, Earth, and Mars evolved so differently—from Venus’s runaway heat trap to Mars’s vanished rivers.',
       },
       {
         id: 'ocean-worlds',
         label: 'Moons & Ocean Worlds',
-        summary: 'Subsurface liquid oceans on Europa, Enceladus, and Titan.',
+        summary:
+          'Why icy moons like Europa, Enceladus, and Titan hide vast liquid oceans beneath frozen shells—prime places to search for life.',
       },
       {
         id: 'asteroids-comets',
         label: 'Asteroids & Comets',
-        summary: 'Carbonaceous remnants and planetary defense deflection science.',
+        summary:
+          'Leftover building blocks from the Solar System’s birth, asteroid sample-return missions, and how scientists deflect hazardous rocks.',
       },
     ],
   },
   {
     id: 'deep-universe',
     label: 'Deep Universe',
-    shortDescription: 'Relativistic black holes, star-forming nebulae, exoplanets, and dark cosmos.',
+    shortDescription:
+      'Journey beyond our Solar System into gravity-warping black holes, glowing star nurseries, distant exoplanets, and the invisible dark matter web.',
     featuredImage: SPACE_IMAGES.blackHole,
     coordinateTag: 'M87* · RA 12h 30m 49s',
     subTopics: [
       {
         id: 'black-holes-relativity',
         label: 'Black Holes & Relativity',
-        summary: 'Photon rings, event horizon shadows, and gravitational waves.',
+        summary:
+          'How ultra-dense black holes bend light and time, form glowing event-horizon rings, and send ripples through spacetime when they collide.',
       },
       {
         id: 'nebulae-star-formation',
         label: 'Nebulae & Star Nurseries',
-        summary: 'Molecular dust pillars sculpted by ultraviolet stellar winds.',
+        summary:
+          'Inside towering clouds of cosmic gas and dust where gravity pulls matter together to ignite brand-new stars and planets.',
       },
       {
         id: 'exoplanets-habitability',
         label: 'Exoplanets & Atmospheres',
-        summary: 'Transmission spectroscopy of temperate rocky worlds.',
+        summary:
+          'How astronomers discover planets around other stars and read their starlight to spot water vapor, clouds, and signs of habitability.',
       },
       {
         id: 'cosmology-dark-matter',
         label: 'Cosmology & Dark Matter',
-        summary: 'Large-scale filament structure and early-universe inflation.',
+        summary:
+          'The big picture of the cosmos: how invisible dark matter weaves galaxies into a giant web and how the universe expanded after the Big Bang.',
       },
       {
         id: 'euclid-dark-universe',
         label: 'Euclid Deep-Space Survey',
-        summary: 'L2 wide-field mission mapping ten billion years of cosmic expansion.',
+        summary:
+          'Europe’s wide-view space telescope mapping billions of galaxies across 10 billion years of history to uncover dark matter and dark energy.',
       },
     ],
   },
   {
     id: 'observatories',
     label: 'Observatories',
-    shortDescription: 'Spaceborne mirrors at L2, stellar mappers, radio arrays, and X-ray eyes.',
+    shortDescription:
+      'Meet the space telescopes and Earth-spanning radio arrays that capture infrared, visible, X-ray, and radio light from the farthest corners of space.',
     featuredImage: SPACE_IMAGES.deepTelescope,
     coordinateTag: 'Sun–Earth L2 · 1.5M km',
     subTopics: [
       {
         id: 'webb-infrared-observatory',
         label: 'Webb Infrared Telescope',
-        summary: 'Cryogenic segmented optics peering into redshifted galaxies.',
+        summary:
+          'The 6.5-meter gold-mirrored infrared telescope orbiting 1.5 million km away to spot the universe’s earliest galaxies and pierce star-forming dust.',
       },
       {
         id: 'hubble-ultraviolet-archive',
         label: 'Hubble Legacy Archive',
-        summary: 'Three decades of visible and ultraviolet deep-field surveys.',
+        summary:
+          'More than 30 years of razor-sharp visible and ultraviolet images from Earth orbit that reshaped our view of galaxies, nebulae, and cosmic expansion.',
       },
       {
         id: 'gaia-astrometry-mission',
         label: 'Gaia Star Cartographer',
-        summary: 'Precision 3D astrometry of 1.8 billion Milky Way stars at L2.',
+        summary:
+          'A precision European space telescope building the largest 3D map of our Milky Way by tracking the positions and motion of 1.8 billion stars.',
       },
       {
         id: 'event-horizon-array',
         label: 'Very Long Baseline Arrays',
-        summary: 'Earth-sized millimeter interferometry resolving galactic nuclei.',
+        summary:
+          'How linking radio dishes across the entire Earth creates one planet-sized virtual telescope sharp enough to photograph a black hole’s shadow.',
       },
       {
         id: 'chandra-xray-universe',
         label: 'Chandra X-Ray Observatory',
-        summary: 'Mapping superheated cluster gas and neutron star mergers.',
+        summary:
+          'A high-energy space telescope revealing superheated gas, exploding stars, neutron stars, and matter swirling into black holes.',
       },
     ],
   },
   {
     id: 'human-spaceflight',
     label: 'Human Spaceflight',
-    shortDescription: 'Orbital stations, lunar habitats, EVA spacesuits, and heavy-lift launch vehicles.',
+    shortDescription:
+      'Learn how humans survive and work off Earth—inside orbital space stations, future lunar outposts, rugged planetary spacesuits, and reusable mega-rockets.',
     featuredImage: SPACE_IMAGES.orbitalStation,
     coordinateTag: 'LEO · 408 km · 51.6° Incl.',
     subTopics: [
       {
         id: 'international-space-station',
         label: 'Orbital Laboratories',
-        summary: 'Microgravity life science and continuous orbital habitation.',
+        summary:
+          'How astronauts live and conduct zero-gravity science aboard orbiting outposts like the ISS, circling Earth every 90 minutes.',
       },
       {
         id: 'lunar-gateway-habitat',
         label: 'Lunar Gateway Habitat',
-        summary: 'Near-rectilinear halo orbit staging for crewed surface sorties.',
+        summary:
+          'A planned international space station orbiting the Moon that will serve as a stepping-stone base for surface landings and deep-space missions.',
       },
       {
         id: 'spacesuits-life-support',
         label: 'Life Support & EVA Suits',
-        summary: 'Closed-loop oxygen recovery and lunar regolith dust mitigation.',
+        summary:
+          'How modern spacesuits act as personal spacecraft—recycling breathable air, handling extreme temperatures, and blocking sharp Moon dust.',
       },
       {
         id: 'orbital-launch-vehicles',
         label: 'Heavy Launch Vehicles',
-        summary: 'Reusable methane-oxygen propulsion and orbital propellant transfer.',
+        summary:
+          'How reusable super-heavy rockets powered by cleaner methane fuel and in-orbit refueling make Moon and Mars travel far more practical.',
       },
     ],
   },
@@ -440,7 +471,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Deep Universe',
     subTopicLabel: 'Euclid Deep-Space Survey',
     title: 'Euclid: Charting the invisible architecture of dark matter and dark energy',
-    subtitle: 'An L2 space telescope imaging a third of the extragalactic sky in sharp visible and near-infrared light.',
+    subtitle: 'A wide-view space telescope mapping billions of galaxies to reveal how dark matter and dark energy shape the cosmos.',
     date: 'Deep Space Active',
     readTime: '5 min read',
     image: SPACE_IMAGES.galaxyCompanionSpiral,
@@ -472,7 +503,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Observatories',
     subTopicLabel: 'Gaia Star Cartographer',
     title: 'Gaia: Building the most precise 3D dynamic map of our Milky Way',
-    subtitle: 'Micro-arcsecond astrometry tracks positions, velocities, and chemistry of nearly two billion stars.',
+    subtitle: 'A precision European telescope mapping the exact position, speed, and chemistry of nearly two billion Milky Way stars.',
     date: 'Observatory Archive',
     readTime: '5 min read',
     image: SPACE_IMAGES.deepCosmicStarfield,
@@ -568,7 +599,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Deep Universe',
     subTopicLabel: 'Nebulae & Star Nurseries',
     title: 'Mapping the first billion years of star-forming nebulae',
-    subtitle: 'Infrared spectroscopy reveals protostellar outflows carved inside dense molecular dust cliffs.',
+    subtitle: 'Infrared cameras peer through dense clouds of gas and dust to watch newborn stars and planetary systems ignite.',
     date: 'December 2026',
     readTime: '6 min read',
     image: SPACE_IMAGES.heroNebula,
@@ -600,7 +631,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Missions',
     subTopicLabel: 'Mars Sample Return',
     title: 'Traversing ancient river deltas in Jezero Crater',
-    subtitle: 'Six-wheeled planetary rovers core layered mudstones deposited when liquid water flowed across Mars.',
+    subtitle: 'Six-wheeled rovers drill and seal ancient Martian mudstone cores from a dried river delta to search for signs of past life.',
     date: 'November 2026',
     readTime: '5 min read',
     image: SPACE_IMAGES.marsRover,
@@ -632,7 +663,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Solar System',
     subTopicLabel: 'Gas & Ice Giants',
     title: 'Orbital resonance and the crystalline geometry of Saturn’s rings',
-    subtitle: 'How shepherd moons sculpt a 282,000-kilometer sheet of water ice barely ten meters thick.',
+    subtitle: 'How tiny shepherd moons sculpt Saturn’s 282,000-kilometer-wide water-ice rings, which are often thinner than a house.',
     date: 'October 2026',
     readTime: '5 min read',
     image: SPACE_IMAGES.saturnRings,
@@ -664,7 +695,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Deep Universe',
     subTopicLabel: 'Black Holes & Relativity',
     title: 'Inside the photon ring of supermassive black holes',
-    subtitle: 'Gravitational lensing bends magnetized plasma light around the event horizon shadow.',
+    subtitle: 'How extreme gravity warps glowing hot gas into a bright ring of light around a black hole’s dark center.',
     date: 'November 2026',
     readTime: '7 min read',
     image: SPACE_IMAGES.blackHole,
@@ -696,7 +727,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Observatories',
     subTopicLabel: 'Infrared Space Telescopes',
     title: 'Segmented gold optics operating in deep cryogenic shadow',
-    subtitle: 'Eighteen beryllium mirror panels aligned to nanometers at the Sun–Earth L2 Lagrange point.',
+    subtitle: 'Eighteen gold-coated hexagonal mirror panels parked 1.5 million km from Earth to capture infrared light from the earliest galaxies.',
     date: 'December 2026',
     readTime: '6 min read',
     image: SPACE_IMAGES.deepTelescope,
@@ -792,7 +823,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Missions',
     subTopicLabel: 'Europa Clipper',
     title: 'Probing the global saltwater ocean beneath Europa’s ice shell',
-    subtitle: 'Nearly fifty close Jovian flybys map ice thickness, tidal flexing, and chemical habitability.',
+    subtitle: 'Nearly fifty close flybys of Jupiter’s icy moon Europa measure its ice shell and check if its hidden saltwater ocean could support life.',
     date: 'October 2026',
     readTime: '5 min read',
     image: SPACE_IMAGES.jupiterStorms,
@@ -920,7 +951,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Solar System',
     subTopicLabel: 'Asteroids & Comets',
     title: 'Primitive carbonaceous rubble piles and planetary defense',
-    subtitle: 'Sample return from near-Earth asteroids unlocks prebiotic chemistry and kinetic deflection physics.',
+    subtitle: 'Bringing samples back from near-Earth asteroids reveals how planets formed and helps test ways to deflect hazardous space rocks.',
     date: 'August 2026',
     readTime: '4 min read',
     image: SPACE_IMAGES.cometAsteroid,
@@ -984,7 +1015,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Deep Universe',
     subTopicLabel: 'Cosmology & Dark Matter',
     title: 'Mapping the cosmic web and resolving the Hubble tension',
-    subtitle: 'Wide-field weak gravitational lensing surveys trace invisible dark matter filaments across billions of light-years.',
+    subtitle: 'How astronomers map the invisible dark matter web holding billions of galaxies together across cosmic time.',
     date: 'October 2026',
     readTime: '6 min read',
     image: SPACE_IMAGES.gravitationalLensing,
@@ -1016,7 +1047,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Observatories',
     subTopicLabel: 'Hubble Legacy Archive',
     title: 'Three decades of ultraviolet and visible deep-field astronomy',
-    subtitle: 'Still unmatched in ultraviolet sensitivity, Hubble anchors modern multi-wavelength astrophysics.',
+    subtitle: 'Orbiting above Earth’s blurring atmosphere since 1990, Hubble’s visible and ultraviolet views anchor modern astronomy.',
     date: 'September 2026',
     readTime: '5 min read',
     image: SPACE_IMAGES.pillarsNebula,
@@ -1048,7 +1079,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Observatories',
     subTopicLabel: 'Very Long Baseline Arrays',
     title: 'Turning Earth into a single planet-scale radio interferometer',
-    subtitle: 'Hydrogen maser atomic clocks synchronize high-altitude dishes to achieve micro-arcsecond resolution.',
+    subtitle: 'Radio dishes across multiple continents link together with atomic clocks to act like one giant Earth-sized telescope.',
     date: 'October 2026',
     readTime: '5 min read',
     image: SPACE_IMAGES.radioTelescopeArray,
@@ -1080,7 +1111,7 @@ export const SPACE_TOPICS: SpaceTopic[] = [
     categoryLabel: 'Observatories',
     subTopicLabel: 'X-Ray & Gamma Observatories',
     title: 'Observing the violent, multi-million-degree X-ray universe',
-    subtitle: 'Nested grazing-incidence mirrors capture superheated galaxy clusters, pulsars, and supernova remnants.',
+    subtitle: 'Special cylindrical mirrors focus high-energy X-rays to reveal exploding stars, neutron stars, and superheated galaxy clusters.',
     date: 'August 2026',
     readTime: '5 min read',
     image: SPACE_IMAGES.xraySupernovaRemnant,

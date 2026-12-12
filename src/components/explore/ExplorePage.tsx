@@ -404,29 +404,40 @@ export function ExplorePage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleArticles.map((topic) => (
-              <a
-                key={topic.id}
-                href={ROUTES.topic(topic.id)}
-                className="cosmic-card card-interactive group overflow-hidden flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                <div className="p-5">
-                  <div className="text-[11px] font-medium text-sky-300">
-                    {topic.categoryLabel}
-                    <span aria-hidden="true" className="mx-1.5 text-slate-600">
-                      ·
-                    </span>
-                    <span className="text-slate-400 font-mono tabular-nums">{topic.readTime}</span>
+            {visibleArticles.map((topic) => {
+              const cat = NAV_CATEGORIES.find((c) => c.id === topic.categoryId);
+              const subSummary = cat?.subTopics.find((s) => s.id === topic.id)?.summary;
+
+              return (
+                <a
+                  key={topic.id}
+                  href={ROUTES.topic(topic.id)}
+                  className="cosmic-card card-interactive group overflow-hidden flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CCFF00]"
+                >
+                  <div className="p-5">
+                    <div className="text-[11px] font-medium text-[#CCFF00]">
+                      {topic.categoryLabel}
+                      <span aria-hidden="true" className="mx-1.5 text-slate-500">
+                        ·
+                      </span>
+                      <span className="text-slate-200">{topic.subTopicLabel}</span>
+                      <span aria-hidden="true" className="mx-1.5 text-slate-500">
+                        ·
+                      </span>
+                      <span className="text-slate-300 font-mono tabular-nums">
+                        {topic.readTime}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-lg font-semibold text-white group-hover:text-[#CCFF00] transition-colors leading-snug">
+                      {topic.title}
+                    </h3>
+                    <p className="text-sm text-[#E6EFF7] mt-2 leading-relaxed">
+                      {subSummary ?? topic.subtitle}
+                    </p>
                   </div>
-                  <h3 className="mt-2 font-display text-lg font-semibold text-white group-hover:text-sky-300 transition-colors leading-snug">
-                    {topic.title}
-                  </h3>
-                  <p className="text-sm text-slate-300 mt-2 leading-relaxed line-clamp-2">
-                    {topic.subtitle}
-                  </p>
-                </div>
-              </a>
-            ))}
+                </a>
+              );
+            })}
           </div>
 
           <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300">

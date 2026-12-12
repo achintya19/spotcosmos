@@ -11,36 +11,86 @@ interface HeaderMobileDrawerProps {
 
 const MOBILE_SECTIONS: {
   title: string;
-  links: { label: string; href: string; page: ActivePage }[];
+  links: { label: string; summary?: string; href: string; page?: ActivePage }[];
 }[] = [
   {
-    title: 'Explore & Interactive',
+    title: 'Missions & Topics',
     links: [
-      { label: 'Home', href: ROUTES.home, page: 'home' },
-      { label: 'Scale of Space', href: ROUTES.scaleOfSpace, page: 'scale-of-space' },
-      { label: '3D Solar System', href: ROUTES.solarSystem3D, page: 'solar-system-3d' },
-      { label: 'Space Knowledge Quiz', href: ROUTES.spaceQuiz, page: 'space-quiz' },
-      { label: 'Junior Space Club', href: ROUTES.spaceClub, page: 'space-club' },
+      {
+        label: 'Space Missions Archive',
+        summary: 'ISRO, NASA, ESA, JAXA, and CNSA missions across Moon, Mars, and deep space.',
+        href: ROUTES.missions,
+        page: 'missions',
+      },
+      {
+        label: 'Solar System',
+        summary: 'Rocky planets, ringed giants, ocean moons, Pluto, and asteroids.',
+        href: ROUTES.category('solar-system'),
+      },
+      {
+        label: 'Deep Universe',
+        summary: 'Black holes, star-forming nebulae, exoplanets, and dark matter.',
+        href: ROUTES.category('deep-universe'),
+      },
+      {
+        label: 'Observatories',
+        summary: 'Webb, Hubble, Gaia, Chandra X-ray, and global radio arrays.',
+        href: ROUTES.category('observatories'),
+      },
+      {
+        label: 'Human Spaceflight',
+        summary: 'Space stations, Lunar Gateway, spacesuits, and reusable mega-rockets.',
+        href: ROUTES.category('human-spaceflight'),
+      },
     ],
   },
   {
     title: 'Live Sky & Space Weather',
     links: [
-      { label: 'Sky Tonight', href: ROUTES.skyTonight, page: 'sky-tonight' },
-      { label: 'Interactive Star Map', href: ROUTES.starMap, page: 'star-map' },
-      { label: 'ISS Live Tracking', href: ROUTES.issLive, page: 'iss-live' },
-      { label: 'Moon Phase Live', href: ROUTES.moonPhase, page: 'moon-phase' },
-      { label: 'Space Weather & Aurora', href: ROUTES.spaceWeather, page: 'space-weather' },
+      {
+        label: 'Sky Tonight',
+        summary: 'Tonight’s visible planets, darkness hours, and stargazing guide.',
+        href: ROUTES.skyTonight,
+        page: 'sky-tonight',
+      },
+      {
+        label: 'Interactive Star Map',
+        summary: 'Explore constellations, bright stars, and deep-sky targets live.',
+        href: ROUTES.starMap,
+        page: 'star-map',
+      },
+      {
+        label: 'ISS Live Tracking',
+        summary: 'Real-time orbit and location of the International Space Station.',
+        href: ROUTES.issLive,
+        page: 'iss-live',
+      },
+      {
+        label: 'Moon Phase Live',
+        summary: 'Live lunar illumination, age, and Earth–Moon distance.',
+        href: ROUTES.moonPhase,
+        page: 'moon-phase',
+      },
+      {
+        label: 'Space Weather & Aurora',
+        summary: 'Solar flare alerts, geomagnetic storm forecasts, and aurora maps.',
+        href: ROUTES.spaceWeather,
+        page: 'space-weather',
+      },
     ],
   },
   {
-    title: 'Missions & Field Guides',
+    title: 'Interactive & Field Guides',
     links: [
-      { label: 'Space Missions Archive', href: ROUTES.missions, page: 'missions' },
-      { label: 'Human Spaceflight Timeline', href: ROUTES.timeline, page: 'chronicle' },
+      { label: 'Home', href: ROUTES.home, page: 'home' },
+      { label: 'Scale of Space', href: ROUTES.scaleOfSpace, page: 'scale-of-space' },
+      { label: '3D Solar System', href: ROUTES.solarSystem3D, page: 'solar-system-3d' },
+      { label: 'Space Knowledge Quiz', href: ROUTES.spaceQuiz, page: 'space-quiz' },
       { label: 'Origin of the Universe', href: ROUTES.universeOrigin, page: 'universe-origin' },
       { label: 'Celestial Bodies Guide', href: ROUTES.celestialBodies, page: 'celestial-bodies' },
       { label: 'Space Myth Buster', href: ROUTES.spaceMyths, page: 'space-myths' },
+      { label: 'Human Spaceflight Timeline', href: ROUTES.timeline, page: 'chronicle' },
+      { label: 'Junior Space Club', href: ROUTES.spaceClub, page: 'space-club' },
     ],
   },
 ];
@@ -51,6 +101,8 @@ export function HeaderMobileDrawer({
   onOpenFact,
   onOpenSchedule,
 }: HeaderMobileDrawerProps) {
+  const currentPathname = typeof window !== 'undefined' ? window.location.pathname : '';
+
   return (
     <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-white/12 bg-[#141414]/98 text-white">
       <div className="px-5 py-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-5">
@@ -61,27 +113,34 @@ export function HeaderMobileDrawer({
             </div>
             <nav aria-label={section.title} className="grid grid-cols-1 divide-y divide-white/10">
               {section.links.map((link) => {
-                const active = activePage === link.page;
+                const active = link.page
+                  ? activePage === link.page
+                  : currentPathname === link.href;
                 return (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={onClose}
-                    className={`flex items-center justify-between min-h-[44px] text-sm transition-colors ${
+                    className={`block min-h-[44px] py-2.5 transition-colors ${
                       active
                         ? 'text-white font-semibold'
-                        : 'text-neutral-300 hover:text-white'
+                        : 'text-neutral-200 hover:text-white'
                     }`}
                   >
                     <span
-                      className={
+                      className={`inline-block text-sm ${
                         active
-                          ? 'py-1 border-b-[2.5px] border-[#CCFF00]'
-                          : 'py-1'
-                      }
+                          ? 'pb-0.5 border-b-[2.5px] border-[#CCFF00]'
+                          : ''
+                      }`}
                     >
                       {link.label}
                     </span>
+                    {link.summary && (
+                      <p className="text-xs font-normal text-neutral-400 leading-relaxed mt-0.5">
+                        {link.summary}
+                      </p>
+                    )}
                   </a>
                 );
               })}

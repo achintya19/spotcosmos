@@ -37,13 +37,19 @@ export function TopicDetailPage({
   const parentCategory =
     NAV_CATEGORIES.find((cat) => cat.id === topic.categoryId) ?? NAV_CATEGORIES[0];
 
+  const currentSubTopicMeta = parentCategory.subTopics.find((sub) => sub.id === topic.id);
+
   const siblingTopics = parentCategory.subTopics
-    .map((sub) => SPACE_TOPICS.find((item) => item.id === sub.id))
-    .filter((item): item is SpaceTopic => Boolean(item));
+    .map((sub) => {
+      const matchedTopic = SPACE_TOPICS.find((item) => item.id === sub.id);
+      if (!matchedTopic) return null;
+      return { topic: matchedTopic, summary: sub.summary };
+    })
+    .filter((entry): entry is { topic: SpaceTopic; summary: string } => Boolean(entry));
 
   const excludedRelatedIds = new Set<string>([
     topic.id,
-    ...siblingTopics.map((s) => s.id),
+    ...siblingTopics.map((s) => s.topic.id),
     ...DUPLICATE_TOPIC_IDS,
   ]);
 
@@ -183,11 +189,20 @@ export function TopicDetailPage({
             {activeTab === 'overview' && (
               <div className="space-y-6">
                 <div className="cosmic-card p-6 sm:p-8 space-y-5">
+                  <div className="border-l-2 border-[#CCFF00] bg-[#070B16]/55 px-4 py-3">
+                    <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#CCFF00] mb-1">
+                      Quick Summary
+                    </span>
+                    <p className="text-sm sm:text-[15px] text-white leading-relaxed">
+                      {currentSubTopicMeta?.summary ?? topic.subtitle}
+                    </p>
+                  </div>
+
                   <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
                     {topic.leadParagraph}
                   </p>
                   {topic.bodyParagraphs.map((paragraph, idx) => (
-                    <p key={idx} className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p key={idx} className="text-sm sm:text-base text-[#E6EFF7] leading-relaxed">
                       {paragraph}
                     </p>
                   ))}
@@ -325,25 +340,31 @@ export function TopicDetailPage({
 
           <aside className="lg:col-span-4 space-y-5">
             <div className="cosmic-card p-5 sm:p-6">
-              <h3 className="font-display text-base font-bold uppercase tracking-[0.06em] text-[#38BDF8]">
+              <h3 className="font-display text-base font-bold uppercase tracking-[0.06em] text-[#CCFF00]">
                 More in {parentCategory.label}
               </h3>
-              <ul className="mt-3 divide-y divide-white/15">
-                {siblingTopics.map((sibling) => {
+              <p className="text-xs text-[#E6EFF7] leading-relaxed mt-1.5">
+                {parentCategory.shortDescription}
+              </p>
+              <ul className="mt-4 divide-y divide-white/15">
+                {siblingTopics.map(({ topic: sibling, summary }) => {
                   const isCurrent = sibling.id === topic.id;
                   return (
                     <li key={sibling.id}>
                       <a
                         href={ROUTES.topic(sibling.id)}
                         aria-current={isCurrent ? 'page' : undefined}
-                        className={`w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-xs transition-colors ${
-                          isCurrent
-                            ? 'text-[#38BDF8] font-semibold'
-                            : 'text-slate-300 hover:text-white'
+                        className={`group block py-3 transition-colors ${
+                          isCurrent ? 'text-[#CCFF00]' : 'text-white hover:text-[#CCFF00]'
                         }`}
                       >
-                        <span>{sibling.subTopicLabel}</span>
-                        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#38BDF8]" />
+                        <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                          <span>{sibling.subTopicLabel}</span>
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#CCFF00] transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </div>
+                        <p className="text-[11.5px] font-normal text-[#DBE6F0] leading-relaxed mt-1">
+                          {summary}
+                        </p>
                       </a>
                     </li>
                   );
@@ -361,7 +382,7 @@ export function TopicDetailPage({
               </h2>
               <a
                 href={ROUTES.category(topic.categoryId)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-[#38BDF8] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-[#CCFF00] transition-colors"
               >
                 <span>All {topic.categoryLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -387,14 +408,20 @@ export function TopicDetailPage({
                       </div>
                     )}
                     <div className="p-5">
-                      <h3 className="font-display text-base font-semibold text-white group-hover:text-[#38BDF8] transition-colors leading-snug">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#CCFF00]">
+                        {rel.subTopicLabel}
+                      </div>
+                      <h3 className="mt-1.5 font-display text-base font-semibold text-white group-hover:text-[#CCFF00] transition-colors leading-snug">
                         {rel.title}
                       </h3>
+                      <p className="text-xs text-[#E6EFF7] leading-relaxed mt-2">
+                        {rel.subtitle}
+                      </p>
                     </div>
                   </div>
                   <div className="px-5 py-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-400">{rel.categoryLabel}</span>
-                    <span className="text-[11px] font-mono tabular-nums text-[#38BDF8]">
+                    <span className="text-slate-300">{rel.categoryLabel}</span>
+                    <span className="text-[11px] font-mono tabular-nums text-[#CCFF00]">
                       {rel.readTime}
                     </span>
                   </div>

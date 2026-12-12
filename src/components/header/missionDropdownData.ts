@@ -28,7 +28,7 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
     id: 'indian-isro',
     label: 'Indian Missions (ISRO)',
     description:
-      'Lunar landings, Mars orbiters, solar observatories, and human spaceflight from Sriharikota.',
+      'Explore India’s major space achievements—from discovering water on the Moon and landing near the lunar South Pole to studying the Sun and preparing astronauts for orbit.',
     viewAllLabel: 'All ISRO missions',
     viewAllHref: `${ROUTES.missions}?program=indian`,
     accent: 'amber',
@@ -36,37 +36,43 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
       {
         id: 'isro-chandrayaan',
         label: 'Chandrayaan Series (1, 2, 3 & 4)',
-        summary: 'Lunar water discovery, south-pole touchdown, and upcoming sample return.',
+        summary:
+          'India’s Moon program: found water on the Moon, achieved the first lunar South Pole soft landing, and aims to bring lunar soil back to Earth.',
         href: `${ROUTES.missions}?program=indian&q=Chandrayaan`,
       },
       {
         id: 'isro-mars',
         label: 'Mangalyaan 1 & 2 (Mars)',
-        summary: 'India’s first-attempt Mars orbiter and planned Red Planet lander.',
+        summary:
+          'India’s Mars missions: reached Martian orbit on the very first attempt in 2014, with a planned follow-up lander and rover.',
         href: `${ROUTES.missions}?program=indian&destination=mars`,
       },
       {
         id: 'isro-gaganyaan',
         label: 'Gaganyaan (Human Spaceflight)',
-        summary: 'Indigenous crewed orbital module, HLVM3 rocket, and Vyommitra tests.',
+        summary:
+          'India’s first crewed spacecraft program, designed to carry astronauts 400 km into Earth orbit after uncrewed test flights with robot Vyommitra.',
         href: `${ROUTES.missions}?mission=gaganyaan-program`,
       },
       {
         id: 'isro-aditya',
         label: 'Aditya-L1 Solar Observatory',
-        summary: 'Continuous coronal and space-weather monitoring at Sun–Earth L1.',
+        summary:
+          'India’s space-based Sun watcher parked 1.5 million km away, tracking solar flares and space weather 24/7 with zero Earth eclipses.',
         href: `${ROUTES.missions}?mission=aditya-l1`,
       },
       {
         id: 'isro-nisar',
         label: 'NISAR (NASA–ISRO Radar)',
-        summary: 'Dual-frequency SAR satellite mapping Earth’s ecosystems and crust.',
+        summary:
+          'A joint NASA–ISRO radar satellite that scans Earth’s land and ice every 12 days to measure earthquakes, glacier melt, and forest changes.',
         href: `${ROUTES.missions}?mission=nisar-isro-nasa`,
       },
       {
         id: 'isro-upcoming',
         label: 'Shukrayaan-1 & BAS-1 Station',
-        summary: 'Upcoming Venus orbiter and India’s planned modular space station.',
+        summary:
+          'India’s next frontier: an orbiter to peer beneath Venus’s thick clouds and the first module of India’s own orbital space station.',
         href: `${ROUTES.missions}?program=indian&status=upcoming`,
       },
     ],
@@ -75,44 +81,50 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
     id: 'international',
     label: 'International Missions',
     description:
-      'NASA, ESA, JAXA, and CNSA flagships across lunar, planetary, and orbital frontiers.',
+      'Discover flagship missions led by NASA, ESA, JAXA, and CNSA—from returning humans to the Moon and flying helicopters on Mars to peering back to the first galaxies.',
     viewAllLabel: 'All international missions',
     viewAllHref: `${ROUTES.missions}?program=international`,
     items: [
       {
         id: 'intl-artemis',
         label: 'Artemis & Lunar Gateway',
-        summary: 'Crewed lunar flyby, south-pole landing, and cislunar orbital outpost.',
+        summary:
+          'NASA’s return to the Moon: crewed lunar flybys, South Pole astronaut landings, and a new space station orbiting the Moon.',
         href: `${ROUTES.missions}?program=international&destination=moon`,
       },
       {
         id: 'intl-mars',
         label: 'Mars Rovers & Sample Return',
-        summary: 'Perseverance, Ingenuity, InSight, and multi-mission core retrieval.',
+        summary:
+          'Robotic explorers like Perseverance and Ingenuity searching ancient Martian riverbeds for past life and sealing rock samples for Earth.',
         href: `${ROUTES.missions}?program=international&destination=mars`,
       },
       {
         id: 'intl-telescopes',
         label: 'Space Telescopes (Webb, Roman, Hubble)',
-        summary: 'Infrared, wide-field dark-energy, and optical observatories.',
+        summary:
+          'Giant orbiting telescopes capturing the earliest galaxies, mapping dark energy, and studying the skies of distant exoplanets.',
         href: `${ROUTES.missions}?program=international&q=Telescope`,
       },
       {
         id: 'intl-jupiter',
         label: 'Jupiter & Ocean Worlds (Clipper, JUICE)',
-        summary: 'Ice-penetrating radar probes surveying Europa, Ganymede, and Callisto.',
+        summary:
+          'Deep-space probes heading to Jupiter’s icy moons Europa and Ganymede to investigate hidden saltwater oceans beneath their frozen crusts.',
         href: `${ROUTES.missions}?program=international&q=Jupiter`,
       },
       {
         id: 'intl-stations',
         label: 'Space Stations (ISS & Tiangong)',
-        summary: 'Continuous orbital microgravity research in low Earth orbit.',
+        summary:
+          'Permanently staffed orbital laboratories circling 400 km above Earth where astronauts live, run zero-gravity experiments, and test future tech.',
         href: `${ROUTES.missions}?program=international&destination=earth-orbit`,
       },
       {
         id: 'intl-lunar-historic',
         label: 'Apollo 11, Chang’e 6 & SLIM',
-        summary: 'First Moonwalk, far-side sample return, and pinpoint lunar touchdown.',
+        summary:
+          'Landmark Moon achievements: humanity’s first Moonwalk, the first soil sample from the Moon’s far side, and Japan’s pinpoint landing.',
         href: `${ROUTES.missions}?program=international&destination=moon&status=completed`,
       },
     ],
@@ -120,32 +132,37 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
   {
     id: 'by-destination',
     label: 'By Destination',
-    description: 'Browse Indian and international launches grouped by orbital target.',
+    description:
+      'Filter Indian and global spaceflights by where they travel—Earth orbit, the Moon, Mars, or the outer reaches of deep space.',
     viewAllLabel: 'Full flight manifest',
     viewAllHref: ROUTES.missions,
     items: [
       {
         id: 'dest-moon',
         label: 'Moon Missions',
-        summary: 'Chandrayaan 1–4, Artemis II & III, Lunar Gateway, Chang’e 6, SLIM, and Apollo 11.',
+        summary:
+          'Past, active, and upcoming lunar orbiters, rovers, sample-return craft, and crewed landings at Earth’s nearest neighbor.',
         href: `${ROUTES.missions}?destination=moon`,
       },
       {
         id: 'dest-mars',
         label: 'Mars Missions',
-        summary: 'Mangalyaan 1 & 2, Perseverance & Ingenuity, Mars Sample Return, and InSight.',
+        summary:
+          'Orbiters, surface rovers, seismic landers, and sample-return missions uncovering Mars’s watery past and internal structure.',
         href: `${ROUTES.missions}?destination=mars`,
       },
       {
         id: 'dest-deep-space',
         label: 'Deep Space & Solar Probes',
-        summary: 'Aditya-L1, Shukrayaan-1, James Webb, Europa Clipper, JUICE, Parker, and Voyager.',
+        summary:
+          'Spacecraft venturing near the Sun, out to Venus, Jupiter, Saturn, and beyond the Solar System into interstellar space.',
         href: `${ROUTES.missions}?destination=deep-space`,
       },
       {
         id: 'dest-earth-orbit',
         label: 'Earth Orbit & Stations',
-        summary: 'Gaganyaan, NISAR, BAS-1, ISS, Tiangong, and Hubble Servicing Mission 4.',
+        summary:
+          'Crewed space stations, Earth-monitoring radar satellites, and astronaut flights operating a few hundred kilometers above our planet.',
         href: `${ROUTES.missions}?destination=earth-orbit`,
       },
     ],
@@ -153,7 +170,8 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
   {
     id: 'by-status',
     label: 'By Mission Status',
-    description: 'Track live operational spacecraft, scheduled launches, and completed milestones.',
+    description:
+      'See which spacecraft are sending back live science today, which rockets are next on the launch pad, and which historic flights paved the way.',
     viewAllLabel: 'All mission statuses',
     viewAllHref: ROUTES.missions,
     items: [
@@ -161,19 +179,21 @@ export const MISSION_DROPDOWN_GROUPS: MissionDropdownGroup[] = [
         id: 'status-active',
         label: 'Active Missions',
         summary:
-          'Currently operating spacecraft across Earth orbit, Moon, Mars, L1/L2, and deep space.',
+          'Spacecraft currently operating right now—orbiting Earth, roving Mars, observing the Sun and early galaxies, and cruising through deep space.',
         href: `${ROUTES.missions}?status=active`,
       },
       {
         id: 'status-upcoming',
         label: 'Upcoming Launches',
-        summary: 'Gaganyaan, Chandrayaan-4, Mangalyaan-2, Artemis II & III, BAS-1, and Roman.',
+        summary:
+          'Next-generation missions preparing for liftoff, including Gaganyaan, Artemis II & III, Chandrayaan-4, BAS-1, and the Roman Telescope.',
         href: `${ROUTES.missions}?status=upcoming`,
       },
       {
         id: 'status-completed',
         label: 'Completed & Historic',
-        summary: 'Chandrayaan-1 & 3, Mangalyaan, Apollo 11, Chang’e 6, SLIM, and Cassini–Huygens.',
+        summary:
+          'Finished missions that made history—including Apollo 11, Chandrayaan-1 & 3, Mangalyaan, Cassini–Huygens, Chang’e 6, and SLIM.',
         href: `${ROUTES.missions}?status=completed`,
       },
     ],

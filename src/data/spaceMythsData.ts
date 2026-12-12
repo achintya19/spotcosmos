@@ -24,10 +24,41 @@ export interface SpaceMyth {
   keyMetricValue: string;
   keyMetricUnit: string;
   keyMetricContext: string;
+  bonusFact: string;
   takeaway: string;
+  image: string;
+  imageAlt: string;
+  imageCredit: string;
   relatedLabel: string;
   relatedHref: string;
 }
+
+const MYTH_IMG = {
+  auroraOrbit: '/src/assets/images/quiz_aurora_earth_orbit_1797061869335.jpg',
+  meteorSky: '/src/assets/images/quiz_meteor_shower_sky_1797061871065.jpg',
+  solarEclipse: '/src/assets/images/quiz_total_solar_eclipse_1797061870232.jpg',
+  uranusRings: '/src/assets/images/quiz_uranus_ice_giant_1797061871010.jpg',
+  planetaryNebula: '/src/assets/images/quiz_planetary_nebula_ring_1797061873389.jpg',
+  sun: '/src/assets/images/celestial_star_sun_1796480661926.jpg',
+  dawnSatellite: '/src/assets/images/chronicle_dawn_orbit_satellite_1796463311034.jpg',
+  earthrise: '/src/assets/images/cinema_apollo_earthrise_1796458272693.jpg',
+  rocketLaunch: '/src/assets/images/cinema_rocket_launch_1796458273095.jpg',
+  starfield: '/src/assets/images/deep_cosmic_starfield_1796461516661.jpg',
+  deepNebula: '/src/assets/images/hero_deep_nebula_1796457241776.jpg',
+  iss: '/src/assets/images/human_orbital_station_1796457244489.jpg',
+  apolloLanding: '/src/assets/images/mission_apollo_lunar_landing_1796463308946.jpg',
+  parker: '/src/assets/images/mission_parker_solar_probe_1796463310197.jpg',
+  saturn: '/src/assets/images/solar_saturn_rings_1796457245926.jpg',
+  lunarSouthPole: '/src/assets/images/subtopic_lunar_base_southpole_1796464253855.jpg',
+  venusMercury: '/src/assets/images/subtopic_venus_mercury_surface_1796464241873.jpg',
+  supernovaXray: '/src/assets/images/subtopic_xray_supernova_remnant_1796464243218.jpg',
+  spacewalk: '/src/assets/images/topic_astronaut_spacewalk_1796462245801.jpg',
+  cometAsteroid: '/src/assets/images/topic_comet_asteroid_1796462243080.jpg',
+  europa: '/src/assets/images/topic_ocean_moon_europa_1796462242731.jpg',
+  blackHole: '/src/assets/images/universe_black_hole_1796457243957.jpg',
+} as const;
+
+const CREDIT = 'SpotCosmos Original Science Art (Royalty-Free · Public Science Data)';
 
 export const MYTH_CATEGORIES: { id: MythCategoryId; label: string }[] = [
   { id: 'all', label: 'All Myths' },
@@ -54,8 +85,15 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'An 18th-century antiquarian guessed in 1754 that it might be visible from the Moon—more than 200 years before any human ever flew to space.',
     keyMetricValue: '6 m',
     keyMetricUnit: 'typical width',
-    keyMetricContext: 'At 408 km orbital altitude, spotting it equals seeing a human hair from 3 km away.',
-    takeaway: 'Human city lights and open-pit mines are far easier to spot from orbit than the Great Wall.',
+    keyMetricContext:
+      'At 408 km orbital altitude, spotting it equals seeing a human hair from 3 km away.',
+    bonusFact:
+      'One of the brightest daytime human-made patches easily spotted from orbit is Almería’s massive white plastic greenhouse complex in southern Spain, covering over 300 square kilometers.',
+    takeaway:
+      'Human city lights and open-pit mines are far easier to spot from orbit than the Great Wall.',
+    image: MYTH_IMG.auroraOrbit,
+    imageAlt: 'Nighttime Earth city lights glowing clearly from low Earth orbit',
+    imageCredit: CREDIT,
     relatedLabel: 'Track the ISS Live',
     relatedHref: ROUTES.issLive,
   },
@@ -74,8 +112,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Seeing astronauts drift effortlessly in weightlessness looks identical to having no gravitational pull at all.',
     keyMetricValue: '89%',
     keyMetricUnit: 'of surface gravity',
-    keyMetricContext: 'Without Earth’s gravity holding it in orbit, the ISS would fly straight into deep space.',
+    keyMetricContext:
+      'Without Earth’s gravity holding it in orbit, the ISS would fly straight into deep space.',
+    bonusFact:
+      'NASA prefers the term "microgravity" rather than "zero gravity" because tiny vibrations, air drag, and tidal forces still create millionths of a g aboard the station.',
     takeaway: 'Weightlessness in orbit is continuous free fall, not the absence of gravity.',
+    image: MYTH_IMG.iss,
+    imageAlt: 'International Space Station orbiting in continuous free fall above Earth',
+    imageCredit: CREDIT,
     relatedLabel: 'Inspect Live ISS Telemetry',
     relatedHref: ROUTES.issLive,
   },
@@ -94,8 +138,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       '“Dark” originally meant “unknown” or “unseen from Earth,” and pop culture—including iconic album titles—made it sound literal.',
     keyMetricValue: '14.8',
     keyMetricUnit: 'Earth days of sunlight',
-    keyMetricContext: 'Every spot on the lunar far side enjoys two straight weeks of daylight each lunar cycle.',
+    keyMetricContext:
+      'Every spot on the lunar far side enjoys two straight weeks of daylight each lunar cycle.',
+    bonusFact:
+      'The Moon’s far side has a noticeably thicker crust and far fewer dark volcanic lava plains (maria) than the near side—a geological puzzle still studied with Chang’e 6 samples.',
     takeaway: 'Call it the “far side” of the Moon—not the dark side.',
+    image: MYTH_IMG.earthrise,
+    imageAlt: 'Sunlit Earth rising over the cratered lunar horizon',
+    imageCredit: CREDIT,
     relatedLabel: 'Check Moon Phase Live',
     relatedHref: ROUTES.moonPhase,
   },
@@ -115,7 +165,12 @@ export const SPACE_MYTHS: SpaceMyth[] = [
     keyMetricValue: '465 °C',
     keyMetricUnit: 'Venus surface temp',
     keyMetricContext: 'Mercury peaks near 430 °C at noon and drops to −180 °C after sunset.',
+    bonusFact:
+      'Because Mercury has virtually no tilt (0.03°), deep craters at Mercury’s north and south poles never see sunlight and actually harbor frozen water ice right next to the Sun!',
     takeaway: 'Atmosphere beats proximity: Venus holds the Solar System’s planetary heat record.',
+    image: MYTH_IMG.venusMercury,
+    imageAlt: 'Blistering volcanic surface beneath Venus’s dense greenhouse cloud layers',
+    imageCredit: CREDIT,
     relatedLabel: 'Explore Planets in 3D',
     relatedHref: ROUTES.solarSystem3D,
   },
@@ -134,8 +189,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Atmospheric scattering makes the Sun appear golden-yellow from Earth, and everyday heat is associated with flames.',
     keyMetricValue: '5,778 K',
     keyMetricUnit: 'photosphere temp',
-    keyMetricContext: 'Peak emission sits near green-blue light, blending all visible wavelengths into crisp white.',
+    keyMetricContext:
+      'Peak emission sits near green-blue light, blending all visible wavelengths into crisp white.',
+    bonusFact:
+      'Snow looks pure white on Earth precisely because sunlight is white; if the Sun were truly yellow, fresh snow would glow bright yellow everywhere.',
     takeaway: 'The Sun glows pure white from space and runs on fusion, never chemical fire.',
+    image: MYTH_IMG.sun,
+    imageAlt: 'Incandescent solar plasma and magnetic arches radiating from our Sun',
+    imageCredit: CREDIT,
     relatedLabel: 'Monitor Live Solar Flares',
     relatedHref: ROUTES.solarFlares,
   },
@@ -154,8 +215,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Sci-fi movies depict swirling whirlpools yanking starships off course from light-years away.',
     keyMetricValue: '6 km',
     keyMetricUnit: 'solar-mass horizon',
-    keyMetricContext: 'Outside the close-in Schwarzschild zone, orbital mechanics behave identically to an ordinary star.',
+    keyMetricContext:
+      'Outside the close-in Schwarzschild zone, orbital mechanics behave identically to an ordinary star.',
+    bonusFact:
+      'At our Milky Way’s center, dozens of massive stars safely orbit the 4-million-solar-mass black hole Sagittarius A* for millions of years without falling in.',
     takeaway: 'Black holes don’t hunt galaxies; matter has to lose orbital speed to fall in.',
+    image: MYTH_IMG.blackHole,
+    imageAlt: 'Supermassive black hole bending glowing accretion-disk light around its shadow',
+    imageCredit: CREDIT,
     relatedLabel: 'Explore Deep Universe',
     relatedHref: ROUTES.category('deep-universe'),
   },
@@ -174,8 +241,15 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Textbook diagrams exaggerate Earth’s slightly elliptical orbit into a dramatic oval, making distance look huge.',
     keyMetricValue: '23.4°',
     keyMetricUnit: 'axial tilt',
-    keyMetricContext: 'Distance varies by only 3.3% all year, while Northern and Southern Hemispheres have opposite seasons.',
-    takeaway: 'Tilt controls sunlight angle and day length—that is why July is summer in London and winter in Sydney.',
+    keyMetricContext:
+      'Distance varies by only 3.3% all year, while Northern and Southern Hemispheres have opposite seasons.',
+    bonusFact:
+      'Because Earth moves slightly slower at aphelion (farthest from the Sun in July), Northern Hemisphere summer is actually about 4 to 5 days longer than winter.',
+    takeaway:
+      'Tilt controls sunlight angle and day length—that is why July is summer in London and winter in Sydney.',
+    image: MYTH_IMG.dawnSatellite,
+    imageAlt: 'Sunlit curvature of Earth’s atmosphere viewed from orbital dawn',
+    imageCredit: CREDIT,
     relatedLabel: 'View 3D Earth Orbit',
     relatedHref: ROUTES.solarSystem3D,
   },
@@ -194,8 +268,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Cinema chase scenes pack asteroids bumper-to-bumper to create high-speed visual suspense.',
     keyMetricValue: '~1M km',
     keyMetricUnit: 'average spacing',
-    keyMetricContext: 'All mass in the entire Main Asteroid Belt combined equals only about 3% of Earth’s Moon.',
+    keyMetricContext:
+      'All mass in the entire Main Asteroid Belt combined equals only about 3% of Earth’s Moon.',
+    bonusFact:
+      'One-third of the entire Asteroid Belt’s mass sits inside a single dwarf planet: Ceres, a spherical world 940 km wide visited by NASA’s Dawn spacecraft.',
     takeaway: 'Standing on an asteroid, you would almost never see another one with the naked eye.',
+    image: MYTH_IMG.cometAsteroid,
+    imageAlt: 'Solitary rocky asteroid floating across the vast emptiness of space',
+    imageCredit: CREDIT,
     relatedLabel: 'Browse Celestial Bodies',
     relatedHref: ROUTES.celestialBodies,
   },
@@ -214,8 +294,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Being the single most famous navigation star leads many stargazers to assume it must also be the brightest.',
     keyMetricValue: '#48',
     keyMetricUnit: 'brightness rank',
-    keyMetricContext: 'Sirius shines at magnitude −1.46, compared to Polaris at a modest magnitude +1.98.',
+    keyMetricContext:
+      'Sirius shines at magnitude −1.46, compared to Polaris at a modest magnitude +1.98.',
+    bonusFact:
+      'Polaris will not be Earth’s North Star forever: Earth’s slow 25,800-year axial wobble (precession) made Thuban the pole star when the Egyptian pyramids were built, and Vega will take over around AD 14,000.',
     takeaway: 'Find Polaris by following the two pointer stars at the front edge of the Big Dipper.',
+    image: MYTH_IMG.starfield,
+    imageAlt: 'Deep night sky starfield showing stars of widely varying brightness and color',
+    imageCredit: CREDIT,
     relatedLabel: 'Open Interactive Star Map',
     relatedHref: ROUTES.starMap,
   },
@@ -234,8 +320,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Science-fiction thrillers dramatize decompression with explosive pressure effects and instant ice crystals.',
     keyMetricValue: '~15 s',
     keyMetricUnit: 'useful consciousness',
-    keyMetricContext: 'Blood stays liquid inside vessels thanks to elastic arterial pressure; oxygen loss is the acute hazard.',
+    keyMetricContext:
+      'Blood stays liquid inside vessels thanks to elastic arterial pressure; oxygen loss is the acute hazard.',
+    bonusFact:
+      'In a 1965 NASA vacuum-chamber accident, a technician whose suit tore briefly passed out after 14 seconds—reporting the last thing he felt was saliva fizzing on his tongue—and recovered completely after rapid repressurization.',
     takeaway: 'Vacuum kills rapidly through hypoxia, not Hollywood explosions or flash-freezing.',
+    image: MYTH_IMG.spacewalk,
+    imageAlt: 'Astronaut performing an extravehicular spacewalk in a pressurized spacesuit',
+    imageCredit: CREDIT,
     relatedLabel: 'Explore Human Spaceflight',
     relatedHref: ROUTES.category('human-spaceflight'),
   },
@@ -254,8 +346,15 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'It makes a punchy urban legend about government bureaucracy, even though the engineering facts tell a different story.',
     keyMetricValue: '$2.95',
     keyMetricUnit: 'NASA unit cost',
-    keyMetricContext: 'Fisher Pen Co. privately funded R&D; both Apollo and Soyuz crews switched away from graphite pencils.',
-    takeaway: 'Graphite dust and pure oxygen cabins don’t mix—pressurized pens solved a genuine safety risk.',
+    keyMetricContext:
+      'Fisher Pen Co. privately funded R&D; both Apollo and Soyuz crews switched away from graphite pencils.',
+    bonusFact:
+      'Before Fisher’s pen arrived, Soviet cosmonauts actually switched from graphite pencils to wax grease pencils on plastic slates specifically to stop broken tips floating into cabin vents.',
+    takeaway:
+      'Graphite dust and pure oxygen cabins don’t mix—pressurized pens solved a genuine safety risk.',
+    image: MYTH_IMG.apolloLanding,
+    imageAlt: 'Apollo lunar module on the Moon from humanity’s early crewed exploration era',
+    imageCredit: CREDIT,
     relatedLabel: 'Read Spaceflight Timeline',
     relatedHref: ROUTES.timeline,
   },
@@ -274,8 +373,15 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Through backyard telescopes, only Saturn’s icy rings shine clearly enough to see.',
     keyMetricValue: '4 / 4',
     keyMetricUnit: 'giant planets ringed',
-    keyMetricContext: 'Even centaur asteroid Chariklo and dwarf planet Haumea have confirmed ring systems.',
-    takeaway: 'Planetary rings are a standard feature of giant worlds—Saturn just got the brightest icy set.',
+    keyMetricContext:
+      'Even centaur asteroid Chariklo and dwarf planet Haumea have confirmed ring systems.',
+    bonusFact:
+      'Uranus’s faint rings were discovered completely by accident in 1977 when astronomers watched a distant star blink off and on five times just before and after passing behind the planet.',
+    takeaway:
+      'Planetary rings are a standard feature of giant worlds—Saturn just got the brightest icy set.',
+    image: MYTH_IMG.uranusRings,
+    imageAlt: 'Pale cyan ice giant Uranus surrounded by delicate vertical rings',
+    imageCredit: CREDIT,
     relatedLabel: 'Inspect Saturn & Uranus in 3D',
     relatedHref: ROUTES.solarSystem3D,
   },
@@ -294,8 +400,15 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Jet engines and propellers rely on air, and a famous 1920 newspaper editorial mocked Robert Goddard with this exact error.',
     keyMetricValue: '+15%',
     keyMetricUnit: 'vacuum thrust gain',
-    keyMetricContext: 'Vacuum-optimized upper-stage nozzles achieve higher specific impulse with zero air resistance.',
-    takeaway: 'Rockets push against their own expelled propellant, making vacuum their ideal playground.',
+    keyMetricContext:
+      'Vacuum-optimized upper-stage nozzles achieve higher specific impulse with zero air resistance.',
+    bonusFact:
+      'The New York Times famously printed a humorous formal retraction to Robert Goddard’s 1920 critique on July 17, 1969—the very day Apollo 11 was flying toward the Moon.',
+    takeaway:
+      'Rockets push against their own expelled propellant, making vacuum their ideal playground.',
+    image: MYTH_IMG.rocketLaunch,
+    imageAlt: 'Orbital launch rocket firing supersonic exhaust into the night sky',
+    imageCredit: CREDIT,
     relatedLabel: 'Browse Space Missions',
     relatedHref: ROUTES.missions,
   },
@@ -314,8 +427,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'People equate space with deep-space background temperatures and forget fierce unfiltered solar radiation.',
     keyMetricValue: '278 °C',
     keyMetricUnit: 'ISS sun-to-shade swing',
-    keyMetricContext: 'Spacesuits and satellites use reflective gold foil and active liquid-cooling loops to prevent overheating.',
+    keyMetricContext:
+      'Spacesuits and satellites use reflective gold foil and active liquid-cooling loops to prevent overheating.',
+    bonusFact:
+      'The James Webb Space Telescope uses a five-layer tennis-court-sized sunshield that keeps its Sun-facing side at +85 °C while its shaded mirror stays at a frigid −233 °C.',
     takeaway: 'In orbit around a star, managing overheating is often tougher than staying warm.',
+    image: MYTH_IMG.parker,
+    imageAlt: 'Heat-shielded spacecraft enduring intense sunlight in the Sun’s outer corona',
+    imageCredit: CREDIT,
     relatedLabel: 'Explore Origin of the Universe',
     relatedHref: ROUTES.universeOrigin,
   },
@@ -334,8 +453,15 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'From the ground, the shimmering looks completely intrinsic to the star itself.',
     keyMetricValue: '0',
     keyMetricUnit: 'twinkling in orbit',
-    keyMetricContext: 'Avoiding atmospheric scintillation is a primary reason Hubble and JWST operate in space.',
-    takeaway: 'If a bright sky dot shines steady instead of twinkling, you are probably looking at a planet.',
+    keyMetricContext:
+      'Avoiding atmospheric scintillation is a primary reason Hubble and JWST operate in space.',
+    bonusFact:
+      'Modern giant ground telescopes fire sodium lasers into the upper sky to create an artificial guide star, flexing deformable mirrors 1,000 times per second to cancel atmospheric twinkling.',
+    takeaway:
+      'If a bright sky dot shines steady instead of twinkling, you are probably looking at a planet.',
+    image: MYTH_IMG.meteorSky,
+    imageAlt: 'Crisp Milky Way stars and night sky over a mountain observatory',
+    imageCredit: CREDIT,
     relatedLabel: 'Plan Tonight’s Sky Viewing',
     relatedHref: ROUTES.skyTonight,
   },
@@ -347,15 +473,23 @@ export const SPACE_MYTHS: SpaceMyth[] = [
     readTimeSec: 40,
     myth: 'Space is 100% silent everywhere, so sound waves cannot exist anywhere beyond Earth.',
     verdict: 'partial',
-    verdictHeadline: 'Silent to human ears in vacuum, yet pressure waves ripple through dense gas clouds',
+    verdictHeadline:
+      'Silent to human ears in vacuum, yet pressure waves ripple through dense gas clouds',
     quickTruth:
       'In the near-vacuum between planets, molecules are far too sparse for human ears to hear any spaceship roar or explosion. However, across giant galaxy clusters and thick nebulae—like the Perseus Cluster around a supermassive black hole—tenuous hot gas carries genuine low-frequency acoustic pressure waves pitched 57 octaves below middle C.',
     whyBelieved:
       'The famous rule “in space no one can hear you scream” is right for human hearing, though astrophysics finds cosmic pressure waves.',
     keyMetricValue: '−57',
     keyMetricUnit: 'octaves below middle C',
-    keyMetricContext: 'Chandra X-ray Observatory detected giant acoustic ripples spanning 30,000 light-years in the Perseus Cluster.',
-    takeaway: 'You won’t hear a sci-fi laser battle in orbit, but dense cosmic gas clouds do hum at ultra-low bass.',
+    keyMetricContext:
+      'Chandra X-ray Observatory detected giant acoustic ripples spanning 30,000 light-years in the Perseus Cluster.',
+    bonusFact:
+      'Astronauts on spacewalks can actually hear muffled vibrations inside their own suits—such as drill motors or tool taps—traveling directly through solid metal and suit air to their ears.',
+    takeaway:
+      'You won’t hear a sci-fi laser battle in orbit, but dense cosmic gas clouds do hum at ultra-low bass.',
+    image: MYTH_IMG.supernovaXray,
+    imageAlt: 'Superheated cosmic gas waves expanding across a supernova remnant',
+    imageCredit: CREDIT,
     relatedLabel: 'Explore Space Observatories',
     relatedHref: ROUTES.category('observatories'),
   },
@@ -374,8 +508,14 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Viral headlines confuse harmless radiation storms on the surface with real technological risks like the 1859 Carrington Event.',
     keyMetricValue: '150M km',
     keyMetricUnit: 'Sun–Earth buffer',
-    keyMetricContext: 'Earth’s magnetosphere deflects solar plasma while atmospheric ozone and nitrogen block flare X-rays.',
+    keyMetricContext:
+      'Earth’s magnetosphere deflects solar plasma while atmospheric ozone and nitrogen block flare X-rays.',
+    bonusFact:
+      'During the historic May 2024 G5 geomagnetic storm, Earth’s magnetic shield turned fierce solar plasma into vivid pink and green auroras spotted as far south as Ladakh in India, Mexico, and Florida.',
     takeaway: 'Solar storms threaten power grids and satellites—not human life on the ground.',
+    image: MYTH_IMG.auroraOrbit,
+    imageAlt: 'Vivid green and violet aurora curtains shielding Earth’s upper atmosphere',
+    imageCredit: CREDIT,
     relatedLabel: 'Check Live Geomagnetic Storms',
     relatedHref: ROUTES.geomagneticStorms,
   },
@@ -394,9 +534,173 @@ export const SPACE_MYTHS: SpaceMyth[] = [
       'Confirmation bias makes people notice an unusual night whenever a bright Full Moon happens to hang overhead.',
     keyMetricValue: '0.0003%',
     keyMetricUnit: 'body weight tidal shift',
-    keyMetricContext: 'Oceans respond to tidal forces only because water spans thousands of kilometers across Earth.',
-    takeaway: 'The Full Moon lights up night skies and drives higher spring tides, not emergency room surges.',
+    keyMetricContext:
+      'Oceans respond to tidal forces only because water spans thousands of kilometers across Earth.',
+    bonusFact:
+      'The Moon’s gravitational pull is the exact same strength during a New Moon as during a Full Moon—only the angle of sunlight hitting the lunar face changes!',
+    takeaway:
+      'The Full Moon lights up night skies and drives higher spring tides, not emergency room surges.',
+    image: MYTH_IMG.solarEclipse,
+    imageAlt: 'Lunar silhouette aligned with the Sun’s corona during a total eclipse',
+    imageCredit: CREDIT,
     relatedLabel: 'Track Tonight’s Aurora & Sky',
     relatedHref: ROUTES.auroraMap,
+  },
+  {
+    id: 'moon-is-bone-dry',
+    number: '19',
+    category: 'moon-earth',
+    categoryLabel: 'Moon & Earth',
+    readTimeSec: 40,
+    myth: 'The Moon is completely bone-dry with zero water anywhere on its surface.',
+    verdict: 'busted',
+    verdictHeadline: 'Water molecules and polar crater ice exist across the Moon',
+    quickTruth:
+      'For decades after Apollo, textbooks called the Moon completely dry. That changed in 2008–2009 when ISRO’s Chandrayaan-1 and NASA’s LCROSS impact mission confirmed hydroxyl and water molecules across lunar soil—and millions of tons of frozen water ice trapped inside permanently shadowed craters near the Moon’s South Pole.',
+    whyBelieved:
+      'Apollo landed near the scorching sunlit lunar equator where exposed surface water quickly evaporates into space.',
+    keyMetricValue: '600M+',
+    keyMetricUnit: 'tons of polar ice (est.)',
+    keyMetricContext:
+      'Shadowed lunar polar craters stay below −200 °C for billions of years, acting as natural cosmic freezers.',
+    bonusFact:
+      'Future lunar bases plan to harvest polar water ice not only for drinking water and breathable oxygen, but also to split it into liquid hydrogen and liquid oxygen rocket fuel.',
+    takeaway:
+      'Lunar polar ice is the main reason India’s Chandrayaan-3 and NASA’s Artemis both target the Moon’s South Pole.',
+    image: MYTH_IMG.lunarSouthPole,
+    imageAlt: 'Sunlit ridge overlooking permanently shadowed ice-bearing craters at the lunar South Pole',
+    imageCredit: CREDIT,
+    relatedLabel: 'Explore Moon Missions',
+    relatedHref: `${ROUTES.missions}?destination=moon`,
+  },
+  {
+    id: 'shooting-stars-are-stars',
+    number: '20',
+    category: 'solar-weather',
+    categoryLabel: 'Solar Storms & Sky',
+    readTimeSec: 35,
+    myth: 'Shooting stars are real stars falling out of the sky.',
+    verdict: 'busted',
+    verdictHeadline: 'They are sand-sized dust grains glowing in Earth’s upper atmosphere',
+    quickTruth:
+      'Actual stars are gigantic balls of plasma trillions of kilometers away and cannot fall into Earth’s sky. A "shooting star" (meteor) is usually a tiny speck of comet dust or asteroid rock—often smaller than a pea—slamming into Earth’s atmosphere 80 to 100 km overhead at up to 250,000 km/h, heating the air around it until it flashes brightly for a second.',
+    whyBelieved:
+      'Their brief, brilliant white streaks look exactly like a distant star suddenly detaching and zipping across the night.',
+    keyMetricValue: '1 – 5 mm',
+    keyMetricUnit: 'typical meteoroid size',
+    keyMetricContext:
+      'Annual meteor showers like the Perseids happen when Earth passes through old comet dust trails.',
+    bonusFact:
+      'The colors of bright meteors reveal their chemistry: green streaks come from glowing oxygen and magnesium, orange-yellow from sodium, and violet from calcium.',
+    takeaway: 'When you wish on a shooting star, you are really wishing on a glowing speck of ancient comet dust.',
+    image: MYTH_IMG.meteorSky,
+    imageAlt: 'Bright green-white meteor streaking across a dark starry sky',
+    imageCredit: CREDIT,
+    relatedLabel: 'Plan Tonight’s Stargazing',
+    relatedHref: ROUTES.skyTonight,
+  },
+  {
+    id: 'comet-tail-trails-behind',
+    number: '21',
+    category: 'planets-sun',
+    categoryLabel: 'Planets & Sun',
+    readTimeSec: 40,
+    myth: 'A comet’s glowing tail always streams directly behind the direction the comet is moving.',
+    verdict: 'busted',
+    verdictHeadline: 'Solar wind blows comet tails straight away from the Sun—even forward!',
+    quickTruth:
+      'Unlike smoke trailing behind a jet plane in air, space has no air drag to push a comet’s tail backward. Instead, fast-moving solar wind and sunlight radiation pressure blast gas and dust straight outward from the Sun. As a comet rounds the Sun and heads back out into deep space, its tail actually points ahead of it like a windsock.',
+    whyBelieved:
+      'On Earth, banners, smoke, and hair always trail behind moving vehicles, so our brains assume comets do the same.',
+    keyMetricValue: '100M+ km',
+    keyMetricUnit: 'max comet tail span',
+    keyMetricContext:
+      'Some giant comet ion tails stretch longer than the distance from Earth to Mars.',
+    bonusFact:
+      'A comet’s solid icy nucleus is typically just a few kilometers wide—smaller than a city—yet its glowing gas coma can swell larger than the planet Jupiter.',
+    takeaway: 'A comet’s tail is a giant cosmic windsock pointing away from the Sun, not backward along its path.',
+    image: MYTH_IMG.cometAsteroid,
+    imageAlt: 'Icy comet with a luminous coma and tail swept away by solar wind',
+    imageCredit: CREDIT,
+    relatedLabel: 'Explore Asteroids & Comets',
+    relatedHref: ROUTES.topic('asteroids-comets'),
+  },
+  {
+    id: 'sun-will-explode-supernova',
+    number: '22',
+    category: 'cosmos',
+    categoryLabel: 'Black Holes & Stars',
+    readTimeSec: 45,
+    myth: 'Our Sun will eventually explode in a violent supernova and turn into a black hole.',
+    verdict: 'busted',
+    verdictHeadline: 'Our Sun is too lightweight to go supernova—it will become a white dwarf',
+    quickTruth:
+      'Only massive stars weighing at least 8 times the mass of our Sun end their lives in core-collapse supernovae, and black holes typically require stars 20+ times more massive. In roughly 5 billion years, our Sun will swell peacefully into a red giant, drift off its outer gas layers as a glowing planetary nebula, and leave behind a calm, Earth-sized white dwarf.',
+    whyBelieved:
+      'Supernovae and black holes are the most dramatic stellar endings in documentaries, so people assume every star meets that fate.',
+    keyMetricValue: '8× M☉',
+    keyMetricUnit: 'minimum supernova mass',
+    keyMetricContext:
+      'Over 97% of all stars in the Milky Way—including our Sun—end quietly as white dwarfs.',
+    bonusFact:
+      'Even after the Sun becomes a white dwarf, its leftover core will be so dense that a single sugar-cube-sized scoop would weigh as much as a pickup truck.',
+    takeaway: 'Our Sun’s grand finale will be a glowing cosmic ring nebula, not a violent supernova blast.',
+    image: MYTH_IMG.planetaryNebula,
+    imageAlt: 'Glowing planetary nebula shell expanding peacefully around a central white dwarf',
+    imageCredit: CREDIT,
+    relatedLabel: 'Explore Deep Universe',
+    relatedHref: ROUTES.category('deep-universe'),
+  },
+  {
+    id: 'orbits-are-perfect-circles',
+    number: '23',
+    category: 'planets-sun',
+    categoryLabel: 'Planets & Sun',
+    readTimeSec: 40,
+    myth: 'Planets and moons always travel in perfectly circular orbits.',
+    verdict: 'busted',
+    verdictHeadline: 'Gravity produces elliptical orbits—with speeds changing along the loop',
+    quickTruth:
+      'Johannes Kepler proved in 1609 that planetary orbits are ellipses, not perfect circles, with the Sun offset slightly from the center. Earth’s distance to the Sun changes by about 5 million kilometers every year, Mercury’s orbit is noticeably egg-shaped, and long-period comets trace vastly stretched ovals that speed up dramatically as they whip near the Sun.',
+    whyBelieved:
+      'Classroom models and quick textbook sketches draw neat compass circles to keep diagrams simple.',
+    keyMetricValue: '5M km',
+    keyMetricUnit: 'Earth annual orbit swing',
+    keyMetricContext:
+      'Earth races roughly 1 km/s faster in January (perihelion) than in July (aphelion).',
+    bonusFact:
+      'Engineers deliberately use stretched "Molniya" elliptical orbits for high-latitude communications satellites so they linger high over Arctic regions for 8 hours at a time.',
+    takeaway: 'In orbital mechanics, a perfect circle is just a rare special case of an ellipse.',
+    image: MYTH_IMG.saturn,
+    imageAlt: 'Ringed giant planet Saturn moving along its elliptical solar orbit',
+    imageCredit: CREDIT,
+    relatedLabel: 'Inspect Orbits in 3D',
+    relatedHref: ROUTES.solarSystem3D,
+  },
+  {
+    id: 'no-stars-in-moon-photos',
+    number: '24',
+    category: 'spaceflight',
+    categoryLabel: 'Human Spaceflight',
+    readTimeSec: 40,
+    myth: 'Apollo Moon landing photos must be fake because you cannot see stars in the black sky.',
+    verdict: 'busted',
+    verdictHeadline: 'Fast daytime camera exposures cannot pick up faint stars',
+    quickTruth:
+      'Every Apollo moonwalk took place during bright lunar morning when unfiltered sunlight lit the white spacesuits and dusty ground as brightly as a sunny beach on Earth. To avoid blinding white-out photos, astronauts used fast shutter speeds (1/250th of a second)—far too brief for faint starlight to register on film. The exact same thing happens when you photograph a bright city street at night on your phone.',
+    whyBelieved:
+      'Because the Moon has no atmosphere to turn the sky blue, the black background tricks our eyes into expecting a nighttime long-exposure starfield.',
+    keyMetricValue: '1/250 s',
+    keyMetricUnit: 'Apollo camera shutter',
+    keyMetricContext:
+      'Capturing faint stars needs multi-second exposures, which would completely wash out sunlit astronauts.',
+    bonusFact:
+      'Astronauts actually DID photograph stars from the Moon during Apollo 16—using a dedicated ultraviolet camera pointed away from the bright ground with long exposures!',
+    takeaway: 'No stars in bright orbital or lunar daylight photos is basic camera physics, not a conspiracy.',
+    image: MYTH_IMG.apolloLanding,
+    imageAlt: 'Sunlit lunar lander and craters photographed against a pitch-black airless sky',
+    imageCredit: CREDIT,
+    relatedLabel: 'Read Apollo Mission Archive',
+    relatedHref: ROUTES.topic('apollo-lunar-program'),
   },
 ];

@@ -180,6 +180,45 @@ export function MissionsCatalog({ variant = 'page' }: MissionsCatalogProps) {
       </div>
     );
 
+  const activeFilterSummary = useMemo(() => {
+    const parts: string[] = [];
+    if (programFilter === 'Indian (ISRO)') {
+      parts.push(
+        'Indian Space Research Organisation (ISRO) missions—spanning lunar South Pole exploration, Mars orbiters, solar monitoring, and upcoming human spaceflight.'
+      );
+    } else if (programFilter === 'International') {
+      parts.push(
+        'Flagship international missions led by NASA, ESA, JAXA, and CNSA across the Moon, Mars, space stations, and deep-space observatories.'
+      );
+    }
+
+    if (destinationFilter === 'Moon') {
+      parts.push('Focused on lunar orbiters, rovers, sample return, and crewed Moon landings.');
+    } else if (destinationFilter === 'Mars') {
+      parts.push('Focused on Red Planet orbiters, surface rovers, seismic landers, and sample return.');
+    } else if (destinationFilter === 'Deep Space') {
+      parts.push('Focused on solar observatories, space telescopes, and outer-planet ocean-world probes.');
+    } else if (destinationFilter === 'Earth Orbit') {
+      parts.push('Focused on crewed space stations, Earth-observing radar, and astronaut flights in low Earth orbit.');
+    }
+
+    if (statusFilter === 'Active') {
+      parts.push('Showing spacecraft actively sending back science today.');
+    } else if (statusFilter === 'Upcoming') {
+      parts.push('Showing upcoming missions currently in preparation for launch.');
+    } else if (statusFilter === 'Completed') {
+      parts.push('Showing completed historic missions that achieved major space milestones.');
+    }
+
+    return parts.join(' ');
+  }, [programFilter, destinationFilter, statusFilter]);
+
+  const filterContextBanner = activeFilterSummary ? (
+    <div className="border-l-2 border-[#CCFF00] bg-[#141414]/90 border border-white/12 px-4 py-3 text-xs sm:text-sm text-[#E6EFF7] leading-relaxed">
+      {activeFilterSummary}
+    </div>
+  ) : null;
+
   if (variant === 'section') {
     return (
       <section
@@ -198,8 +237,8 @@ export function MissionsCatalog({ variant = 'page' }: MissionsCatalogProps) {
                   Space Missions
                 </h2>
                 <p className="text-sm text-slate-300 mt-1.5 max-w-2xl">
-                  ISRO flagships and international missions across the Moon, Mars, Earth orbit, and
-                  deep space.
+                  Plain-English briefs on ISRO and international missions—what each spacecraft does,
+                  where it flies, and why it matters.
                 </p>
               </div>
 
@@ -214,6 +253,7 @@ export function MissionsCatalog({ variant = 'page' }: MissionsCatalogProps) {
           </RevealOnScroll>
 
           {filterBarElement}
+          {filterContextBanner}
           {cardsGridElement}
 
           {!isFiltered && filteredMissions.length > 6 && (
@@ -240,7 +280,7 @@ export function MissionsCatalog({ variant = 'page' }: MissionsCatalogProps) {
     <div className="pb-20">
       <OuterSpacePageBanner
         title="Space Missions"
-        subtitle="ISRO and international missions across the Moon, Mars, Earth orbit, and deep space."
+        subtitle="Clear, plain-English guides to Indian (ISRO) and international missions across Earth orbit, the Moon, Mars, and deep space."
         headingId="missions-page-heading"
       />
 
@@ -249,6 +289,7 @@ export function MissionsCatalog({ variant = 'page' }: MissionsCatalogProps) {
         className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 space-y-6"
       >
         {filterBarElement}
+        {filterContextBanner}
         {cardsGridElement}
       </section>
     </div>

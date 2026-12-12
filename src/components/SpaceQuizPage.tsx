@@ -17,6 +17,7 @@ import {
   INCORRECT_QUIPS,
   pickQuizQuestions,
   QUIZ_CATEGORIES,
+  QUIZ_VISUAL_FACTS,
   SPACE_QUIZ_QUESTIONS,
   type QuizCategoryId,
   type QuizDifficulty,
@@ -24,6 +25,7 @@ import {
 } from '../data/spaceQuizData';
 import { trackEvent } from '../lib/analytics';
 import { OuterSpacePageBanner } from './OuterSpacePageBanner';
+import { ResilientImage } from './ResilientImage';
 
 type QuizPhase = 'setup' | 'playing' | 'summary';
 
@@ -311,11 +313,11 @@ export function SpaceQuizPage() {
     <div className="min-h-screen bg-[#070B16]/90 text-white pb-20">
       <OuterSpacePageBanner
         title="Space Quiz"
-        subtitle="Test your cosmic instincts with real astronomy and spaceflight questions, instant explanations, and a 10-star rating."
+        subtitle="Test your cosmic instincts across 54 illustrated astronomy and spaceflight questions with instant explanations, bonus space facts, and a 10-star rating."
         headingId="space-quiz-heading"
       >
         {savedBest && (
-          <p className="font-mono text-xs text-[#38BDF8]">
+          <p className="font-mono text-xs text-[#CCFF00]">
             Personal Best: {savedBest.bestStars} / 10 ★ · {savedBest.rankTitle}
           </p>
         )}
@@ -469,7 +471,7 @@ export function SpaceQuizPage() {
               </div>
 
               <div className="pt-4 border-t border-white/20 space-y-3">
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-300">
                   Selected: <strong className="text-white">{selectedCategoryMeta.label}</strong> ·{' '}
                   {quizLength} questions
                 </p>
@@ -481,6 +483,72 @@ export function SpaceQuizPage() {
                   <Play className="w-4 h-4 fill-current shrink-0" />
                   <span>Start Quiz</span>
                 </button>
+              </div>
+            </section>
+
+            {/* Visual Warm-Up Facts Gallery */}
+            <section
+              aria-labelledby="quiz-visual-facts-heading"
+              className="lg:col-span-12 pt-6 space-y-5"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-white/15">
+                <div>
+                  <h2
+                    id="quiz-visual-facts-heading"
+                    className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.05em] text-[#CCFF00]"
+                  >
+                    Cosmic Warm-Up Facts
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#E6EFF7] mt-1">
+                    Six illustrated real-world space facts to sharpen your instincts before liftoff.
+                  </p>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400">
+                  Royalty-free original science visuals
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {QUIZ_VISUAL_FACTS.map((item) => (
+                  <article
+                    key={item.id}
+                    className="cosmic-card overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#070B16]/90">
+                        <ResilientImage
+                          src={item.image}
+                          alt={item.imageAlt}
+                          fallbackTitle={item.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                        />
+                        <span className="absolute bottom-2.5 left-3.5 font-mono text-xs font-semibold text-[#CCFF00]">
+                          {item.metric}
+                        </span>
+                      </div>
+
+                      <div className="p-5 space-y-2">
+                        <div className="text-[11px] font-medium text-slate-300">
+                          {item.category}
+                        </div>
+                        <h3 className="font-display text-base font-semibold text-white leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-[#E6EFF7] leading-relaxed">
+                          {item.fact}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-5 py-2.5 border-t border-white/15 text-[10.5px] text-slate-400">
+                      {item.credit}
+                    </div>
+                  </article>
+                ))}
               </div>
             </section>
           </div>
@@ -532,6 +600,27 @@ export function SpaceQuizPage() {
             </div>
 
             <div className="p-5 sm:p-8 space-y-6">
+              <figure className="overflow-hidden border border-white/20 bg-[#070B16]/90">
+                <div className="relative h-44 sm:h-56 w-full overflow-hidden">
+                  <ResilientImage
+                    src={currentQuestion.image}
+                    alt={currentQuestion.imageAlt}
+                    fallbackTitle={currentQuestion.categoryLabel}
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"
+                  />
+                  <figcaption className="absolute bottom-2.5 left-3.5 right-3.5 flex items-center justify-between gap-2 text-[11px] text-slate-200">
+                    <span className="truncate">{currentQuestion.imageAlt}</span>
+                    <span className="font-mono text-[10px] text-slate-300 shrink-0 hidden sm:inline">
+                      Royalty-Free Visual
+                    </span>
+                  </figcaption>
+                </div>
+              </figure>
+
               <h2 className="font-display text-xl sm:text-2xl font-semibold text-white leading-snug">
                 {currentQuestion.question}
               </h2>
@@ -542,7 +631,7 @@ export function SpaceQuizPage() {
                   const isCorrectOption = idx === currentQuestion.correctIndex;
 
                   let stateClass =
-                    'border-white/25 bg-[#070B16]/60 text-white hover:border-[#38BDF8] hover:bg-sky-400/10 cursor-pointer';
+                    'border-white/25 bg-[#070B16]/60 text-white hover:border-[#CCFF00] hover:bg-white/[0.05] cursor-pointer';
 
                   if (hasAnswered) {
                     if (isCorrectOption) {
@@ -571,7 +660,7 @@ export function SpaceQuizPage() {
                               ? 'border-emerald-400 bg-emerald-400 text-black'
                               : hasAnswered && isSelected
                                 ? 'border-rose-400 bg-rose-400 text-black'
-                                : 'border-white/40 bg-[#070B16]/90 text-[#38BDF8]'
+                                : 'border-white/40 bg-[#070B16]/90 text-[#CCFF00]'
                           }`}
                         >
                           {OPTION_LETTERS[idx]}
@@ -595,7 +684,7 @@ export function SpaceQuizPage() {
               {hasAnswered && (
                 <div
                   key={`${currentQuestion.id}-feedback`}
-                  className={`quiz-panel-enter border p-5 space-y-3 ${
+                  className={`quiz-panel-enter border p-5 space-y-3.5 ${
                     isCurrentCorrect
                       ? 'border-emerald-400/50 bg-emerald-500/10'
                       : 'border-rose-400/50 bg-rose-500/10'
@@ -610,16 +699,26 @@ export function SpaceQuizPage() {
                     {popupQuip}
                   </p>
                   {!isCurrentCorrect && (
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-slate-200">
                       Right answer:{' '}
                       <strong className="text-emerald-300">
                         {currentQuestion.options[currentQuestion.correctIndex]}
                       </strong>
                     </p>
                   )}
-                  <p className="text-sm text-slate-300 leading-relaxed pt-2 border-t border-white/10">
+                  <p className="text-sm text-[#E6EFF7] leading-relaxed pt-2 border-t border-white/15">
                     {currentQuestion.explanation}
                   </p>
+
+                  <div className="border border-white/20 bg-[#070B16]/75 px-4 py-3 space-y-1">
+                    <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#CCFF00]">
+                      Bonus Space Fact
+                    </p>
+                    <p className="text-xs sm:text-sm text-white leading-relaxed">
+                      {currentQuestion.funFact}
+                    </p>
+                  </div>
+
                   <div className="pt-1 flex justify-end">
                     <button
                       type="button"
@@ -802,8 +901,12 @@ export function SpaceQuizPage() {
                         </p>
                       </div>
 
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-[#E6EFF7] leading-relaxed">
                         {rec.question.explanation}
+                      </p>
+                      <p className="text-xs text-slate-300 leading-relaxed pt-1 border-t border-white/10">
+                        <strong className="text-[#CCFF00]">Bonus Fact:</strong>{' '}
+                        {rec.question.funFact}
                       </p>
                     </article>
                   ))}

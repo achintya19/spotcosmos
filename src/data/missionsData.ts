@@ -69,7 +69,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'PSLV-XL C11',
     launchSite: 'Satish Dhawan Space Centre, Sriharikota',
     orbitOrVehicle: 'PSLV-XL · 100 km Polar Lunar Orbit',
-    keyHighlight: 'First mission to confirm hydroxyl and water ice signatures on the lunar surface.',
+    keyHighlight: 'Proved for the first time that water molecules exist widely across the Moon’s surface.',
     keySpecs: [
       { label: 'Launch Mass', value: '1,380 kg' },
       { label: 'Payloads', value: '11 (5 ISRO + 6 Intl.)' },
@@ -92,7 +92,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'GSLV Mk III-M1 (LVM3)',
     launchSite: 'Satish Dhawan Space Centre, Sriharikota',
     orbitOrVehicle: 'LVM3 · 100 km Polar Lunar Orbit',
-    keyHighlight: 'Orbiter’s OHRC camera captures the sharpest 0.3 m/pixel imagery of any active lunar probe.',
+    keyHighlight: 'Its orbiter camera still maps the Moon at 0.3 m/pixel—sharper than any other active lunar probe.',
     keySpecs: [
       { label: 'Launch Mass', value: '3,850 kg' },
       { label: 'Active Payloads', value: '8 Orbiter Instruments' },
@@ -230,7 +230,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'PSLV-XL C57',
     launchSite: 'Satish Dhawan Space Centre, Sriharikota',
     orbitOrVehicle: 'PSLV-XL · Sun–Earth L1 Halo Orbit',
-    keyHighlight: 'Continuous 24/7 observation of the Sun’s photosphere, chromosphere, and corona from L1.',
+    keyHighlight: 'Watches the Sun’s surface and outer corona 24/7 from a shadow-free point 1.5 million km away.',
     keySpecs: [
       { label: 'Launch Mass', value: '1,480 kg' },
       { label: 'Distance', value: '1.5 Million km (L1 Point)' },
@@ -253,7 +253,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'GSLV Mk II (F16)',
     launchSite: 'Satish Dhawan Space Centre, Sriharikota',
     orbitOrVehicle: 'GSLV Mk II · 747 km Sun-Synchronous Orbit',
-    keyHighlight: 'First dual-band (L + S) radar Earth observatory detecting millimeter-scale crustal motion.',
+    keyHighlight: 'Measures millimeter-scale shifts in Earth’s land and ice every 12 days using dual-band radar.',
     keySpecs: [
       { label: 'Launch Mass', value: '2,800 kg' },
       { label: 'Antenna Span', value: '12 m Deployable Drum' },
@@ -276,7 +276,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'LVM3',
     launchSite: 'Satish Dhawan Space Centre, Sriharikota',
     orbitOrVehicle: 'LVM3 · Elliptical Venus Orbit',
-    keyHighlight: 'Cloud-penetrating radar & aerobraking study of Venus’s sub-surface geology and atmosphere.',
+    keyHighlight: 'Peers through Venus’s thick toxic clouds with radar to map volcanoes and study extreme climate change.',
     keySpecs: [
       { label: 'Orbital Period', value: 'Aerobraked Science Orbit' },
       { label: 'Key Payloads', value: 'VSAR Radar & Atmospheric Suite' },
@@ -326,7 +326,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'Ariane 5 ECA',
     launchSite: 'Guiana Space Centre, Kourou',
     orbitOrVehicle: 'Ariane 5 · Sun–Earth L2',
-    keyHighlight: 'Deepest infrared views of the early cosmos (z > 14) and exoplanet atmospheric spectroscopy.',
+    keyHighlight: 'Captures the universe’s earliest galaxies and reads the chemical makeup of distant exoplanet skies.',
     keySpecs: [
       { label: 'Mirror Diameter', value: '6.5 m (18 Gold Segments)' },
       { label: 'Operating Temp', value: '< 50 K (−223 °C)' },
@@ -556,7 +556,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'SpaceX Falcon Heavy',
     launchSite: 'Kennedy Space Center, Florida',
     orbitOrVehicle: 'Falcon Heavy · Near-Rectilinear Halo Orbit',
-    keyHighlight: 'First deep-space orbital station combining PPE solar propulsion, HALO, and Canadarm3.',
+    keyHighlight: 'Humanity’s first space station around the Moon, acting as a hub for lunar landings and deep-space trips.',
     keySpecs: [
       { label: 'Orbit Type', value: '7-Day Lunar Halo (NRHO)' },
       { label: 'Partners', value: '5 International Agencies' },
@@ -602,7 +602,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'SpaceX Falcon Heavy',
     launchSite: 'Kennedy Space Center, Florida',
     orbitOrVehicle: 'Falcon Heavy · Sun–Earth L2',
-    keyHighlight: '100× Hubble’s infrared field of view to discover thousands of exoplanets via microlensing.',
+    keyHighlight: 'Views 100× more sky than Hubble at once to map dark energy and spot thousands of new exoplanets.',
     keySpecs: [
       { label: 'Mirror Size', value: '2.4 m Wide-Field Optics' },
       { label: 'Camera Sensor', value: '300 Megapixel WFI' },
@@ -740,7 +740,7 @@ export const SPACE_MISSIONS: SpaceMission[] = [
     launchVehicle: 'Space Shuttle Atlantis',
     launchSite: 'Kennedy Space Center, LC-39A',
     orbitOrVehicle: 'Space Shuttle Atlantis · LEO 560 km',
-    keyHighlight: 'Five consecutive EVAs installing WFC3 & COS, revitalizing Hubble for another 15+ years.',
+    keyHighlight: 'Five spacewalks installed major camera upgrades that kept Hubble making breakthroughs for 15+ extra years.',
     keySpecs: [
       { label: 'Spacewalks', value: '5 EVAs (36h 56m Total)' },
       { label: 'New Instruments', value: 'WFC3 & Cosmic Origins Spec' },
